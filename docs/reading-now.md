@@ -3,9 +3,12 @@
 - Tickets: WEB-080, WEB-140
 - Fuente vigente: manual, regenerada automáticamente desde un export personal de StoryGraph
 - Respaldo: edición manual de `src/data/reading.ts`
-- Última actualización visible: 22 de agosto de 2026
+- Export de estadísticas: 22 de agosto de 2026
+- Último libro en curso registrado: Reina de sombras, 27 de agosto de 2026
+- Avance confirmado al 8 de septiembre de 2026: Imperio de tormentas terminado; no consta fecha exacta de finalización ni valoración.
+- Lectura actual: pendiente de confirmación. El registro de agosto no se presenta como lectura vigente.
 
-El sitio sigue leyendo un único objeto local desde `src/data/reading.ts`. No consulta
+El historial y estadísticas proceden de `src/data/reading.ts`; la presentación editorial y el avance confirmado se mantienen en `src/data/reading-display.ts`. No se recalculan totales sin un export nuevo. No consulta
 servicios externos durante el build ni durante una visita, por lo que la portada no
 depende de la disponibilidad de StoryGraph.
 
