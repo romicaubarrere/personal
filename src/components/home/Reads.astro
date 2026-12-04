@@ -65,6 +65,7 @@ const readingLink = {
           <img class="reading-cover-img" src={displayedCurrentReading.coverUrl} alt={readingCoverAlt(lang, displayedCurrentReading.title, displayedCurrentReading.author)} loading="lazy" referrerpolicy="no-referrer" />
         </div>
         <div>
+          <p class="ba">{snapshot.previous}</p>
           <div class="bt">{displayedCurrentReading.title}</div>
           <div class="ba">{copy.by} {displayedCurrentReading.author}</div>
           <time class="ba" datetime={displayedCurrentReading.updatedAt}>
@@ -72,7 +73,7 @@ const readingLink = {
           </time>
         </div>
       </div>
-      <p class="shelf-note">{snapshot.latest}</p><p>{snapshot.previous}</p><p>{copy.shelfNote}</p>
+      <p class="shelf-note">{snapshot.latest}</p><p>{copy.shelfNote}</p>
       <a class="reading-ledger-link" href={lang === "es" ? "lecturas.html" : `${lang}/lecturas.html`} hreflang={lang}>{readingLink}</a>
       <div class="note-h">{copy.hobby}</div>
       <p class="language-note">{copy.languages}</p>
