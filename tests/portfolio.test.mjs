@@ -601,7 +601,9 @@ test('los proyectos usan botones semánticos con nombres accesibles', () => {
   assert.doesNotMatch(html, /sp\.addEventListener\('keydown'/);
 });
 
-test('los proyectos muestran información esencial sin depender de hover', () => {
+test('los proyectos muestran información esencial en un índice desplegable sin depender de hover', () => {
+  assert.match(html, /<details class="project-summary-index">/);
+  assert.match(html, /<summary class="project-index-toggle">/);
   const summaries = html.match(/<article class="project-summary"[\s\S]*?<\/article>/g) ?? [];
   assert.equal(summaries.length, 3);
 
