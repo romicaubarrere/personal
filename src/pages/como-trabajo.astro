@@ -5,6 +5,7 @@ import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import Offers from '../components/home/Offers.astro';
 import Strengths from '../components/home/Strengths.astro';
 import Workflow from '../components/home/Workflow.astro';
+import PersistentContact from '../components/PersistentContact.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/home.css';
 
@@ -51,7 +52,7 @@ const alternates = [
     <a href="#lo-que-hago">Lo que hago</a>
     <a href="/personal/">Volver al estudio</a>
   </nav>
-  <a class="contact-tab" href="/personal/#contacto" aria-label="Ir a las opciones de contacto">Hablemos</a>
+  <PersistentContact />
 
   <main class="work-page-kitchen" id="main-content" tabindex="-1">
     <header class="work-page-hero" id="inicio">
