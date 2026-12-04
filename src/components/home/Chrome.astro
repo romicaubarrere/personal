@@ -1,4 +1,5 @@
 ---
+import PersistentContact from '../PersistentContact.astro';
 import { HOME_COPY, type HomeLanguage } from '../../data/home-copy';
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
@@ -99,5 +100,4 @@ const copy = HOME_COPY[lang];
     <a href="#lecturas">{copy.nav[4]}</a>
     <a href="#contacto">{copy.nav[5]}</a>
   </nav>
-  <a class="contact-tab" href="#contacto" aria-label={lang === 'es' ? 'Ir a las opciones de contacto' : lang === 'en' ? 'Go to contact options' : 'Ir para as opções de contato'} data-analytics-event="persistent_contact_click">{copy.talk}</a>
-  <style is:global>.contact-tab{display:none!important}</style>
+  <PersistentContact {lang} home hidden />
