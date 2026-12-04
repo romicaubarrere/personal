@@ -31,3 +31,23 @@ export const recentCoverByTitle: Record<string, { url: string; alt: string }> = 
 };
 
 export const visibleReadingLimit = 5 as const;
+
+type ReadingLanguage = 'es' | 'en' | 'pt';
+const readingLocales = { es: 'es-UY', en: 'en-US', pt: 'pt-BR' } as const;
+
+export function formatReadingDate(value: string, lang: ReadingLanguage, monthStyle: 'short' | 'long' = 'long') {
+  const [year, month, day] = value.split('-').map(Number);
+  if (!year || !month || !day) return value;
+  return new Intl.DateTimeFormat(readingLocales[lang], {
+    day: 'numeric', month: monthStyle, year: 'numeric', timeZone: 'UTC'
+  }).format(new Date(Date.UTC(year, month - 1, day, 12)));
+}
+
+export function readingUpdatedLabel(lang: ReadingLanguage) {
+  const prefix = { es: 'actualizado el', en: 'updated', pt: 'atualizado em' }[lang];
+  return prefix + ' ' + formatReadingDate(displayedCurrentReading.updatedAt, lang);
+}
+
+export function readingCoverAlt(lang: ReadingLanguage, title: string, author: string) {
+  return lang === 'en' ? 'Cover of ' + title + ' by ' + author : lang === 'pt' ? 'Capa de ' + title + ', de ' + author : 'Portada de ' + title + ', de ' + author;
+}
