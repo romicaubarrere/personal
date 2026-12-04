@@ -1,4 +1,5 @@
 ---
+import PersistentContact from '../components/PersistentContact.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Experience from '../components/home/Experience.astro';
 import '../styles/home.css';
@@ -27,7 +28,7 @@ const alternates = [
       <a href="#complementaria">Complementaria</a>
     </nav>
   </div>
-  <a class="contact-tab" href="/personal/#contacto">Contacto</a>
+  <PersistentContact hidden />
 
   <header class="academic-hero brick" id="inicio">
     <div class="hero-inner">
