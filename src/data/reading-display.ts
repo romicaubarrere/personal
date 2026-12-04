@@ -62,8 +62,8 @@ export function readingSnapshotCopy(lang: ReadingLanguage) {
   const confirmed = formatReadingDate(book.confirmedAt, lang);
   const exported = formatReadingDate(readingSnapshot.exportedAt, lang);
   return {
-    es: { heading: 'Registro de lectura', previous: 'último libro en curso registrado', latest: `Ya había terminado ${book.title} el ${confirmed}. Lectura actual por confirmar.`, statistics: `Registro al ${exported}` },
+    es: { heading: 'Registro de lectura', previous: 'último libro en curso registrado', latest: `Para el ${confirmed} ya había terminado ${book.title}. Lectura actual por confirmar.`, statistics: `Registro al ${exported}` },
     en: { heading: 'Reading record', previous: 'last recorded book in progress', latest: `I had finished ${book.title} by ${confirmed}. Current reading to be confirmed.`, statistics: `Record as of ${exported}` },
-    pt: { heading: 'Registro de leitura', previous: 'último livro em andamento registrado', latest: `Já tinha terminado ${book.title} em ${confirmed}. Leitura atual a confirmar.`, statistics: `Registro de ${exported}` }
+    pt: { heading: 'Registro de leitura', previous: 'último livro em andamento registrado', latest: `Até ${confirmed}, já tinha terminado ${book.title}. Leitura atual a confirmar.`, statistics: `Registro de ${exported}` }
   }[lang];
 }
