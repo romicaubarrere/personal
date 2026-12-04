@@ -4,16 +4,17 @@ import Footer from './home/Footer.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { HOME_COPY, type HomeLanguage } from '../data/home-copy';
 import { readingHistory, readingStats } from '../data/reading';
-import { displayedCurrentReading, recentCoverByTitle, visibleReadingLimit, formatReadingDate, readingUpdatedLabel, readingCoverAlt } from '../data/reading-display';
+import { displayedCurrentReading, recentCoverByTitle, visibleReadingLimit, formatReadingDate, readingUpdatedLabel, readingCoverAlt, readingSnapshotCopy } from '../data/reading-display';
 import '../styles/home.css';
 
 interface Props { lang: HomeLanguage }
 const { lang } = Astro.props;
 const home = HOME_COPY[lang];
+const snapshot = readingSnapshotCopy(lang);
 const copy = {
-  es: { title:'Notas y lecturas', description:'Notas personales, lectura actual y una selección reciente de libros de Romina Caubarrere, con algunas estadísticas de lectura.', back:'Volver al estudio', skip:'Saltar al contenido principal', kicker:'cosas que anoto y cosas que subrayo', before:'Primero escribo. Después, ', emphasis:'leo', intro:'Mis notas tienen su propio lugar porque cuentan bastante de cómo pienso. Más abajo queda el estante: qué estoy leyendo, las últimas cinco lecturas y algunas cuentas que me divierte llevar.', notes:'mis notas', labels:['curiosidad, preguntas y rabbit holes','comunicación, claridad y feedback'], read:'Leer', now:'Leyendo ahora', nowSub:'el libro que está abierto hoy', rightNow:'ahora mismo', stats:'Las cuentas del margen', statsSub:'sí, hasta esto mido', statLabels:['lecturas terminadas registradas','con valoración registrada','promedio entre las que sí tienen valoración'], history:'Las últimas cinco', historySub:'el resto puede quedarse en el estante', close:'Cinco alcanzan para contar qué viene pasando por mi mesa sin convertir esto en un catálogo infinito.' },
-  en: { title:'Notes and reading', description:'Personal notes, current reading, recent books and reading statistics from Romina Caubarrere.', back:'Back to the studio', skip:'Skip to main content', kicker:'things I write down and things I underline', before:'First I write. Then I ', emphasis:'read', intro:'My notes have their own place because they say a lot about how I think. Further down is the shelf: what I am reading, my last five reads and a few numbers I enjoy tracking.', notes:'my notes', labels:['curiosity, questions and rabbit holes','communication, clarity and feedback'], read:'Read', now:'Currently reading', nowSub:'the book I have open today', rightNow:'right now', stats:'Numbers in the margin', statsSub:'yes, I track this too', statLabels:['recorded finished books','with a recorded rating','average of books with a rating'], history:'The last five', historySub:'the rest can stay on the shelf', close:'Five are enough to show what has been on my desk without turning this into an endless catalogue.' },
-  pt: { title:'Notas e leituras', description:'Notas pessoais, leitura atual, livros recentes e estatísticas de leitura de Romina Caubarrere.', back:'Voltar ao estúdio', skip:'Pular para o conteúdo principal', kicker:'coisas que anoto e coisas que sublinho', before:'Primeiro escrevo. Depois, ', emphasis:'leio', intro:'Minhas notas têm seu próprio lugar porque dizem bastante sobre como penso. Mais abaixo fica a estante: o que estou lendo, as últimas cinco leituras e alguns números que gosto de acompanhar.', notes:'minhas notas', labels:['curiosidade, perguntas e rabbit holes','comunicação, clareza e feedback'], read:'Ler', now:'Lendo agora', nowSub:'o livro que está aberto hoje', rightNow:'agora mesmo', stats:'As contas na margem', statsSub:'sim, até isso eu meço', statLabels:['leituras concluídas registradas','com avaliação registrada','média das leituras com avaliação'], history:'As últimas cinco', historySub:'o resto pode ficar na estante', close:'Cinco bastam para contar o que passou pela minha mesa sem transformar isto em um catálogo infinito.' }
+  es: { title:'Notas y lecturas', description:'Notas personales, registros de lectura y una selección de libros de Romina Caubarrere, con algunas estadísticas de lectura.', back:'Volver al estudio', skip:'Saltar al contenido principal', kicker:'cosas que anoto y cosas que subrayo', before:'Primero escribo. Después, ', emphasis:'leo', intro:'Mis notas tienen su propio lugar porque cuentan bastante de cómo pienso. Más abajo queda el estante: mi registro de lectura, cinco lecturas registradas y algunas cuentas que me divierte llevar.', notes:'mis notas', labels:['curiosidad, preguntas y rabbit holes','comunicación, claridad y feedback'], read:'Leer', now:'Leyendo ahora', nowSub:'el libro que está abierto hoy', rightNow:'ahora mismo', stats:'Las cuentas del margen', statsSub:'sí, hasta esto mido', statLabels:['lecturas terminadas registradas','con valoración registrada','promedio entre las que sí tienen valoración'], history:'Las últimas cinco', historySub:'el resto puede quedarse en el estante', close:'Cinco alcanzan para contar qué viene pasando por mi mesa sin convertir esto en un catálogo infinito.' },
+  en: { title:'Notes and reading', description:'Personal notes, reading records, selected books and reading statistics from Romina Caubarrere.', back:'Back to the studio', skip:'Skip to main content', kicker:'things I write down and things I underline', before:'First I write. Then I ', emphasis:'read', intro:'My notes have their own place because they say a lot about how I think. Further down is the shelf: my reading record, five recorded reads and a few numbers I enjoy tracking.', notes:'my notes', labels:['curiosity, questions and rabbit holes','communication, clarity and feedback'], read:'Read', now:'Currently reading', nowSub:'the book I have open today', rightNow:'right now', stats:'Numbers in the margin', statsSub:'yes, I track this too', statLabels:['recorded finished books','with a recorded rating','average of books with a rating'], history:'The last five', historySub:'the rest can stay on the shelf', close:'Five are enough to show what has been on my desk without turning this into an endless catalogue.' },
+  pt: { title:'Notas e leituras', description:'Notas pessoais, registros de leitura, livros selecionados e estatísticas de leitura de Romina Caubarrere.', back:'Voltar ao estúdio', skip:'Pular para o conteúdo principal', kicker:'coisas que anoto e coisas que sublinho', before:'Primeiro escrevo. Depois, ', emphasis:'leio', intro:'Minhas notas têm seu próprio lugar porque dizem bastante sobre como penso. Mais abaixo fica a estante: meu registro de leitura, cinco leituras registradas e alguns números que gosto de acompanhar.', notes:'minhas notas', labels:['curiosidade, perguntas e rabbit holes','comunicação, clareza e feedback'], read:'Ler', now:'Lendo agora', nowSub:'o livro que está aberto hoje', rightNow:'agora mesmo', stats:'As contas na margem', statsSub:'sim, até isso eu meço', statLabels:['leituras concluídas registradas','com avaliação registrada','média das leituras com avaliação'], history:'As últimas cinco', historySub:'o resto pode ficar na estante', close:'Cinco bastam para contar o que passou pela minha mesa sem transformar isto em um catálogo infinito.' }
 }[lang];
 const title = `${copy.title} | Romina Caubarrere`;
 const description = copy.description;
@@ -96,13 +97,13 @@ const homeHref = lang === 'es' ? '/personal/#lecturas' : `/personal/${lang}.html
 
       <section class="reading-section" aria-labelledby="now-title">
         <div class="reading-section-head">
-          <h2 id="now-title">{copy.now}</h2>
-          <p>{copy.nowSub}</p>
+          <h2 id="now-title">{snapshot.heading}</h2>
+          <p>{snapshot.latest}</p>
         </div>
         <div class="reading-now">
           <img class="reading-now-cover" src={displayedCurrentReading.coverUrl} alt={readingCoverAlt(lang, displayedCurrentReading.title, displayedCurrentReading.author)} referrerpolicy="no-referrer" />
           <div>
-            <span class="reading-kicker">{copy.rightNow}</span>
+            <span class="reading-kicker">{snapshot.previous}</span>
             <strong>{displayedCurrentReading.title}</strong>
             <span>{home.by} {displayedCurrentReading.author}</span>
             <time datetime={displayedCurrentReading.updatedAt}>{readingUpdatedLabel(lang)}</time>
@@ -114,7 +115,7 @@ const homeHref = lang === 'es' ? '/personal/#lecturas' : `/personal/${lang}.html
         <section class="reading-section" aria-labelledby="stats-title">
           <div class="reading-section-head">
             <h2 id="stats-title">{copy.stats}</h2>
-            <p>{copy.statsSub}</p>
+            <p>{copy.statsSub} · {snapshot.statistics}</p>
           </div>
           <ul class="reading-stats">
             <li class="reading-stat"><strong>{readingStats.totalFinished}</strong><span>{copy.statLabels[0]}</span></li>
@@ -127,7 +128,7 @@ const homeHref = lang === 'es' ? '/personal/#lecturas' : `/personal/${lang}.html
       <section class="reading-section" aria-labelledby="history-title">
         <div class="reading-section-head">
           <h2 id="history-title">{copy.history}</h2>
-          <p>{copy.historySub}</p>
+          <p>{snapshot.statistics}</p>
         </div>
         <ol class="reading-history">
           {recentReading.map((book, index) => {

@@ -387,7 +387,7 @@ test('WEB-050 concentra los intereses personales cerca del final', () => {
 test('WEB-141 publica Leyendo ahora desde el export personal estable', () => {
   const personalBlock = html.match(/<section class="reads" id="lecturas">([\s\S]*?)<\/section>/i);
   assert.ok(personalBlock, 'No se encontró el bloque personal de lecturas');
-  assert.match(personalBlock[1], /leyendo ahora/i);
+  assert.match(personalBlock[1], /registro de lectura/i);
   assert.match(personalBlock[1], /La Guerra del Arte/);
   assert.match(personalBlock[1], /Steven Pressfield, David Alpuche, Shawn Coyne/);
   assert.match(personalBlock[1], /<time class="ba" datetime="2026-08-22">/);

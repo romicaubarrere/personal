@@ -10,17 +10,21 @@ const reading = await readFile(join(root, 'dist', 'lecturas.html'), 'utf8');
 const display = await readFile(join(root, 'src', 'data', 'reading-display.ts'), 'utf8');
 
 test('WEB-138 prioriza escritura antes que lectura en home y página completa', () => {
-  assert.ok(home.indexOf('mis notas') < home.indexOf('leyendo ahora'));
-  assert.ok(reading.indexOf('mis notas') < reading.indexOf('Leyendo ahora'));
+  assert.ok(home.indexOf('mis notas') < home.indexOf('Registro de lectura'));
+  assert.ok(reading.indexOf('mis notas') < reading.indexOf('Registro de lectura'));
   assert.match(home, /Lo que <em>escribo<\/em> y lo que leo/);
   assert.match(reading, /Primero escribo\. Después, <em>leo<\/em>/);
 });
 
-test('WEB-138 publica Reina de sombras como lectura actual', () => {
+test('WEB-138 conserva el último registro de lectura y muestra el avance confirmado', () => {
   assert.match(display, /title: 'Reina de sombras'/);
   assert.match(display, /author: 'Sarah J\. Maas'/);
   assert.match(home, /Reina de sombras/);
   assert.match(reading, /Reina de sombras/);
+  for (const page of [home, reading]) {
+    assert.match(page, /Imperio de tormentas/);
+    assert.match(page, /Lectura actual por confirmar/);
+  }
 });
 
 test('WEB-138 limita la muestra pública a cinco lecturas con portadas remotas', () => {

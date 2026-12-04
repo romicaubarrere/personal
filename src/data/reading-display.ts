@@ -51,3 +51,19 @@ export function readingUpdatedLabel(lang: ReadingLanguage) {
 export function readingCoverAlt(lang: ReadingLanguage, title: string, author: string) {
   return lang === 'en' ? 'Cover of ' + title + ' by ' + author : lang === 'pt' ? 'Capa de ' + title + ', de ' + author : 'Portada de ' + title + ', de ' + author;
 }
+
+export const readingSnapshot = {
+  exportedAt: '2026-08-22',
+  confirmedFinished: { title: 'Imperio de tormentas', author: 'Sarah J. Maas', confirmedAt: '2026-09-08' }
+} as const;
+
+export function readingSnapshotCopy(lang: ReadingLanguage) {
+  const book = readingSnapshot.confirmedFinished;
+  const confirmed = formatReadingDate(book.confirmedAt, lang);
+  const exported = formatReadingDate(readingSnapshot.exportedAt, lang);
+  return {
+    es: { heading: 'Registro de lectura', previous: 'último libro en curso registrado', latest: `Para el ${confirmed} ya había terminado ${book.title}. Lectura actual por confirmar.`, statistics: `Registro al ${exported}` },
+    en: { heading: 'Reading record', previous: 'last recorded book in progress', latest: `I had finished ${book.title} by ${confirmed}. Current reading to be confirmed.`, statistics: `Record as of ${exported}` },
+    pt: { heading: 'Registro de leitura', previous: 'último livro em andamento registrado', latest: `Até ${confirmed}, já tinha terminado ${book.title}. Leitura atual a confirmar.`, statistics: `Registro de ${exported}` }
+  }[lang];
+}
