@@ -36,3 +36,10 @@ Trello al corte: 140 de 148 tickets en Done, cuatro en Doing y cuatro en Backlog
 6. Verificar los PR pendientes y el run de producción; recién después cerrar WEB-063 y WEB-072 si la titular confirma los puntos manuales.
 
 No se realizó este recorrido humano durante la presente auditoría. No se simulan resultados.
+
+## Seguimiento de la auditoría
+
+- PR #200, #202, #203, #204 y #205: integrados y con verificación de producción aprobada. La fotografía profesional aprobada se publica en las tres portadas. El registro de lecturas se presenta como histórico hasta recibir datos nuevos.
+- PR #206: integrado; CI y despliegue en [run 47448567925](https://github.com/romicaubarrere/personal/actions/runs/47448567925) completados correctamente. El buzón sigue oculto sin un endpoint real.
+- Trello: 144/148 tickets cerrados al último corte. Cuatro pendientes: actualización de lecturas, activación del buzón, revisión manual WEB-063 y cierre WEB-072.
+- El navegador local del agente rechazó la navegación por política del entorno. Se agrega evidencia visual reproducible desde GitHub Actions (capturas Chromium desktop y móvil emulado de portadas, biblioteca, Comunidad, Cómo trabajo, Formación y Lecturas en ES/EN/PT). Los archivos se guardan como artefacto de CI durante siete días, no se publican en Pages. No se considera sustituto de Safari real, hardware físico, lector de pantalla ni aprobación editorial.
