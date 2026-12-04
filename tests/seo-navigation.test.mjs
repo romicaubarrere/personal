@@ -473,7 +473,8 @@ test('los landmarks de navegación y sus estados activos son inequívocos', asyn
     for (const button of source.match(/<button\b[^>]*\baria-controls="[^"]+"[^>]*>/gi) ?? []) {
       const target = button.match(/\baria-controls="([^"]+)"/i)?.[1];
       assert.ok(target && ids(source).has(target), `${route}: aria-controls apunta a un destino inexistente`);
-      assert.match(button, /\baria-expanded="(?:true|false)"/i, `${route}: control desplegable sin estado inicial`);
+      if (/\brole="tab"/i.test(button)) assert.match(button, /\baria-selected="(?:true|false)"/i, `${route}: pestaña sin estado inicial`);
+      else assert.match(button, /\baria-expanded="(?:true|false)"/i, `${route}: control desplegable sin estado inicial`);
     }
   }
 });
