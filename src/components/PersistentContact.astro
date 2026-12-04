@@ -8,3 +8,7 @@ const href = home ? '#contacto' : lang === 'es' ? '/personal/#contacto' : `/pers
 const label = {es:'Ir a las opciones de contacto',en:'Go to contact options',pt:'Ir para as opções de contato'}[lang];
 ---
 <a class="contact-tab" href={href} aria-label={label} data-analytics-event="persistent_contact_click" hidden={hidden || undefined}>{copy.talk}</a>
+
+<script>
+  import '../scripts/analytics.js';
+</script>
