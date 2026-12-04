@@ -202,6 +202,12 @@ Documentación relacionada:
 - [Portfolio en Confluence](https://personal-romi.atlassian.net/wiki/spaces/PM/pages/1114277/Portfolio)
 - [Trazabilidad de entrega](./delivery-traceability.md)
 
+### Diciembre de 2026 · recuperar coherencia antes del cierre
+
+La revisión de uso del sitio dio lugar a una ronda de mejoras que priorizó la experiencia sobre la suma de funcionalidades. Se unificó Comunidad entre idiomas, se corrigieron el selector y los registros de Lecturas, se reutilizó el botón de contacto y se compactaron los resúmenes de proyectos sin eliminar los libros interactivos. El presupuesto CSS detectó una regresión y obligó a simplificar estilos en lugar de ampliar el límite. Se incorporó el retrato aprobado por Romina manteniendo el marco original y se distinguió el historial de lectura confirmado de la información todavía pendiente.
+
+Evidencia: [#199](https://github.com/romicaubarrere/personal/pull/199), [#200](https://github.com/romicaubarrere/personal/pull/200), [#201](https://github.com/romicaubarrere/personal/pull/201), [#202](https://github.com/romicaubarrere/personal/pull/202), [#203](https://github.com/romicaubarrere/personal/pull/203), [#204](https://github.com/romicaubarrere/personal/pull/204), [#205](https://github.com/romicaubarrere/personal/pull/205). La [auditoría de cierre](./release-audit-2026-12-04.md) distingue las verificaciones automatizadas de los recorridos manuales aún pendientes.
+
 ## Línea base verificable · 23 de agosto de 2026
 
 Esta fotografía permite leer los hitos anteriores sin confundir métricas históricas con el estado vigente en el commit `67c00d2`:

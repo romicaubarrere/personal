@@ -1,4 +1,5 @@
 ---
+import FeedbackForm from './FeedbackForm.astro';
 import { HOME_COPY, type HomeLanguage } from '../../data/home-copy';
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
@@ -34,5 +35,6 @@ const copy = HOME_COPY[lang];
           data-analytics-event="contact_cv_download"
         >CV</a>
       </div>
+      <FeedbackForm {lang} />
     </div>
   </section>
