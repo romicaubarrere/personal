@@ -1,0 +1,38 @@
+# Auditoría de cierre del portfolio · 4 de diciembre de 2026
+
+## Alcance y evidencia
+
+Revisión de repositorio, Trello, contratos de testing y ejecuciones de GitHub Actions. Línea base integrada en main al corte: `decf4004b94e78501572a49dff00a9ec38b05dcc`. Esta revisión no equivale a una inspección humana en dispositivo físico ni a una certificación WCAG.
+
+| Área | Resultado al corte | Evidencia |
+| --- | --- | --- |
+| Navegación e idiomas | Selector de Comunidad publicado y verificado | [PR #199](https://github.com/romicaubarrere/personal/pull/199), [run 47442212558](https://github.com/romicaubarrere/personal/actions/runs/47442212558) |
+| Diseño de Comunidad | Plantilla compartida ES/EN/PT, título y cifras responsive; publicado | [PR #201](https://github.com/romicaubarrere/personal/pull/201), [run 47443647021](https://github.com/romicaubarrere/personal/actions/runs/47443647021) |
+| Lecturas e i18n | PR integrado; despliegue pendiente de confirmación al corte | [PR #200](https://github.com/romicaubarrere/personal/pull/200), [run 47444795114](https://github.com/romicaubarrere/personal/actions/runs/47444795114) |
+| Contacto | Componente compartido; CI anterior aprobado, rama actualizada pendiente de revalidar | [PR #202](https://github.com/romicaubarrere/personal/pull/202) |
+| Proyectos | Nueve libros y alternativa desplegable; CI detectó exceso del presupuesto CSS de 85 KiB. Se redujeron estilos sin aumentar el límite; nueva validación pendiente | [PR #203](https://github.com/romicaubarrere/personal/pull/203), [run con fallo 47444414062](https://github.com/romicaubarrere/personal/actions/runs/47444414062) |
+| Contenido de lecturas | Registro fechado; avance confirmado sin inventar fecha de finalización, valoración o totales | [reading-now.md](./reading-now.md) |
+| Entrega y QA | GitHub Pages, validación pre-merge, artefacto probado y verificación posterior; estrategia de QA vigente | [qa-strategy.md](./qa-strategy.md) |
+
+Trello al corte: 140 de 148 tickets en Done, cuatro en Doing y cuatro en Backlog. Las cifras corresponden a la consulta del 4 de diciembre; no constituyen porcentaje de calidad ni garantizan ausencia de defectos.
+
+## Riesgos y cierre
+
+- Performance: mantener límites de transferencia existentes (CSS 85 KiB, JavaScript 220 KiB, recursos compartidos 500 KiB). El fallo de #203 demuestra que el margen de CSS requiere vigilancia; no se declara resuelto hasta CI.
+- Accesibilidad: tests de teclado, foco, semántica y movimiento reducido aportan evidencia automatizada, no certificación WCAG. Falta lector de pantalla real y revisión humana.
+- Compatibilidad: Chromium desktop y móvil, smoke Firefox y WebKit; falta Safari real y hardware físico.
+- Contenido: no publicar una lectura actual, fechas exactas o estadísticas nuevas sin confirmación. El export de agosto sigue siendo histórico. No publicar nueva fotografía sin aprobación.
+- Contacto: se conserva la decisión previa de ocultar el CTA flotante en portada y Formación; se unifica donde se muestra. No se añaden proveedores ni cuentas.
+- Publicación: mantener GitHub Pages gratuito y su URL canónica. WEB-072 depende de WEB-063; no es necesario comprar dominio.
+- Buzón: WEB-083 requiere endpoint configurado por la titular, sin credenciales en código ni envío real hasta disponer de ese endpoint.
+
+## Recorrido manual para WEB-063
+
+1. Abrir la portada y las rutas de Comunidad, Cómo trabajo, Formación y Lecturas en Safari real de escritorio y móvil; comprobar tamaños, cortes, superposiciones y navegación ES/EN/PT.
+2. Recorrer sin mouse desde el enlace de salto hasta proyectos, índice, diálogo, cierre y contacto; confirmar foco visible y retorno al control original.
+3. Usar VoiceOver u otro lector real: títulos, selector, estados de tarjetas, lista alternativa y diálogo, comprobando orden y nombres.
+4. Revisar textos, CV, capturas, evidencias de proyectos y enlaces desde el criterio editorial/confidencial de la titular.
+5. Confirmar enlaces de contacto y que no haya acciones flotantes que tapen contenido. Registrar dispositivo, navegador, ruta, resultado y capturas si corresponde.
+6. Verificar los PR pendientes y el run de producción; recién después cerrar WEB-063 y WEB-072 si la titular confirma los puntos manuales.
+
+No se realizó este recorrido humano durante la presente auditoría. No se simulan resultados.

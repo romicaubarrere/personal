@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 const locales = {
-  es: { home: '/personal/', route: '/personal/lecturas.html', alt: /^Portada de/, heading: 'Leyendo ahora' },
-  en: { home: '/personal/en.html', route: '/personal/en/lecturas.html', alt: /^Cover of/, heading: 'Currently reading' },
-  pt: { home: '/personal/pt.html', route: '/personal/pt/lecturas.html', alt: /^Capa de/, heading: 'Lendo agora' }
+  es: { home: '/personal/', route: '/personal/lecturas.html', alt: /^Portada de/, heading: 'Registro de lectura' },
+  en: { home: '/personal/en.html', route: '/personal/en/lecturas.html', alt: /^Cover of/, heading: 'Reading record' },
+  pt: { home: '/personal/pt.html', route: '/personal/pt/lecturas.html', alt: /^Capa de/, heading: 'Registro de leitura' }
 } as const;
 
 for (const lang of ['es', 'en', 'pt'] as const) {
@@ -22,6 +22,7 @@ for (const lang of ['es', 'en', 'pt'] as const) {
     await expect(page).toHaveURL(url => url.pathname === data.route);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('#now-title')).toHaveText(data.heading);
+    await expect(page.locator('.reading-section-head').first()).toContainText('Imperio de tormentas');
     await expect(page.locator('.reading-now time')).toHaveAttribute('datetime', iso!);
     await expect(page.locator('.reading-now time')).toContainText(expectedDate);
     await expect(page.locator('.reading-now-cover')).toHaveAttribute('alt', data.alt);
