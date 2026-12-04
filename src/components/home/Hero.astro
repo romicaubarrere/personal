@@ -3,6 +3,7 @@ import { HOME_COPY, type HomeLanguage } from '../../data/home-copy';
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
 const copy = HOME_COPY[lang];
+const portraitAlt = {es:'Retrato profesional de Romina Caubarrere',en:'Professional portrait of Romina Caubarrere',pt:'Retrato profissional de Romina Caubarrere'}[lang];
 const heroMessage = {
   es: 'Hago muchas preguntas, ordeno lo complejo y convierto decisiones en un plan que el equipo puede ejecutar.',
   en: 'I ask a lot of questions, bring order to complexity and turn decisions into a plan the team can execute.',
@@ -57,10 +58,7 @@ const heroMessage = {
       <div class="photo-tack">
         <span class="tape rose" style="top:-14px;left:50%;transform:translateX(-50%) rotate(3deg);"></span>
         <div class="polaroid">
-          <div class="portrait-mark" aria-hidden="true">
-            <span class="portrait-initials">RC</span>
-            <span class="portrait-role">PM</span>
-          </div>
+          <img class="portrait-photo" src="/personal/images/romi-portrait.webp" width="360" height="360" alt={portraitAlt} decoding="async" fetchpriority="high" />
           <span class="cap">Romi</span>
         </div>
       </div>
