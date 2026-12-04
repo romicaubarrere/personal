@@ -192,3 +192,11 @@
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
     .open-folder,.file-card,.project-sheet,.extra-note,.semester,.semester summary{transform:none!important;}
   }
+
+/* Community: reserve space for the fixed language selector at every viewport. */
+.community-topbar{padding-left:120px;gap:12px;align-items:flex-start}
+.community-topbar>a{flex-shrink:0}
+.community-topbar nav{min-width:0;overflow-x:auto;pointer-events:auto;scrollbar-width:none}
+.community-topbar nav a{white-space:nowrap;flex-shrink:0}
+@media(max-width:760px){.community-topbar{padding-left:108px;gap:4px}.community-topbar>a{margin-top:4px}.community-topbar nav{margin-top:4px}}
+@media(max-width:560px){.community-topbar{flex-wrap:wrap}.community-topbar nav{flex-basis:100%;margin-top:0;justify-content:flex-start}.community-topbar nav a{padding:8px 7px;font-size:10px}}
