@@ -63,9 +63,12 @@ jobs:
       - name: Build selected Astro revision
         env:
           PUBLIC_BUILD_SHA: ${{ steps.revision.outputs.selected_sha }}
+          PUBLIC_FEEDBACK_FORM_ENDPOINT: ${{ vars.PUBLIC_FEEDBACK_FORM_ENDPOINT }}
         run: npm run build
 
       - name: Test compiled site
+        env:
+          PUBLIC_FEEDBACK_FORM_ENDPOINT: ${{ vars.PUBLIC_FEEDBACK_FORM_ENDPOINT }}
         run: node --test
 
       - name: Install Playwright browsers
