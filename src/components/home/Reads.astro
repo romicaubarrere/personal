@@ -1,5 +1,5 @@
 ---
-import { displayedCurrentReading } from '../../data/reading-display';
+import { displayedCurrentReading, readingUpdatedLabel, readingCoverAlt } from '../../data/reading-display';
 import { HOME_COPY, type HomeLanguage } from '../../data/home-copy';
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
@@ -61,18 +61,18 @@ const readingLink = {
       <div class="lbl hand">{copy.readingNow}</div>
       <div class="bk">
         <div class="cover">
-          <img class="reading-cover-img" src={displayedCurrentReading.coverUrl} alt={displayedCurrentReading.coverAlt} loading="lazy" referrerpolicy="no-referrer" />
+          <img class="reading-cover-img" src={displayedCurrentReading.coverUrl} alt={readingCoverAlt(lang, displayedCurrentReading.title, displayedCurrentReading.author)} loading="lazy" referrerpolicy="no-referrer" />
         </div>
         <div>
           <div class="bt">{displayedCurrentReading.title}</div>
           <div class="ba">{copy.by} {displayedCurrentReading.author}</div>
           <time class="ba" datetime={displayedCurrentReading.updatedAt}>
-            {lang === 'es' ? `actualizado el ${displayedCurrentReading.updatedLabel}` : copy.updated}
+            {readingUpdatedLabel(lang)}
           </time>
         </div>
       </div>
       <p class="shelf-note">{copy.shelfNote}</p>
-      <a class="reading-ledger-link" href="lecturas.html" hreflang={lang === 'es' ? undefined : 'es'}>{readingLink}</a>
+      <a class="reading-ledger-link" href={lang === "es" ? "lecturas.html" : `${lang}/lecturas.html`} hreflang={lang}>{readingLink}</a>
       <div class="note-h">{copy.hobby}</div>
       <p class="language-note">{copy.languages}</p>
     </div>
