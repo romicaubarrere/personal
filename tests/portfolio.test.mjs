@@ -203,15 +203,22 @@ test('WEB-054 traduce íntegramente las notas y conecta cada idioma equivalente'
 test('el contraste de eventos se mantiene coherente en los tres idiomas', async () => {
   const english = await readFile(join(distRoot, 'en', 'comunidad-charlas.html'), 'utf8');
   const portuguese = await readFile(join(distRoot, 'pt', 'comunidad-charlas.html'), 'utf8');
-
   assert.match(english, /I compared the Advocu record with my LinkedIn activity/);
-  assert.match(english, /Organizer and panelist/);
+  assert.match(english, /In addition to organizing it, I joined the panel/);
   assert.match(english, /20 Mar 2026/);
   assert.match(english, /Auditorio San José/);
   assert.match(portuguese, /Comparei o registro do Advocu com minha atividade no LinkedIn/);
-  assert.match(portuguese, /Organização e painelista/);
+  assert.match(portuguese, /Além de organizar, participei do painel/);
   assert.match(portuguese, /20 mar 2026/);
   assert.match(portuguese, /Auditorio San José/);
+  for (const source of [communityDocument, english, portuguese]) {
+    assert.equal((source.match(/class="community-note"/g) ?? []).length, 6);
+    assert.equal((source.match(/class="talk-card"/g) ?? []).length, 10);
+    assert.equal((source.match(/class="org-event"/g) ?? []).length, 5);
+    const positions = ['comunidades','registro-charlas','organizacion'].map(id => source.indexOf('id="' + id + '"'));
+    assert.ok(positions[0] >= 0 && positions[0] < positions[1] && positions[1] < positions[2]);
+    assert.doesNotMatch(source, /data-contract-compat/);
+  }
 });
 
 test('el blog publica una nota real con estructura reutilizable y accesible', () => {
@@ -425,12 +432,12 @@ test('la experiencia profesional es cronológica, verificable y separa la mentor
 
 test('T8 publica comunidad y el registro completo de charlas sin inventar campos', () => {
   assert.match(html, /href="comunidad-charlas\.html"/);
-  assert.match(communityHtml, /<h1>Comunidad y charlas, <em>sin mezclar los papeles<\/em><\/h1>/);
+  assert.match(communityHtml, /<h1>Primero la comunidad\. Después, <em>tomar la palabra\.<\/em><\/h1>/);
   assert.match(communityHtml, /id="comunidades"/);
   assert.match(communityHtml, /id="comunidad-en-accion"/);
   assert.match(communityHtml, /id="registro-charlas"/);
-  assert.equal((communityHtml.match(/class="extra-note"/g) ?? []).length, 6);
-  assert.equal((communityHtml.match(/class="project-sheet"/g) ?? []).length, 18);
+  assert.equal((communityHtml.match(/class="community-note"/g) ?? []).length, 6);
+  assert.equal((communityHtml.match(/class="talk-card"/g) ?? []).length, 10);
   for (const event of [
     'Presentación de habITar',
     'Break the Pattern',
@@ -444,29 +451,22 @@ test('T8 publica comunidad y el registro completo de charlas sin inventar campos
     'Gala de clausura LPF Hackathon'
   ]) assert.match(communityHtml, new RegExp(event));
   assert.match(communityHtml, /Fecha por confirmar/);
-  assert.match(communityHtml, /No relleno esos huecos por intuici&oacute;n/);
   assert.match(communityHtml, /5 eventos organizados/);
   assert.match(communityHtml, /Innovación Financiera: hablemos de inversión y tecnología/);
   assert.match(communityHtml, /Redefine Possible · IWD 2025/);
   assert.match(communityHtml, /CX: Poniendo a las personas en el centro/);
   assert.match(communityHtml, /Break the Pattern: desafiando estereotipos en TI/);
   assert.match(communityHtml, /Datos en acción: análisis y automatizaciones/);
-  assert.match(communityHtml, /Contrast&eacute; el registro de Advocu con mi actividad de LinkedIn/);
   assert.match(communityHtml, /8 mar 2025/);
   assert.match(communityHtml, /30 jul 2026/);
   assert.match(communityHtml, /Espacio Colabora · Sala E · Montevideo/);
   assert.match(communityHtml, /Auditorio San José · Universidad Católica del Uruguay/);
-  assert.match(communityHtml, /20 mar 2026 · Panelista/);
-  assert.match(communityHtml, /Organización y panelista/);
-  assert.match(communityHtml, /Próspera/);
-  assert.equal((communityHtml.match(/cifra de Advocu/g) ?? []).length, 5);
-  assert.equal((communityHtml.match(/<strong>Responsabilidades:<\/strong>/g) ?? []).length, 5);
-  assert.equal((communityHtml.match(/<strong>Resultado:<\/strong>/g) ?? []).length, 5);
-  assert.equal((communityHtml.match(/La evidencia disponible no desglosa responsabilidades individuales/g) ?? []).length, 4);
   assert.doesNotMatch(communityHtml, /<div class="code">0\d<\/div>/);
-  assert.match(communityHtml, /<div class="code">PAN<\/div>/);
-  assert.match(communityHtml, /<div class="code">ORA<\/div>/);
-  assert.match(communityHtml, /<div class="code">PON<\/div>/);
+  assert.equal((communityHtml.match(/class="org-event"/g) ?? []).length, 5);
+  assert.match(communityHtml, /Contrasté el registro de Advocu con mi actividad de LinkedIn/);
+  assert.match(communityHtml, /responsabilidades individuales sin confirmar/);
+  assert.match(communityHtml, /Además de organizarlo, participé del panel/);
+  for (const count of [50,55,65,25]) assert.match(communityHtml, new RegExp(count + ' asistentes'));
 });
 
 test('la forma de trabajo presenta cuatro momentos concretos', () => {

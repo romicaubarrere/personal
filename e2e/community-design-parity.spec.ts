@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test';
+
+const routes = {
+  es: '/personal/comunidad-charlas.html',
+  en: '/personal/en/comunidad-charlas.html',
+  pt: '/personal/pt/comunidad-charlas.html'
+} as const;
+for (const lang of ['es','en','pt'] as const) {
+  test(`community shares the redesigned layout in ${lang}`, async ({page}) => {
+    await page.goto(routes[lang]);
+    await expect(page.locator('html')).toHaveAttribute('lang',lang);
+    await expect(page.locator('.community-note')).toHaveCount(6);
+    await expect(page.locator('.talk-card')).toHaveCount(10);
+    await expect(page.locator('.org-event')).toHaveCount(5);
+    const sections = await page.locator('main > section').evaluateAll(nodes => nodes.map(n => n.id));
+    expect(sections).toEqual(['comunidades','registro-charlas','organizacion']);
+    const card = page.locator('.community-note').first();
+    await card.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(card).toHaveAttribute('open','');
+    await expect(card.locator('.contribution')).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(card).not.toHaveAttribute('open','');
+    const title = page.locator('.hero-copy h1');
+    await expect(title).toBeVisible();
+    await expect(title.locator('em')).toHaveText(/\.$/);
+    const counts = page.locator('.community-counts span');
+    await expect(counts).toHaveCount(2);
+    await expect(counts.first()).toHaveText(/^6 /);
+    await expect(counts.last()).toHaveText(/^10 /);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
+    for (const locator of [title, page.locator('.community-counts')]) {
+      expect(await locator.evaluate(n => n.scrollWidth <= n.clientWidth + 2)).toBe(true);
+    }
+  });
+}
