@@ -792,16 +792,28 @@ test('los enlaces de navegación no dependen de hover', () => {
   assert.match(html, /nav a\{top:0;width:100%/);
 });
 
-test('el contacto persistente es accesible, táctil y deja preparado su evento de analítica', () => {
-  assert.match(
-    html,
-    /<a class="contact-tab" href="#contacto" aria-label="Ir a las opciones de contacto" data-analytics-event="persistent_contact_click">Hablemos<\/a>/
-  );
-  assert.match(html, /\.contact-tab\{position:fixed;/);
-  assert.match(html, /bottom:max\(16px,env\(safe-area-inset-bottom\)\)/);
-  assert.match(html, /min-height:48px/);
-  assert.match(html, /\.contact-tab:focus-visible\{outline:3px solid var\(--cream\)/);
-  assert.match(html, /@media\(max-width:760px\)[\s\S]*?\.contact-tab\{[^}]*min-height:46px/);
+test('el contacto persistente comparte diseño, destino y analítica entre idiomas', async () => {
+  const styles = await readFile(join(repositoryRoot, 'src', 'styles', 'persistent-contact.css'), 'utf8');
+  assert.match(htmlDocument, /<a class="contact-tab" href="#contacto" aria-label="Ir a las opciones de contacto" data-analytics-event="persistent_contact_click" hidden>Hablemos<\/a>/);
+  for (const lang of ['es','en','pt']) {
+    const prefix = lang === 'es' ? '' : lang + '/';
+    const href = lang === 'es' ? '/personal/#contacto' : '/personal/' + lang + '.html#contacto';
+    for (const route of ['como-trabajo.html','comunidad-charlas.html']) {
+      const source = await readFile(join(distRoot, prefix + route), 'utf8');
+      const tags = source.match(/<a class="contact-tab"[^>]*>/g) ?? [];
+      assert.equal(tags.length, 1, prefix + route);
+      assert.ok(tags[0].includes('href="' + href + '"'));
+      assert.match(tags[0], /aria-label="[^"]+"/);
+      assert.match(tags[0], /data-analytics-event="persistent_contact_click"/);
+      assert.doesNotMatch(tags[0], /\bhidden\b/);
+    }
+  }
+  assert.match(styles, /\.contact-tab\{position:fixed;/);
+  assert.match(styles, /bottom:max\(16px,env\(safe-area-inset-bottom\)\)/);
+  assert.match(styles, /min-height:48px/);
+  assert.match(styles, /\.contact-tab:focus-visible\{outline:3px solid var\(--cream\)/);
+  assert.match(styles, /@media\(max-width:760px\)[\s\S]*?\.contact-tab\{[^}]*min-height:46px/);
+  assert.match(styles, /prefers-reduced-motion:reduce/);
 });
 
 test('las microinteracciones orientan con mouse, teclado y tacto sin sumar JavaScript', () => {
