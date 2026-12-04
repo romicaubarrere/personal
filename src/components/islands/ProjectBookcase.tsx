@@ -73,11 +73,11 @@ function Page({ page, project }: { page: ProjectPage | null; project: ProjectBoo
 
 export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es' | 'en' | 'pt'; projects: ProjectBook[] }) {
   const copy = lang === 'en' ? {
-    title: <>My project <em>bookshelf</em></>, hint: 'open a book and turn its pages →', region: 'Scrollable project bookshelf', summaries: 'Project summaries', open: 'Open case study', shelf: 'there is still room on the shelf', project: 'Project', close: 'Close project', previous: 'previous', next: 'next', arrows: 'use the arrows or ← →'
+    title: <>My project <em>bookshelf</em></>, hint: 'open a book and turn its pages →', region: 'Scrollable project bookshelf', summaries: 'Project summaries', listTitle: 'Prefer a list? Explore the project summaries', listHint: 'All cases in a compact reading list', open: 'Open case study', shelf: 'there is still room on the shelf', project: 'Project', close: 'Close project', previous: 'previous', next: 'next', arrows: 'use the arrows or ← →'
   } : lang === 'pt' ? {
-    title: <>Minha <em>estante</em> de projetos</>, hint: 'abra um livro e folheie suas páginas →', region: 'Estante de projetos rolável', summaries: 'Resumo dos projetos', open: 'Abrir caso', shelf: 'ainda há espaço na estante', project: 'Projeto', close: 'Fechar projeto', previous: 'anterior', next: 'próxima', arrows: 'use as setas ou ← →'
+    title: <>Minha <em>estante</em> de projetos</>, hint: 'abra um livro e folheie suas páginas →', region: 'Estante de projetos rolável', summaries: 'Resumo dos projetos', listTitle: 'Prefere uma lista? Explore os resumos dos projetos', listHint: 'Todos os casos em uma lista compacta', open: 'Abrir caso', shelf: 'ainda há espaço na estante', project: 'Projeto', close: 'Fechar projeto', previous: 'anterior', next: 'próxima', arrows: 'use as setas ou ← →'
   } : {
-    title: <>Mi <em>estante</em> de proyectos</>, hint: 'tocá un libro para abrirlo y pasar sus páginas →', region: 'Estante de proyectos desplazable', summaries: 'Resumen de proyectos', open: 'Abrir caso', shelf: 'todavía queda lugar en el estante', project: 'Proyecto', close: 'Cerrar proyecto', previous: 'anterior', next: 'siguiente', arrows: 'tocá las flechas o ← →'
+    title: <>Mi <em>estante</em> de proyectos</>, hint: 'tocá un libro para abrirlo y pasar sus páginas →', region: 'Estante de proyectos desplazable', summaries: 'Resumen de proyectos', listTitle: '¿Preferís una lista? Explorá los resúmenes de proyectos', listHint: 'Todos los casos en una lista compacta', open: 'Abrir caso', shelf: 'todavía queda lugar en el estante', project: 'Proyecto', close: 'Cerrar proyecto', previous: 'anterior', next: 'siguiente', arrows: 'tocá las flechas o ← →'
   };
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
@@ -376,7 +376,13 @@ export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es'
           </div>
           <svg className="potplant" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><use href="#pot" /></svg>
         </div>
-        <ul className="project-summaries" aria-label={copy.summaries}>
+        <details className="project-summary-index">
+          <summary className="project-index-toggle">
+            <span><strong>{copy.listTitle}</strong><small>{copy.listHint}</small></span>
+            <span className="project-index-count" aria-hidden="true">{projects.filter((book) => book.summary).length}</span>
+            <span className="project-index-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <ul className="project-summaries" aria-label={copy.summaries}>
           {projects.filter((book) => book.summary).map((book) => {
             const legacyBook = LEGACY_BOOK_IDS.has(book.id);
             return (
@@ -402,6 +408,7 @@ export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es'
             );
           })}
         </ul>
+        </details>
         <div className="shelfhint hand">{copy.shelf}</div>
       </section>
 
