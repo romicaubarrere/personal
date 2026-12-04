@@ -10,7 +10,8 @@
   /* etiquetas colgadas, como en la portada */
   .topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:start;padding:0 24px;pointer-events:none;}
   .topbar a{pointer-events:auto;position:relative;top:-2px;background:var(--iron);color:var(--cream);text-decoration:none;padding:10px 16px 9px;border-radius:0 0 9px 9px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:top .18s,background .18s,color .18s;}
-  .topbar nav{display:flex;gap:6px;}
+  .topbar nav{position:static;display:flex;flex-direction:row;width:auto;height:auto;padding:0;background:transparent;border-radius:0;box-shadow:none;gap:6px;pointer-events:auto;}
+  .topbar nav a{width:auto;flex-shrink:0;white-space:nowrap;}
   .topbar a:hover,.topbar a.is-active{top:2px;background:var(--green-deep);}
   .topbar a.is-active{color:#b8e4b9;}
   .back-short{display:none;}
@@ -190,10 +191,10 @@
     .open-folder,.file-card,.project-sheet,.extra-note,.semester,.semester summary{transform:none!important;}
   }
 
-/* Community: reserve space for the fixed language selector at every viewport. */
-.community-topbar{padding-left:120px;gap:12px;align-items:flex-start}
-.community-topbar>a{flex-shrink:0}
-.community-topbar nav{min-width:0;overflow-x:auto;pointer-events:auto;scrollbar-width:none}
-.community-topbar nav a{white-space:nowrap;flex-shrink:0}
-@media(max-width:760px){.community-topbar{padding-left:108px;gap:4px}.community-topbar>a{margin-top:4px}.community-topbar nav{margin-top:4px}}
-@media(max-width:560px){.community-topbar{flex-wrap:wrap}.community-topbar nav{flex-basis:100%;margin-top:0;justify-content:flex-start}.community-topbar nav a{padding:8px 7px;font-size:10px}}
+/* Internal navigation: reserve space for the fixed language selector. */
+:is(.community-topbar,.internal-topbar){padding-left:120px;gap:12px;align-items:flex-start}
+:is(.community-topbar,.internal-topbar)>a{flex-shrink:0}
+:is(.community-topbar,.internal-topbar) nav{min-width:0;overflow-x:auto;pointer-events:auto;scrollbar-width:none}
+:is(.community-topbar,.internal-topbar) nav a{white-space:nowrap;flex-shrink:0}
+@media(max-width:760px){:is(.community-topbar,.internal-topbar){padding-left:108px;gap:4px}:is(.community-topbar,.internal-topbar)>a{margin-top:4px}:is(.community-topbar,.internal-topbar) nav{margin-top:4px}}
+@media(max-width:560px){:is(.community-topbar,.internal-topbar){flex-wrap:wrap}:is(.community-topbar,.internal-topbar) nav{flex-basis:100%;margin-top:0;justify-content:flex-start}:is(.community-topbar,.internal-topbar) nav a{padding:8px 7px;font-size:10px}}

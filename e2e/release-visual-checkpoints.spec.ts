@@ -24,6 +24,8 @@ for (const lang of ['es', 'en', 'pt'] as const) {
     const shelf = page.locator('#proyectos');
     await shelf.scrollIntoViewIfNeeded();
     await expect(shelf.locator('.spine')).toHaveCount(9);
+    const shelfHeading = shelf.locator('.hd');
+    await expect(shelfHeading).toHaveCSS('opacity', '1');
     await capture('library');
     const index = page.locator('.project-summary-index');
     await index.locator('summary').click();
