@@ -1,4 +1,6 @@
 ---
+import { feedbackEndpoint } from '../data/feedback-config.mjs';
+const feedbackEnabled = Boolean(feedbackEndpoint(import.meta.env.PUBLIC_FEEDBACK_FORM_ENDPOINT));
 interface Props { lang: 'es' | 'en' | 'pt' }
 
 const { lang } = Astro.props;
@@ -47,6 +49,11 @@ const copy = {
   }
 }[lang];
 
+const feedbackPrivacy = {
+  es: ['Buzón de sugerencias', 'Si utilizás el buzón, Formspree procesa el mensaje y lo reenvía a mi correo para que pueda revisar la sugerencia. No se pide nombre ni email; evitá incluir datos personales o sensibles. Este contenido no se envía a Umami.', 'Privacidad de Formspree'],
+  en: ['Suggestion box', 'If you use the suggestion box, Formspree processes the message and forwards it to my email so I can review your feedback. No name or email is requested; avoid including personal or sensitive data. This content is not sent to Umami.', 'Formspree privacy policy'],
+  pt: ['Caixa de sugestões', 'Se você usar a caixa de sugestões, o Formspree processa a mensagem e a encaminha ao meu email para que eu possa analisar a sugestão. Não é solicitado nome nem email; evite incluir dados pessoais ou sensíveis. Esse conteúdo não é enviado ao Umami.', 'Privacidade do Formspree']
+}[lang];
 const home = lang === 'es' ? '/personal/' : `/personal/${lang}.html`;
 ---
 
@@ -63,6 +70,7 @@ const home = lang === 'es' ? '/personal/' : `/personal/${lang}.html`;
       <div class="section-title"><span class="small">{copy.statusTitle}</span><h2>{copy.statusTitle}</h2><p>{copy.status}</p></div>
       <div class="project-stack">
         {copy.sections.map(([title, body], index) => <article class="project-sheet" style={`grid-column:span 6;--sheet-rotate:${index % 2 ? '.6deg' : '-.6deg'}`}><div><h2>{title}</h2><p>{body}</p></div></article>)}
+        {feedbackEnabled && <article class="project-sheet" style="grid-column:span 6"><div><h2>{feedbackPrivacy[0]}</h2><p>{feedbackPrivacy[1]}</p><p><a href="https://formspree.io/legal/privacy-policy/" rel="noopener noreferrer">{feedbackPrivacy[2]}</a></p></div></article>}
       </div>
       <p><a href="https://umami.is/privacy" rel="noopener noreferrer">{copy.provider}</a></p>
       <p>{copy.updated}</p>
