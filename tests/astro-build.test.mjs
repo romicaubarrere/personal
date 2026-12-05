@@ -147,7 +147,7 @@ test('la salida conserva assets públicos y cantidades académicas', async () =>
   assert.equal((formation.match(/<details\b/g) ?? []).length, 8);
   assert.equal((formation.match(/<li>/g) ?? []).length, 45);
   assert.equal((formation.match(/class="project-sheet"/g) ?? []).length, 4);
-  assert.equal((formation.match(/class="extra-note"/g) ?? []).length, 3);
+  assert.equal((formation.match(/class="extra-note"/g) ?? []).length, 6);
 });
 
 test('todas las rutas son Astro nativo y el adaptador legado ya no participa', async () => {
