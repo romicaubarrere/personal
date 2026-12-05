@@ -8,8 +8,8 @@ test('WEB-135 · el estante publica nueve proyectos verificables', async ({ page
   await page.goto('/personal/');
   const books = page.locator('#proyectos .spine');
   const summaries = page.locator('#proyectos .project-summary');
-  await expect(books).toHaveCount(9);
-  await expect(summaries).toHaveCount(9);
+  await expect(books).toHaveCount(10);
+  await expect(summaries).toHaveCount(10);
   await expect(page.getByRole('button', { name: 'Abrir proyecto: JavaMoment' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: juego mobile multijugador' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: El estudio de Romi' })).toBeVisible();
