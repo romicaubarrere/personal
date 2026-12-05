@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const workflow = await readFile(new URL('../src/components/home/Workflow.astro', import.meta.url), 'utf8');
 const strengths = await readFile(new URL('../src/components/home/Strengths.astro', import.meta.url), 'utf8');
-const workPage = await readFile(new URL('../src/pages/como-trabajo.astro', import.meta.url), 'utf8');
+const workPage = await readFile(new URL('../src/components/WorkPage.astro', import.meta.url), 'utf8');
 const talks = await readFile(new URL('../src/components/home/Talks.astro', import.meta.url), 'utf8');
 
 test('WEB-136 retira mise en place de la interfaz y explica el pasaje de idea a plan', () => {
