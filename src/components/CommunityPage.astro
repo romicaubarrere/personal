@@ -134,7 +134,7 @@ const talks = [graduationFor(lang), ...spanishTalks.map((item,i) => {
         {lang !== "es" && <span id={legacyAnchors[1]} class="community-anchor"></span>}
         <div class="stage-inner"><div class="section-title"><span class="small">{copy.stageKicker}</span><h2>{copy.stageHeading}<em>{copy.stageEm}</em></h2><p>{copy.stageIntro}</p></div>
           <div class="talk-grid">
-            {talks.map((talk) => <details class="talk-card"><summary><span class="talk-role">{talk.role}</span><h3>{talk.event}</h3><p class="talk-meta">{talk.date} · {talk.org}</p><span class="talk-open">{copy.detail}</span></summary><div class="talk-detail"><p><strong>{talk.place}</strong></p><p>{talk.topic}</p>{talk.note && <p>{talk.note}</p>}{"source" in talk && <p><a href={talk.source}>{talk.link}</a></p>}</div></details>)}
+            {talks.map((talk) => <details class="talk-card"><summary><span class="talk-role">{talk.role}</span><h3>{talk.event}</h3><p class="talk-meta">{talk.date} · {talk.org}</p><span class="talk-open">{copy.detail}</span></summary><div class="talk-detail"><p><strong>{talk.place}</strong></p><p>{talk.topic}</p>{talk.note && <p>{talk.note}</p>}{"source" in talk && <p><a href={talk.source}>{talk.link}</a> · <a href={talk.video}>{talk.videoLabel}</a></p>}</div></details>)}
           </div>
         </div>
       </section>

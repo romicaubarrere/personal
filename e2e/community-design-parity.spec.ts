@@ -27,7 +27,7 @@ for (const lang of ['es','en','pt'] as const) {
     const counts = page.locator('.community-counts span');
     await expect(counts).toHaveCount(2);
     await expect(counts.first()).toHaveText(/^6 /);
-    await expect(counts.last()).toHaveText(/^10 /);
+    await expect(counts.last()).toHaveText(/^11 /);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
     for (const locator of [title, page.locator('.community-counts')]) {
       expect(await locator.evaluate(n => n.scrollWidth <= n.clientWidth + 2)).toBe(true);
@@ -39,11 +39,14 @@ for (const lang of ['es','en','pt'] as const) {
   test(`graduation evidence in community and education · ${lang}`, async ({page}) => {
     const prefix = '/personal/' + (lang === 'es' ? '' : lang + '/');
     const source = 'https://utec.edu.uy/es/actividad/titulaciones-utec-este-noviembre-2026/';
+    const video = 'https://www.youtube.com/watch?v=5eC3rXiqtTI&t=654s';
     await page.goto(prefix + 'comunidad-charlas.html');
     const card = page.locator('.talk-card').first();
     await card.locator('summary').click();
     await expect(card.locator('a[href="' + source + '"]')).toBeVisible();
+    await expect(card.locator('a[href="' + video + '"]')).toBeVisible();
     await page.goto(prefix + 'formacion.html');
     await expect(page.locator('a[href="' + source + '"]')).toBeVisible();
+    await expect(page.locator('a[href="' + video + '"]')).toBeVisible();
   });
 }
