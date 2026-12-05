@@ -1,65 +1,69 @@
+---
+interface Props { lang?: 'es' | 'en' | 'pt' }
+const {lang='es'}=Astro.props;
+---
 <section class="experience" id="experiencia">
   <div class="experience-inner">
     <div class="hd reveal">
-      <h2>Experiencia, de hoy <em>hacia atr&aacute;s</em></h2>
-      <p>Distintos roles, el mismo hilo: entender qu&eacute; hace falta, ordenar el trabajo y ayudar a que otras personas puedan avanzar.</p>
+      <h2>{lang === 'es' ? <Fragment>Experiencia, de hoy</Fragment> : lang === 'en' ? "Experience, from today" : "Experiência, de hoje"} <em>{lang === 'es' ? <Fragment>hacia atr&aacute;s</Fragment> : lang === 'en' ? "backwards" : "para trás"}</em></h2>
+      <p>{lang === 'es' ? <Fragment>Distintos roles, el mismo hilo: entender qu&eacute; hace falta, ordenar el trabajo y ayudar a que otras personas puedan avanzar.</Fragment> : lang === 'en' ? "Different roles, the same thread: understand what is needed, organize the work and help others move forward." : "Funções diferentes, o mesmo fio: entender o que é necessário, organizar o trabalho e ajudar outras pessoas a avançar."}</p>
     </div>
     <div class="experience-ledger">
       <span class="experience-thread" aria-hidden="true"></span>
-      <ol class="experience-list" aria-label="Experiencia laboral en orden cronol&oacute;gico inverso">
+      <ol class="experience-list" aria-label={lang === "es" ? "Experiencia laboral en orden cronológico inverso" : lang === "en" ? "Work experience in reverse chronological order" : "Experiência profissional em ordem cronológica inversa"}>
         <li class="job-entry">
           <span class="stitch-marker" aria-hidden="true"></span>
           <article class="job-card reveal" style="--r:-.3deg">
-            <time class="job-period" datetime="2025-12">diciembre 2025 &middot; actualidad</time>
+            <time class="job-period" datetime="2025-12">{lang === 'es' ? <Fragment>diciembre 2025 &middot; actualidad</Fragment> : lang === 'en' ? "December 2025 · present" : "dezembro 2025 · atual"}</time>
             <div class="job-copy">
               <span class="job-org">eagerworks</span>
               <h3>Project Manager</h3>
-              <span class="job-type">Proyectos de software</span>
-              <p>Coordino proyectos de software junto a equipos de desarrollo, team leads y stakeholders. Facilito la planificaci&oacute;n y las ceremonias &aacute;giles, sigo el progreso, las entregas y los riesgos y mantengo prioridades, decisiones y pr&oacute;ximos pasos claros.</p>
+              <span class="job-type">{lang === 'es' ? <Fragment>Proyectos de software</Fragment> : lang === 'en' ? "Software projects" : "Projetos de software"}</span>
+              <p>{lang === 'es' ? <Fragment>Coordino proyectos de software junto a equipos de desarrollo, team leads y stakeholders. Facilito la planificaci&oacute;n y las ceremonias &aacute;giles, sigo el progreso, las entregas y los riesgos y mantengo prioridades, decisiones y pr&oacute;ximos pasos claros.</Fragment> : lang === 'en' ? "I coordinate software projects with development teams, team leads and stakeholders. I facilitate planning and agile ceremonies, track progress, deliveries and risks, and keep priorities, decisions and next steps clear." : "Coordeno projetos de software com equipes de desenvolvimento, team leads e stakeholders. Facilito o planejamento e as cerimônias ágeis, acompanho o progresso, as entregas e os riscos e mantenho prioridades, decisões e próximos passos claros."}</p>
             </div>
           </article>
         </li>
         <li class="job-entry">
           <span class="stitch-marker" aria-hidden="true"></span>
           <article class="job-card reveal" style="--r:.25deg">
-            <span class="job-period">octubre 2024 &middot; noviembre 2025</span>
+            <span class="job-period">{lang === 'es' ? <Fragment>octubre 2024 &middot; noviembre 2025</Fragment> : lang === 'en' ? "October 2024 · November 2025" : "outubro 2024 · novembro 2025"}</span>
             <div class="job-copy">
               <span class="job-org">UKG</span>
               <h3>Associate Product Manager</h3>
-              <span class="job-type">Producto digital y experiencia del empleado</span>
-              <p>Trabaj&eacute; con equipos multifuncionales para convertir insights y feedback en requisitos y prioridades de producto. Tambi&eacute;n particip&eacute; en el CAB, donde evalu&aacute;bamos cambios estrat&eacute;gicos.</p>
+              <span class="job-type">{lang === 'es' ? <Fragment>Producto digital y experiencia del empleado</Fragment> : lang === 'en' ? "Digital product and employee experience" : "Produto digital e experiência do funcionário"}</span>
+              <p>{lang === 'es' ? <Fragment>Trabaj&eacute; con equipos multifuncionales para convertir insights y feedback en requisitos y prioridades de producto. Tambi&eacute;n particip&eacute; en el CAB, donde evalu&aacute;bamos cambios estrat&eacute;gicos.</Fragment> : lang === 'en' ? "I worked with cross-functional teams to turn insights and feedback into product requirements and priorities. I also participated in the CAB, where we evaluated strategic changes." : "Trabalhei com equipes multifuncionais para transformar insights e feedback em requisitos e prioridades de produto. Também participei do CAB, onde avaliávamos mudanças estratégicas."}</p>
             </div>
           </article>
         </li>
         <li class="job-entry">
           <span class="stitch-marker" aria-hidden="true"></span>
           <article class="job-card reveal" style="--r:-.2deg">
-            <span class="job-period">junio 2023 &middot; febrero 2024</span>
+            <span class="job-period">{lang === 'es' ? <Fragment>junio 2023 &middot; febrero 2024</Fragment> : lang === 'en' ? "June 2023 · February 2024" : "junho 2023 · fevereiro 2024"}</span>
             <div class="job-copy">
               <span class="job-org">Plan Ceibal</span>
               <h3>Project Manager Trainee</h3>
-              <span class="job-type">Iniciativas tecnol&oacute;gicas</span>
-              <p>Planifiqu&eacute; proyectos y recursos, trabaj&eacute; sobre alcance y riesgos y segu&iacute; varias iniciativas en simult&aacute;neo, siempre alineadas con los objetivos del programa.</p>
+              <span class="job-type">{lang === 'es' ? <Fragment>Iniciativas tecnol&oacute;gicas</Fragment> : lang === 'en' ? "Technology initiatives" : "Iniciativas tecnológicas"}</span>
+              <p>{lang === 'es' ? <Fragment>Planifiqu&eacute; proyectos y recursos, trabaj&eacute; sobre alcance y riesgos y segu&iacute; varias iniciativas en simult&aacute;neo, siempre alineadas con los objetivos del programa.</Fragment> : lang === 'en' ? "I planned projects and resources, worked on scope and risks, and followed several initiatives simultaneously, always aligned with the program objectives." : "Planejei projetos e recursos, trabalhei com escopo e riscos e acompanhei várias iniciativas simultaneamente, sempre alinhadas aos objetivos do programa."}</p>
             </div>
           </article>
         </li>
         <li class="job-entry">
           <span class="stitch-marker" aria-hidden="true"></span>
           <article class="job-card reveal" style="--r:.2deg">
-            <span class="job-period">octubre 2022 &middot; junio 2023</span>
+            <span class="job-period">{lang === 'es' ? <Fragment>octubre 2022 &middot; junio 2023</Fragment> : lang === 'en' ? "October 2022 · June 2023" : "outubro 2022 · junho 2023"}</span>
             <div class="job-copy">
               <span class="job-org">Elemental Ciencias de la Computaci&oacute;n</span>
-              <h3>Docente de rob&oacute;tica y programaci&oacute;n</h3>
-              <span class="job-type">Educaci&oacute;n tecnol&oacute;gica</span>
-              <p>Di clases con aprendizaje basado en proyectos para acercar la rob&oacute;tica y la programaci&oacute;n en un entorno colaborativo. Ah&iacute; empez&oacute; buena parte de mi experiencia explicando temas t&eacute;cnicos con claridad.</p>
+              <h3>{lang === 'es' ? <Fragment>Docente de rob&oacute;tica y programaci&oacute;n</Fragment> : lang === 'en' ? "Robotics and programming teacher" : "Professora de robótica e programação"}</h3>
+              <span class="job-type">{lang === 'es' ? <Fragment>Educaci&oacute;n tecnol&oacute;gica</Fragment> : lang === 'en' ? "Technology education" : "Educação tecnológica"}</span>
+              <p>{lang === 'es' ? <Fragment>Di clases con aprendizaje basado en proyectos para acercar la rob&oacute;tica y la programaci&oacute;n en un entorno colaborativo. Ah&iacute; empez&oacute; buena parte de mi experiencia explicando temas t&eacute;cnicos con claridad.</Fragment> : lang === 'en' ? "I taught through project-based learning to bring robotics and programming into a collaborative setting. Much of my experience explaining technical topics clearly started there." : "Dei aulas com aprendizagem baseada em projetos para aproximar a robótica e a programação em um ambiente colaborativo. Ali começou boa parte da minha experiência explicando temas técnicos com clareza."}</p>
             </div>
           </article>
         </li>
       </ol>
-      <aside class="experience-mentoring reveal" aria-label="Desarrollo profesional separado de la experiencia laboral">
+      <aside class="experience-mentoring reveal" aria-label={lang === "es" ? "Desarrollo profesional separado de la experiencia laboral" : lang === "en" ? "Professional development separate from employment" : "Desenvolvimento profissional separado da experiência de trabalho"}>
         <span class="pin gold" aria-hidden="true"></span>
-        <h3>Programa de Mentoring PMI 2026</h3>
-        <p>Participo como mentee. Lo muestro por separado porque es una experiencia de desarrollo profesional y acompa&ntilde;amiento, no un cargo laboral.</p>
+        <h3>{lang === 'es' ? <Fragment>Programa de Mentoring PMI 2026</Fragment> : lang === 'en' ? "PMI Mentoring Program 2026" : "Programa de Mentoria PMI 2026"}</h3>
+        <p>{lang === 'es' ? <Fragment>Completé el ciclo como mentee. Lo muestro por separado porque es una experiencia de desarrollo profesional y acompa&ntilde;amiento, no un cargo laboral.</Fragment> : lang === 'en' ? "I completed the cycle as a mentee. I show it separately because it is a professional development and mentoring experience, not an employment role." : "Concluí o ciclo como mentorada. Mostro separadamente porque é uma experiência de desenvolvimento profissional e acompanhamento, não um cargo profissional."}</p>
       </aside>
     </div>
   </div>

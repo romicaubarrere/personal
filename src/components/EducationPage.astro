@@ -1,0 +1,221 @@
+---
+import { recentCredentialsFor } from '../data/recent-credentials';
+import { graduationFor } from '../data/graduation';
+import PersistentContact from './PersistentContact.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Experience from './home/Experience.astro';
+import '../styles/home.css';
+import '../styles/formation.css';
+
+interface Props { lang?: 'es' | 'en' | 'pt' }
+const {lang='es'}=Astro.props;
+const home = lang === 'es' ? '/personal/' : `/personal/${lang}.html`;
+const privacy = lang === 'es' ? '/personal/privacidad.html' : `/personal/${lang}/${lang === 'en' ? 'privacy' : 'privacidade'}.html`;
+const locale = {es:'es_UY',en:'en_US',pt:'pt_BR'}[lang];
+const title = {es:'Formación · Romina Caubarrere',en:'Education and experience | Romina Caubarrere',pt:'Formação e experiência | Romina Caubarrere'}[lang];
+const description = {es:'El recorrido académico de Romina Caubarrere: Licenciatura en Tecnologías de la Información en UTEC, proyectos y formación complementaria.',en:'Romina Caubarrere’s professional and academic path, including the IT degree at UTEC, projects and further learning.',pt:'A trajetória acadêmica e profissional de Romina Caubarrere: graduação em Tecnologia da Informação na UTEC, projetos e formação complementar.'}[lang];
+const spanishCanonical = 'https://romicaubarrere.github.io/personal/formacion.html';
+const canonical = lang === 'es' ? spanishCanonical : `https://romicaubarrere.github.io/personal/${lang}/formacion.html`;
+const alternates = [
+  { lang: 'es', href: spanishCanonical },
+  { lang: 'en', href: 'https://romicaubarrere.github.io/personal/en/formacion.html' },
+  { lang: 'pt', href: 'https://romicaubarrere.github.io/personal/pt/formacion.html' },
+  { lang: 'x-default', href: spanishCanonical }
+];
+---
+
+<style is:inline>.education-legacy-anchor{display:block;height:0;scroll-margin-top:72px}</style>
+<BaseLayout {lang} ogLocale={locale} {title} {description} {canonical} {alternates}>
+  <a class="skip-link" href="#main-content">{lang === 'es' ? <Fragment>Saltar al contenido principal</Fragment> : lang === 'en' ? "Skip to main content" : "Pular para o conteúdo principal"}</a>
+
+  <LanguageSwitcher current={lang} page="education" />
+  <div class="topbar internal-topbar">
+    <a href={`${home}#sobre`} aria-label={lang === "es" ? "Volver a Un vistazo a mi mundo" : lang === "en" ? "Back to a look into my world" : "Voltar a um pouco do meu mundo"}><span class="back-copy">{lang === 'es' ? <Fragment>&larr; Volver al estudio</Fragment> : lang === 'en' ? "← Back to the studio" : "← Voltar ao estúdio"}</span><span class="back-short" aria-hidden="true">{lang === 'es' ? <Fragment>&larr; Estudio</Fragment> : lang === 'en' ? "← Studio" : "← Estúdio"}</span></a>
+    <nav aria-label={lang === "es" ? "Secciones del recorrido" : lang === "en" ? "Journey sections" : "Seções do percurso"}>
+      <a href="#experiencia">{lang === 'es' ? <Fragment>Experiencia</Fragment> : lang === 'en' ? "Experience" : "Experiência"}</a>
+      <a href="#utec">UTEC</a>
+      <a href="#proyectos-academicos">{lang === 'es' ? <Fragment>Proyectos</Fragment> : lang === 'en' ? "Projects" : "Projetos"}</a>
+      <a href="#complementaria">{lang === 'es' ? <Fragment>Complementaria</Fragment> : lang === 'en' ? "Further learning" : "Formação complementar"}</a>
+    </nav>
+  </div>
+  <PersistentContact {lang} hidden />
+
+  <header class="academic-hero brick" id="inicio">
+    <div class="hero-inner">
+      <svg class="desk-fern left" viewBox="0 0 240 360" aria-hidden="true" focusable="false">
+        <path d="M116 356C123 272 118 169 89 36" fill="none" stroke="currentColor" stroke-width="6"/>
+        <g fill="currentColor">
+          <ellipse cx="92" cy="62" rx="42" ry="13" transform="rotate(-32 92 62)"/><ellipse cx="112" cy="88" rx="39" ry="12" transform="rotate(28 112 88)"/>
+          <ellipse cx="79" cy="111" rx="43" ry="13" transform="rotate(-27 79 111)"/><ellipse cx="119" cy="137" rx="41" ry="13" transform="rotate(29 119 137)"/>
+          <ellipse cx="79" cy="164" rx="38" ry="12" transform="rotate(-24 79 164)"/><ellipse cx="123" cy="190" rx="37" ry="12" transform="rotate(27 123 190)"/>
+          <ellipse cx="88" cy="216" rx="34" ry="11" transform="rotate(-22 88 216)"/><ellipse cx="126" cy="244" rx="31" ry="10" transform="rotate(25 126 244)"/>
+        </g>
+      </svg>
+      <svg class="desk-fern right" viewBox="0 0 240 360" aria-hidden="true" focusable="false">
+        <path d="M116 356C123 272 118 169 89 36" fill="none" stroke="currentColor" stroke-width="6"/>
+        <g fill="currentColor">
+          <ellipse cx="92" cy="62" rx="42" ry="13" transform="rotate(-32 92 62)"/><ellipse cx="112" cy="88" rx="39" ry="12" transform="rotate(28 112 88)"/>
+          <ellipse cx="79" cy="111" rx="43" ry="13" transform="rotate(-27 79 111)"/><ellipse cx="119" cy="137" rx="41" ry="13" transform="rotate(29 119 137)"/>
+          <ellipse cx="79" cy="164" rx="38" ry="12" transform="rotate(-24 79 164)"/><ellipse cx="123" cy="190" rx="37" ry="12" transform="rotate(27 123 190)"/>
+          <ellipse cx="88" cy="216" rx="34" ry="11" transform="rotate(-22 88 216)"/><ellipse cx="126" cy="244" rx="31" ry="10" transform="rotate(25 126 244)"/>
+        </g>
+      </svg>
+
+      <div class="open-folder" data-label={lang === "es" ? "formación" : lang === "en" ? "education" : "formação"}>
+        <div class="folder-pages">
+          <div class="hero-copy">
+            <span class="kick">{lang === 'es' ? <Fragment>mi carpeta acad&eacute;mica</Fragment> : lang === 'en' ? "my academic folder" : "minha pasta acadêmica"}</span>
+            <h1>{lang === 'es' ? <Fragment>Mi recorrido por UTEC,</Fragment> : lang === 'en' ? "My journey through UTEC," : "Meu percurso pela UTEC,"} <em>{lang === 'es' ? <Fragment>sin meterlo en una l&iacute;nea</Fragment> : lang === 'en' ? "without forcing it into one line" : "sem colocar tudo em uma linha"}</em></h1>
+            <p>{lang === 'es' ? <Fragment>Entr&eacute; en 2022 pensando que iba a aprender tecnolog&iacute;a. Aprend&iacute; eso, claro, pero tambi&eacute;n aprend&iacute; a trabajar con equipos, sostener proyectos cuando se complican y convertir problemas t&eacute;cnicos en decisiones concretas. En 2026 cerr&eacute; la carrera con habITar.</Fragment> : lang === 'en' ? "I started in 2022 thinking I would learn technology. I did, of course, but I also learned to work with teams, sustain projects when things get difficult and turn technical problems into concrete decisions. In 2026 I finished my degree with habITar." : "Entrei em 2022 pensando que aprenderia tecnologia. Aprendi isso, claro, mas também aprendi a trabalhar com equipes, sustentar projetos quando se complicam e transformar problemas técnicos em decisões concretas. Em 2026 concluí a graduação com o habITar."}</p>
+          </div>
+          <aside class="file-card">
+            <span class="label">{lang === 'es' ? <Fragment>Expediente 2022&ndash;2026</Fragment> : lang === 'en' ? "Academic record 2022–2026" : "Histórico 2022–2026"}</span>
+            <h2>{lang === 'es' ? <Fragment>Licenciatura en Tecnolog&iacute;as de la Informaci&oacute;n</Fragment> : lang === 'en' ? "Bachelor's degree in Information Technology" : "Graduação em Tecnologia da Informação"}</h2>
+            <p>{lang === 'es' ? <Fragment>UTEC, sede Minas. Plan 2018.</Fragment> : lang === 'en' ? "UTEC, Minas campus. 2018 curriculum." : "UTEC, campus Minas. Plano 2018."}</p>
+            <p><a href={graduationFor(lang).source}>{graduationFor(lang).education}</a></p>
+            <p><a href={graduationFor(lang).video}>{graduationFor(lang).videoLabel}</a></p>
+            <p class="spoiler">{lang === 'es' ? <Fragment>No termin&eacute; trabajando como programadora. Igual, saber c&oacute;mo se construye software cambia por completo c&oacute;mo gestiono.</Fragment> : lang === 'en' ? "I did not end up working as a programmer. Still, knowing how software is built completely changes how I manage it." : "Não acabei trabalhando como programadora. Ainda assim, saber como o software é construído muda completamente a forma como eu o gerencio."}</p>
+            <div class="file-stamps"><span>{lang === 'es' ? <Fragment>Finalizada</Fragment> : lang === 'en' ? "Completed" : "Concluída"}</span><span>{lang === 'es' ? <Fragment>Proyecto final: habITar</Fragment> : lang === 'en' ? "Final project: habITar" : "Projeto final: habITar"}</span></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    {lang !== "es" && <span id="experience" class="education-legacy-anchor" aria-hidden="true"></span>}
+    <Experience {lang} />
+    <section class="route" id="utec">
+      <div class="route-inner">
+        <div class="section-title">
+          <span class="small">{lang === 'es' ? <Fragment>el plan completo</Fragment> : lang === 'en' ? "the complete curriculum" : "o plano completo"}</span>
+          <h2>{lang === 'es' ? <Fragment>Ocho semestres,</Fragment> : lang === 'en' ? "Eight semesters," : "Oito semestres,"} <em>{lang === 'es' ? <Fragment>uno por uno</Fragment> : lang === 'en' ? "one by one" : "um por um"}</em></h2>
+          <p>{lang === 'es' ? <Fragment>Ac&aacute; s&iacute; est&aacute;n todas las materias. Las dej&eacute; guardadas por semestre, como una carpeta que se abre cuando quer&eacute;s mirar el detalle.</Fragment> : lang === 'en' ? "Here are all the subjects. I kept them grouped by semester, like a folder you can open to look at the details." : "Aqui estão todas as disciplinas. Deixei tudo organizado por semestre, como uma pasta que você abre quando quer ver os detalhes."}</p>
+        </div>
+
+        <div class="transversal"><strong>{lang === 'es' ? <Fragment>En todos los semestres:</Fragment> : lang === 'en' ? "In every semester:" : "Em todos os semestres:"}</strong> {lang === 'es' ? <Fragment>Ingl&eacute;s, niveles 1 a 8, y UTEC Innova, niveles 1 a 8, el eje de innovaci&oacute;n y emprendimiento de la carrera.</Fragment> : lang === 'en' ? "English, levels 1 to 8, and UTEC Innova, levels 1 to 8, the degree's innovation and entrepreneurship track." : "Inglês, níveis 1 a 8, e UTEC Innova, níveis 1 a 8, o eixo de inovação e empreendedorismo da graduação."}</div>
+
+        <div class="study-binder">
+          <div class="binder-rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="semesters">
+            <div class="semester-page">
+              <details class="semester" style="--tab-color:#3c7549">
+                <summary><span class="when">{lang === 'es' ? <Fragment>Semestre 1 &middot; 2022</Fragment> : lang === 'en' ? "Semester 1 · 2022" : "Semestre 1 · 2022"}</span><span class="note">{lang === 'es' ? <Fragment>ac&aacute; empez&oacute; todo</Fragment> : lang === 'en' ? "where it all began" : "aqui tudo começou"}</span></summary>
+                <ul><li>{lang === 'es' ? <Fragment>Curso Inicial Virtual</Fragment> : lang === 'en' ? "Introductory Online Course" : "Curso Inicial Virtual"}</li><li>{lang === 'es' ? <Fragment>Introducci&oacute;n y Perspectivas de las TI</Fragment> : lang === 'en' ? "Introduction and Perspectives of IT" : "Introdução e Perspectivas de TI"}</li><li>{lang === 'es' ? <Fragment>Fundamentos de la Programaci&oacute;n Orientada a Objetos</Fragment> : lang === 'en' ? "Object-Oriented Programming Fundamentals" : "Fundamentos da Programação Orientada a Objetos"}</li><li>{lang === 'es' ? <Fragment>Introducci&oacute;n a la Programaci&oacute;n en Java</Fragment> : lang === 'en' ? "Introduction to Java Programming" : "Introdução à Programação em Java"}</li><li>{lang === 'es' ? <Fragment>Programaci&oacute;n en lenguaje SQL</Fragment> : lang === 'en' ? "SQL Programming" : "Programação em SQL"}</li><li>{lang === 'es' ? <Fragment>Base de Datos: conceptos y dise&ntilde;o</Fragment> : lang === 'en' ? "Databases: Concepts and Design" : "Bancos de Dados: conceitos e desenho"}</li><li>{lang === 'es' ? <Fragment>Metodolog&iacute;as de Testing Funcional</Fragment> : lang === 'en' ? "Functional Testing Methodologies" : "Metodologias de Testes Funcionais"}</li></ul>
+              </details>
+              <details class="semester" style="--tab-color:#974629">
+                <summary><span class="when">{lang === 'es' ? <Fragment>Semestre 2 &middot; 2023</Fragment> : lang === 'en' ? "Semester 2 · 2023" : "Semestre 2 · 2023"}</span><span class="note">{lang === 'es' ? <Fragment>primer proyecto integrador</Fragment> : lang === 'en' ? "first integrated project" : "primeiro projeto integrador"}</span></summary>
+                <ul><li>{lang === 'es' ? <Fragment>Patrones de Dise&ntilde;o y Algoritmos</Fragment> : lang === 'en' ? "Design Patterns and Algorithms" : "Padrões de Projeto e Algoritmos"}</li><li>{lang === 'es' ? <Fragment>An&aacute;lisis de Requerimientos y Modelado</Fragment> : lang === 'en' ? "Requirements Analysis and Modeling" : "Análise de Requisitos e Modelagem"}</li><li>{lang === 'es' ? <Fragment>Metodolog&iacute;as de Desarrollo &Aacute;gil</Fragment> : lang === 'en' ? "Agile Development Methodologies" : "Metodologias de Desenvolvimento Ágil"}</li><li>{lang === 'es' ? <Fragment>Aplicaciones Enterprise (Java EE)</Fragment> : lang === 'en' ? "Enterprise Applications (Java EE)" : "Aplicações Enterprise (Java EE)"}</li><li>{lang === 'es' ? <Fragment>Base de Datos Corporativas</Fragment> : lang === 'en' ? "Corporate Databases" : "Bancos de Dados Corporativos"}</li><li>{lang === 'es' ? <Fragment>Implementaci&oacute;n del Testing Funcional</Fragment> : lang === 'en' ? "Functional Testing Implementation" : "Implementação de Testes Funcionais"}</li><li>{lang === 'es' ? <Fragment>Proyecto de Desarrollo y Testing</Fragment> : lang === 'en' ? "Development and Testing Project" : "Projeto de Desenvolvimento e Testes"}</li></ul>
+              </details>
+              <details class="semester" style="--tab-color:#cf9a3f">
+                <summary><span class="when">{lang === 'es' ? <Fragment>Semestre 3 &middot; 2023</Fragment> : lang === 'en' ? "Semester 3 · 2023" : "Semestre 3 · 2023"}</span><span class="note">{lang === 'es' ? <Fragment>redes, servidores y bastante equipo</Fragment> : lang === 'en' ? "networks, servers and plenty of teamwork" : "redes, servidores e muito trabalho em equipe"}</span></summary>
+                <ul><li>{lang === 'es' ? <Fragment>Infraestructura de Redes</Fragment> : lang === 'en' ? "Network Infrastructure" : "Infraestrutura de Redes"}</li><li>{lang === 'es' ? <Fragment>Interconexi&oacute;n de Redes</Fragment> : lang === 'en' ? "Network Interconnection" : "Interconexão de Redes"}</li><li>{lang === 'es' ? <Fragment>Administraci&oacute;n de Base de Datos</Fragment> : lang === 'en' ? "Database Administration" : "Administração de Bancos de Dados"}</li><li>{lang === 'es' ? <Fragment>Gesti&oacute;n del Testing Funcional</Fragment> : lang === 'en' ? "Functional Testing Management" : "Gestão de Testes Funcionais"}</li><li>{lang === 'es' ? <Fragment>Proyecto de Infraestructura</Fragment> : lang === 'en' ? "Infrastructure Project" : "Projeto de Infraestrutura"}</li></ul>
+              </details>
+              <details class="semester" style="--tab-color:#657249">
+                <summary><span class="when">{lang === 'es' ? <Fragment>Semestre 4 &middot; 2024</Fragment> : lang === 'en' ? "Semester 4 · 2024" : "Semestre 4 · 2024"}</span><span class="note">{lang === 'es' ? <Fragment>cierre del Tecn&oacute;logo</Fragment> : lang === 'en' ? "completing the Technologist qualification" : "conclusão do Tecnólogo"}</span></summary>
+                <ul><li>{lang === 'es' ? <Fragment>Sistemas Operativos de Red</Fragment> : lang === 'en' ? "Network Operating Systems" : "Sistemas Operacionais de Rede"}</li><li>{lang === 'es' ? <Fragment>Fundamentos de Virtualizaci&oacute;n</Fragment> : lang === 'en' ? "Virtualization Fundamentals" : "Fundamentos de Virtualização"}</li><li>{lang === 'es' ? <Fragment>Introducci&oacute;n a la Seguridad y Auditor&iacute;a</Fragment> : lang === 'en' ? "Introduction to Security and Auditing" : "Introdução à Segurança e Auditoria"}</li><li>{lang === 'es' ? <Fragment>Desarrollo de Aplicaciones para Dispositivos M&oacute;viles</Fragment> : lang === 'en' ? "Mobile Application Development" : "Desenvolvimento de Aplicações para Dispositivos Móveis"}</li><li>{lang === 'es' ? <Fragment>Proyecto Final de Tecn&oacute;logo</Fragment> : lang === 'en' ? "Technologist Final Project" : "Projeto Final de Tecnólogo"}</li><li>{lang === 'es' ? <Fragment>Optativa: IA aplicada y aprendizaje supervisado con Python</Fragment> : lang === 'en' ? "Elective: Applied AI and Supervised Learning with Python" : "Optativa: IA aplicada e aprendizado supervisionado com Python"}</li></ul>
+              </details>
+            </div>
+            <div class="semester-page">
+              <details class="semester" style="--tab-color:#974629">
+                <summary><span class="when">{lang === 'es' ? <Fragment>Semestre 5 &middot; 2024</Fragment> : lang === 'en' ? "Semester 5 · 2024" : "Semestre 5 · 2024"}</span><span class="note">{lang === 'es' ? <Fragment>la gesti&oacute;n dej&oacute; de ser intuici&oacute;n</Fragment> : lang === 'en' ? "management became more than intuition" : "a gestão deixou de ser intuição"}</span></summary>
+                <ul><li>{lang === 'es' ? <Fragment>Gesti&oacute;n de Proyectos</Fragment> : lang === 'en' ? "Project Management" : "Gestão de Projetos"}</li><li>{lang === 'es' ? <Fragment>Liderazgo</Fragment> : lang === 'en' ? "Leadership" : "Liderança"}</li><li>{lang === 'es' ? <Fragment>Automatizaci&oacute;n de Testing</Fragment> : lang === 'en' ? "Test Automation" : "Automação de Testes"}</li><li>{lang === 'es' ? <Fragment>Gesti&oacute;n y Gobierno de TI</Fragment> : lang === 'en' ? "IT Management and Governance" : "Gestão e Governança de TI"}</li><li>{lang === 'es' ? <Fragment>Derecho Inform&aacute;tico</Fragment> : lang === 'en' ? "IT Law" : "Direito Informático"}</li><li>{lang === 'es' ? <Fragment>Proyecto Final de semestre</Fragment> : lang === 'en' ? "Semester Final Project" : "Projeto Final de Semestre"}</li></ul>
+              </details>
+              <details class="semester" style="--tab-color:#3c7549">
+                <summary><span class="when">{lang === 'es' ? <Fragment>Semestre 6 &middot; 2025</Fragment> : lang === 'en' ? "Semester 6 · 2025" : "Semestre 6 · 2025"}</span><span class="note">{lang === 'es' ? <Fragment>cloud, seguridad y datos</Fragment> : lang === 'en' ? "cloud, security and data" : "cloud, segurança e dados"}</span></summary>
+                <ul><li>{lang === 'es' ? <Fragment>Fundamentos de Ciberseguridad, Arquitectura y Cloud</Fragment> : lang === 'en' ? "Cybersecurity, Architecture and Cloud Fundamentals" : "Fundamentos de Cibersegurança, Arquitetura e Cloud"}</li><li>{lang === 'es' ? <Fragment>Arquitectura de Cloud Computing</Fragment> : lang === 'en' ? "Cloud Computing Architecture" : "Arquitetura de Cloud Computing"}</li><li>{lang === 'es' ? <Fragment>Fundamentos de Machine Learning</Fragment> : lang === 'en' ? "Machine Learning Fundamentals" : "Fundamentos de Machine Learning"}</li><li>Data Science</li></ul>
+              </details>
+              <details class="semester" style="--tab-color:#cf9a3f">
+                <summary><span class="when">{lang === 'es' ? <Fragment>Semestre 7 &middot; 2025</Fragment> : lang === 'en' ? "Semester 7 · 2025" : "Semestre 7 · 2025"}</span><span class="note">{lang === 'es' ? <Fragment>continuidad, UX y anteproyecto</Fragment> : lang === 'en' ? "continuity, UX and thesis proposal" : "continuidade, UX e anteprojeto"}</span></summary>
+                <ul><li>{lang === 'es' ? <Fragment>Ciberseguridad: Conceptos, Incidencias y Contramedidas</Fragment> : lang === 'en' ? "Cybersecurity: Concepts, Incidents and Countermeasures" : "Cibersegurança: Conceitos, Incidentes e Contramedidas"}</li><li>{lang === 'es' ? <Fragment>Ciberseguridad: Continuidad del Negocio</Fragment> : lang === 'en' ? "Cybersecurity: Business Continuity" : "Cibersegurança: Continuidade de Negócio"}</li><li>{lang === 'es' ? <Fragment>Taller de Ciberseguridad vinculado a Desarrollo en la Nube</Fragment> : lang === 'en' ? "Cybersecurity Workshop on Cloud Development" : "Oficina de Cibersegurança vinculada ao Desenvolvimento na Nuvem"}</li><li>{lang === 'es' ? <Fragment>Fundamentos de Rob&oacute;tica y Dom&oacute;tica</Fragment> : lang === 'en' ? "Robotics and Home Automation Fundamentals" : "Fundamentos de Robótica e Domótica"}</li><li>{lang === 'es' ? <Fragment>Dise&ntilde;o de Experiencia de Usuario</Fragment> : lang === 'en' ? "User Experience Design" : "Design de Experiência do Usuário"}</li><li>{lang === 'es' ? <Fragment>Anteproyecto de tesis</Fragment> : lang === 'en' ? "Thesis Proposal" : "Anteprojeto de Tese"}</li></ul>
+              </details>
+              <details class="semester" style="--tab-color:#974629">
+                <summary><span class="when">{lang === 'es' ? <Fragment>Semestre 8 &middot; 2026</Fragment> : lang === 'en' ? "Semester 8 · 2026" : "Semestre 8 · 2026"}</span><span class="note">{lang === 'es' ? <Fragment>la tesis y el cierre</Fragment> : lang === 'en' ? "the thesis and the finish" : "a tese e a conclusão"}</span></summary>
+                <ul><li>{lang === 'es' ? <Fragment>Proyecto Final de Carrera: habITar</Fragment> : lang === 'en' ? "Degree Final Project: habITar" : "Projeto Final de Graduação: habITar"}</li><li>{lang === 'es' ? <Fragment>Inteligencia Artificial</Fragment> : lang === 'en' ? "Artificial Intelligence" : "Inteligência Artificial"}</li><li>{lang === 'es' ? <Fragment>Introducci&oacute;n a DevOps</Fragment> : lang === 'en' ? "Introduction to DevOps" : "Introdução a DevOps"}</li><li>{lang === 'es' ? <Fragment>&Eacute;tica, Tecnolog&iacute;a y Sociedad</Fragment> : lang === 'en' ? "Ethics, Technology and Society" : "Ética, Tecnologia e Sociedade"}</li></ul>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <p class="source-note">{lang === 'es' ? <Fragment>Los nombres de los semestres 1 a 4 siguen la tabla oficial de homologaci&oacute;n del Plan 2018. Los semestres 5 a 8 se reconstruyeron desde mis carpetas acad&eacute;micas, por eso aparecen como parte de mi recorrido personal y no como una transcripci&oacute;n oficial del plan.</Fragment> : lang === 'en' ? "The names for semesters 1 to 4 follow the official equivalence table for the 2018 curriculum. Semesters 5 to 8 were reconstructed from my academic folders, so they are part of my personal record rather than an official transcription of the curriculum." : "Os nomes dos semestres 1 a 4 seguem a tabela oficial de equivalências do Plano 2018. Os semestres 5 a 8 foram reconstruídos a partir das minhas pastas acadêmicas, por isso aparecem como parte do meu percurso pessoal e não como uma transcrição oficial do plano."}</p>
+      </div>
+    </section>
+
+    {lang !== "es" && <span id="projects" class="education-legacy-anchor" aria-hidden="true"></span>}
+    <section class="academic-projects" id="proyectos-academicos">
+      <div class="projects-inner">
+        <div class="section-title">
+          <span class="small">{lang === 'es' ? <Fragment>lo que no entra en una escolaridad</Fragment> : lang === 'en' ? "what a transcript cannot capture" : "o que não cabe no histórico"}</span>
+          <h2>{lang === 'es' ? <Fragment>Los proyectos que</Fragment> : lang === 'en' ? "The projects that" : "Os projetos que"} <em>{lang === 'es' ? <Fragment>marcaron el camino</Fragment> : lang === 'en' ? "shaped the journey" : "marcaram o caminho"}</em></h2>
+          <p>{lang === 'es' ? <Fragment>No todos tienen nombre de portfolio, pero cada uno dej&oacute; algo que sigo usando.</Fragment> : lang === 'en' ? "Not all of them have a portfolio name, but each left something I still use." : "Nem todos têm nome de portfólio, mas cada um deixou algo que ainda uso."}</p>
+        </div>
+        <div class="project-stack">
+          <article class="project-sheet"><div class="code">S2</div><div><h3>{lang === 'es' ? <Fragment>Proyecto de Desarrollo y Testing</Fragment> : lang === 'en' ? "Development and Testing Project" : "Projeto de Desenvolvimento e Testes"}</h3><p>{lang === 'es' ? <Fragment>El primer proyecto integrador: una soluci&oacute;n, su documentaci&oacute;n t&eacute;cnica y todo el ciclo de pruebas.</Fragment> : lang === 'en' ? "The first integrated project: a solution, its technical documentation and the complete testing cycle." : "O primeiro projeto integrador: uma solução, sua documentação técnica e todo o ciclo de testes."}</p></div></article>
+          <article class="project-sheet"><div class="code">S3</div><div><h3>{lang === 'es' ? <Fragment>Proyecto de Infraestructura</Fragment> : lang === 'en' ? "Infrastructure Project" : "Projeto de Infraestrutura"}</h3><p>{lang === 'es' ? <Fragment>Dise&ntilde;amos una infraestructura con VLAN, VRRP, bonding, firewall, VPN y almacenamiento con RAID. El equipo pas&oacute; de cinco personas a tres y tuvimos que reorganizar el trabajo sin soltar la entrega.</Fragment> : lang === 'en' ? "We designed infrastructure with VLAN, VRRP, bonding, firewall, VPN and RAID storage. The team went from five people to three, and we had to reorganize the work without letting go of the delivery." : "Projetamos uma infraestrutura com VLAN, VRRP, bonding, firewall, VPN e armazenamento RAID. A equipe passou de cinco pessoas para três, e tivemos que reorganizar o trabalho sem deixar a entrega de lado."}</p></div></article>
+          <article class="project-sheet"><div class="code">S4</div><div><h3>{lang === 'es' ? <Fragment>Proyecto Final de Tecn&oacute;logo</Fragment> : lang === 'en' ? "Technologist Final Project" : "Projeto Final de Tecnólogo"}</h3><p>{lang === 'es' ? <Fragment>El cierre del primer ciclo de la carrera, integrando programaci&oacute;n, base de datos, testing y una defensa final.</Fragment> : lang === 'en' ? "The close of the first degree cycle, integrating programming, databases, testing and a final defense." : "O fechamento do primeiro ciclo da graduação, integrando programação, bancos de dados, testes e uma defesa final."}</p></div></article>
+          <article class="project-sheet"><div class="code">S8</div><div><h3>habITar</h3><p>{lang === 'es' ? <Fragment>Mi proyecto final de carrera. Un producto para centralizar la gesti&oacute;n de una cooperativa de vivienda, con</Fragment> : lang === 'en' ? "My final degree project. A product to centralize housing cooperative management, with" : "Meu projeto final de graduação. Um produto para centralizar a gestão de uma cooperativa habitacional, com"} <strong>{lang === 'es' ? <Fragment>63 requisitos must have, 226 casos de prueba manuales y m&aacute;s de 2.700 pruebas automatizadas</Fragment> : lang === 'en' ? "63 must-have requirements, 226 manual test cases and more than 2,700 automated tests" : "63 requisitos must have, 226 casos de teste manuais e mais de 2.700 testes automatizados"}</strong>{lang === 'es' ? <Fragment>. Mi foco estuvo en producto, gesti&oacute;n y calidad.</Fragment> : lang === 'en' ? ". I focused on product, management and quality." : ". Meu foco foi produto, gestão e qualidade."}</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    {lang !== "es" && <span id="additional" class="education-legacy-anchor" aria-hidden="true"></span>}
+    <section class="extra" id="complementaria">
+      <div class="extra-inner">
+        <div class="section-title">
+          <span class="small">{lang === 'es' ? <Fragment>por afuera de UTEC</Fragment> : lang === 'en' ? "beyond UTEC" : "fora da UTEC"}</span>
+          <h2>{lang === 'es' ? <Fragment>Lo que fui</Fragment> : lang === 'en' ? "What I have been" : "O que fui"} <em>{lang === 'es' ? <Fragment>sumando en el camino</Fragment> : lang === 'en' ? "adding along the way" : "somando no caminho"}</em></h2>
+          <p>{lang === 'es' ? <Fragment>Algunas cosas cerraron huecos t&eacute;cnicos. Otras me ayudaron a poner en palabras lo que ya ven&iacute;a haciendo.</Fragment> : lang === 'en' ? "Some things closed technical gaps. Others helped me put into words what I was already doing." : "Algumas coisas fecharam lacunas técnicas. Outras me ajudaram a colocar em palavras o que eu já fazia."}</p>
+        </div>
+        <div class="credentials-pocket">
+          <div class="extra-row">
+            <article class="extra-note"><span class="state">{lang === 'es' ? <Fragment>egresada</Fragment> : lang === 'en' ? "graduate" : "egressa"}</span><h3>J&oacute;venes a Programar</h3><p>{lang === 'es' ? <Fragment>Mi entrada al desarrollo web y al trabajo en tecnolog&iacute;a.</Fragment> : lang === 'en' ? "My entry into web development and technology work." : "Minha entrada no desenvolvimento web e no trabalho em tecnologia."}</p><span class="place">Plan Ceibal</span></article>
+            <article class="extra-note"><span class="state">{lang === 'es' ? <Fragment>finalizada &middot; 2024</Fragment> : lang === 'en' ? "completed · 2024" : "concluída · 2024"}</span><h3>{lang === 'es' ? <Fragment>Diplomatura en Gesti&oacute;n de Proyectos</Fragment> : lang === 'en' ? "Project Management Diploma" : "Diploma em Gestão de Projetos"}</h3><p>{lang === 'es' ? <Fragment>Un recorrido por alcance, cronograma, riesgos y agilidad, con una estructura m&aacute;s formal para cosas que ya empezaba a aplicar.</Fragment> : lang === 'en' ? "A journey through scope, schedule, risks and agility, with a more formal structure for things I was already starting to apply." : "Um percurso por escopo, cronograma, riscos e agilidade, com uma estrutura mais formal para coisas que eu já começava a aplicar."}</p><span class="place">{lang === 'es' ? <Fragment>Academia Numen &middot; avalada por PMI</Fragment> : lang === 'en' ? "Academia Numen · endorsed by PMI" : "Academia Numen · com aval do PMI"}</span></article>
+            <article class="extra-note"><h3>OPI 2.0</h3><p>{lang === 'es' ? <Fragment>Oratoria y comunicaci&oacute;n para ordenar una idea, defenderla y hacer que llegue mejor.</Fragment> : lang === 'en' ? "Public speaking and communication to organize an idea, defend it and make it land better." : "Oratória e comunicação para organizar uma ideia, defendê-la e fazer com que chegue melhor."}</p><span class="place">Franco Pisso</span></article>
+          </div>
+          <div class="extra-row">
+            {recentCredentialsFor(lang).map(item => <article class="extra-note"><span class="state">{item.meta}</span><h3>{item.title}</h3><p>{item.body}</p><span class="place">{item.issuer}</span></article>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>{lang === 'es' ? <Fragment>hasta ac&aacute; lleg&oacute; la carpeta, el resto est&aacute; en el estudio</Fragment> : lang === 'en' ? "that is the end of this folder; the rest is in the studio" : "a pasta termina aqui, o resto está no estúdio"}</p>
+    <a href={home}>{lang === 'es' ? <Fragment>Volver al portfolio</Fragment> : lang === 'en' ? "Back to the portfolio" : "Voltar ao portfólio"}</a>
+    <p><a href={privacy}>{lang === 'es' ? <Fragment>Privacidad</Fragment> : lang === 'en' ? "Privacy" : "Privacidade"}</a></p>
+  </footer>
+  <script is:inline>
+  (function(){
+    var reducedMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hero=document.querySelector('.academic-hero');
+
+    if(hero && !reducedMotion){
+      hero.addEventListener('pointermove',function(event){
+        var rect=hero.getBoundingClientRect();
+        hero.style.setProperty('--light-x',((event.clientX-rect.left)/rect.width*100)+'%');
+        hero.style.setProperty('--light-y',((event.clientY-rect.top)/rect.height*100)+'%');
+      },{passive:true});
+    }
+
+    var sectionLinks=Array.prototype.slice.call(document.querySelectorAll('.topbar nav a'));
+    var sections=sectionLinks.map(function(link){return document.querySelector(link.getAttribute('href'));}).filter(Boolean);
+
+    if('IntersectionObserver' in window){
+      var sectionObserver=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          sectionLinks.forEach(function(link){
+            var active=link.getAttribute('href')==='#'+entry.target.id;
+            link.classList.toggle('is-active',active);
+            if(active) link.setAttribute('aria-current','location');
+            else link.removeAttribute('aria-current');
+          });
+        });
+      },{rootMargin:'-25% 0px -60%',threshold:0});
+      sections.forEach(function(section){sectionObserver.observe(section);});
+    }
+  })();
+  </script>
+</BaseLayout>
