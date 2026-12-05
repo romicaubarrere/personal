@@ -213,7 +213,7 @@ test('el contraste de eventos se mantiene coherente en los tres idiomas', async 
   assert.match(portuguese, /Auditorio San José/);
   for (const source of [communityDocument, english, portuguese]) {
     assert.equal((source.match(/class="community-note"/g) ?? []).length, 6);
-    assert.equal((source.match(/class="talk-card"/g) ?? []).length, 12);
+    assert.equal((source.match(/class="talk-card"/g) ?? []).length, 13);
     assert.equal((source.match(/class="org-event"/g) ?? []).length, 5);
     const positions = ['comunidades','registro-charlas','organizacion'].map(id => source.indexOf('id="' + id + '"'));
     assert.ok(positions[0] >= 0 && positions[0] < positions[1] && positions[1] < positions[2]);
@@ -437,7 +437,7 @@ test('T8 publica comunidad y el registro completo de charlas sin inventar campos
   assert.match(communityHtml, /id="comunidad-en-accion"/);
   assert.match(communityHtml, /id="registro-charlas"/);
   assert.equal((communityHtml.match(/class="community-note"/g) ?? []).length, 6);
-  assert.equal((communityHtml.match(/class="talk-card"/g) ?? []).length, 12);
+  assert.equal((communityHtml.match(/class="talk-card"/g) ?? []).length, 13);
   for (const event of [
     'Presentación de habITar',
     'Break the Pattern',

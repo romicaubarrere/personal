@@ -1,6 +1,7 @@
 ---
 import { graduationFor } from '../data/graduation';
 import { campusPartyFor } from '../data/campus-party-2026';
+import { pummFor } from '../data/pumm-2026';
 import PersistentContact from './PersistentContact.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { communityTranslations } from '../data/community-translations';
@@ -59,7 +60,7 @@ const organizedEvents = spanishEvents.map((item,i) => {
   const row = localized?.organized[i];
   return row ? {...item,date:row[0],title:row[1],format:row[2],attendance:row[3],detail:row[4],place:lang === 'pt' ? item.place.replace('Montevideo','Montevidéu').replace('Sala E','Sala E') : item.place} : item;
 });
-const talks = [graduationFor(lang), campusPartyFor(lang), ...spanishTalks.map((item,i) => {
+const talks = [graduationFor(lang), campusPartyFor(lang), pummFor(lang), ...spanishTalks.map((item,i) => {
   const row = localized?.presentations[i];
   return row ? {...item,date:row[0],role:row[1],event:row[2],org:row[3],place:row[4],topic:row[5],note:row[6]} : item;
 })];
