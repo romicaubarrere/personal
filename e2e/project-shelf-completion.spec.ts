@@ -61,6 +61,6 @@ for (const lang of ['es','en','pt'] as const) {
     const dialog=page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('Bajamegas');
-    await expect(page.locator('#proyectos .spine[data-book="bajamegas"]')).toHaveCount(1);
+    await expect(page.locator('#proyectos .spine[data-project="bajamegas"]')).toHaveCount(1);
   });
 }

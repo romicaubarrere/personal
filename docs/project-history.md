@@ -288,3 +288,8 @@ No se agregan hitos para inflar el historial. Se agregan cuando cambian la maner
 ## Regla para mantener este historial
 
 Agregar un nuevo bloque cuando ocurra un cambio que altere de forma significativa el producto, la arquitectura, la experiencia, la estrategia de calidad, el proceso de trabajo o el despliegue. Cada entrada debería explicar, cuando corresponda, el contexto, la decisión, la evidencia y qué cambió como consecuencia. Los fixes menores quedan en Git; este documento conserva las decisiones y aprendizajes que vale la pena contar como parte del caso de estudio.
+
+
+## 5 de diciembre de 2026 · Bajamegas
+
+Caso de producto propio en ES/EN/PT, sustentado en README y TESTING.md del repositorio público. Se amplía el estante a diez proyectos, manteniendo su índice compacto. Se ajustan las pruebas de conteo y de acceso directo al caso. No se afirma que el despliegue de Bajamegas esté verificado. El merge y la publicación del portfolio quedan sujetos a CI y verificación de producción.
