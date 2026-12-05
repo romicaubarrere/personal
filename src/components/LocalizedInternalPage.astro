@@ -1,4 +1,5 @@
 ---
+import { recentCredentialsFor } from '../data/recent-credentials';
 import { graduationFor } from '../data/graduation';
 import PersistentContact from './PersistentContact.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -95,7 +96,7 @@ const education: Record<Lang, Copy> = {
       {meta:'S8',title:'habITar',body:'A housing cooperative platform with 63 must-have requirements, 226 manual test cases and more than 2,700 automated tests. I focused on product, management and quality.'}
     ]},
     {id:'additional',eyebrow:'beyond UTEC',title:'What I added along the way',intro:'Some experiences closed technical gaps; others helped me name what I was already doing.',items:[
-      {title:'Jóvenes a Programar · Plan Ceibal',body:'My entry point into web development and technology work.'},{meta:'Completed · 2024',title:'Project Management Diploma · Academia Numen',body:'Scope, schedule, risks and agility, endorsed by PMI.'},{title:'OPI 2.0 · Franco Pisso',body:'Public speaking and communication to organize, defend and communicate an idea.'}
+      {title:'Jóvenes a Programar · Plan Ceibal',body:'My entry point into web development and technology work.'},{meta:'Completed · 2024',title:'Project Management Diploma · Academia Numen',body:'Scope, schedule, risks and agility, endorsed by PMI.'},{title:'OPI 2.0 · Franco Pisso',body:'Public speaking and communication to organize, defend and communicate an idea.'},...recentCredentialsFor('en').map(item=>({...item,body:item.body+' '+item.issuer}))
     ]}
   ]},
   pt:{title:'Formação e experiência | Romina Caubarrere',description:'A trajetória profissional e acadêmica de Romina Caubarrere, da robótica e produto de software até a graduação em TI na UTEC.',kicker:'minha pasta acadêmica',heading:'Meu caminho pela UTEC, sem colocar tudo em uma linha',lede:'Entrei em 2022 pensando que aprenderia tecnologia. Também aprendi a trabalhar com equipes, sustentar projetos difíceis e transformar problemas técnicos em decisões concretas.',record:'Graduação em TI · UTEC Minas · 2022–2026',note:'Saber como o software é construído muda completamente a forma como eu o gerencio.',footer:'Voltar ao portfólio',sections:[
@@ -108,7 +109,7 @@ const education: Record<Lang, Copy> = {
     {id:'projects',eyebrow:'o que não cabe no histórico',title:'Projetos que marcaram o caminho',intro:'Cada projeto deixou algo que continuo usando.',items:[
       {meta:'S2',title:'Projeto de Desenvolvimento e Testes',body:'Uma solução integrada, documentação técnica e o ciclo completo de testes.'},{meta:'S3',title:'Projeto de Infraestrutura',body:'VLAN, VRRP, bonding, firewall, VPN e armazenamento RAID, entregue depois que a equipe passou de cinco pessoas para três.'},{meta:'S4',title:'Projeto Final do Tecnólogo',body:'O fechamento do primeiro ciclo, integrando programação, bancos de dados, testes e defesa final.'},{meta:'S8',title:'habITar',body:'Uma plataforma para cooperativas habitacionais com 63 requisitos must have, 226 casos manuais e mais de 2.700 testes automatizados. Meu foco foi produto, gestão e qualidade.'}
     ]},
-    {id:'additional',eyebrow:'fora da UTEC',title:'O que fui somando no caminho',intro:'Algumas experiências fecharam lacunas técnicas; outras me ajudaram a nomear o que eu já fazia.',items:[{title:'Jóvenes a Programar · Plan Ceibal',body:'Minha entrada no desenvolvimento web e no trabalho em tecnologia.'},{meta:'Concluída · 2024',title:'Diploma em Gestão de Projetos · Academia Numen',body:'Escopo, cronograma, riscos e agilidade, com aval do PMI.'},{title:'OPI 2.0 · Franco Pisso',body:'Oratória e comunicação para organizar, defender e transmitir uma ideia.'}]}
+    {id:'additional',eyebrow:'fora da UTEC',title:'O que fui somando no caminho',intro:'Algumas experiências fecharam lacunas técnicas; outras me ajudaram a nomear o que eu já fazia.',items:[{title:'Jóvenes a Programar · Plan Ceibal',body:'Minha entrada no desenvolvimento web e no trabalho em tecnologia.'},{meta:'Concluída · 2024',title:'Diploma em Gestão de Projetos · Academia Numen',body:'Escopo, cronograma, riscos e agilidade, com aval do PMI.'},{title:'OPI 2.0 · Franco Pisso',body:'Oratória e comunicação para organizar, defender e transmitir uma ideia.'},...recentCredentialsFor('pt').map(item=>({...item,body:item.body+' '+item.issuer}))]}
   ]}
 };
 

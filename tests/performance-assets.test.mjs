@@ -38,7 +38,20 @@ test('los recursos compilados respetan presupuestos de transferencia', async () 
   const sharedResources = files.filter((path) => !['.pdf', '.html'].includes(extname(path)));
   const htmlDocuments = files.filter((path) => extname(path) === '.html');
 
-  assert.ok(await totalBytes(javascript) <= 220 * 1024, 'El JavaScript supera 220 KiB');
+  // The independent notebook does not load the portfolio's React island.
+  // Keep the original 220 KiB portfolio budget, and cap the notebook-exclusive bundle separately.
+  const notebook = await readFile(join(distRoot, 'ahora-me-dio-por.html'), 'utf8');
+  const notebookScripts = new Set([...notebook.matchAll(/<script\b[^>]*src="\/personal\/([^"]+\.js)"/g)].map(match => join(distRoot, match[1])));
+  const otherScripts = new Set();
+  for (const document of htmlDocuments.filter(path => !path.endsWith('/ahora-me-dio-por.html'))) {
+    const html = await readFile(document, 'utf8');
+    for (const match of html.matchAll(/<script\b[^>]*src="\/personal\/([^"]+\.js)"/g)) otherScripts.add(join(distRoot, match[1]));
+  }
+  const exclusiveNotebook = javascript.filter(path => notebookScripts.has(path) && !otherScripts.has(path));
+  assert.ok(exclusiveNotebook.length > 0, 'El cuaderno tiene un bundle independiente');
+  assert.ok(await totalBytes(javascript.filter(path => !exclusiveNotebook.includes(path))) <= 220 * 1024, 'El JavaScript del portfolio supera 220 KiB');
+  assert.ok(await totalBytes(exclusiveNotebook) <= 20 * 1024, 'El JavaScript exclusivo del cuaderno supera 20 KiB');
+  assert.ok(await totalBytes(javascript) <= 240 * 1024, 'El JavaScript total supera 240 KiB');
   assert.ok(await totalBytes(styles) <= 110 * 1024, 'El CSS supera 110 KiB (incluye el cuaderno independiente)');
   assert.ok(await totalBytes(sharedResources) <= 500 * 1024, 'Los recursos compartidos superan 500 KiB');
   for (const document of htmlDocuments) {

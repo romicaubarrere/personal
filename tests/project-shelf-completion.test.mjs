@@ -11,7 +11,8 @@ const expectedIds = [
   'infraestructura-5bit',
   'monopoly-mobile',
   'portfolio',
-  'neruda-digital'
+  'neruda-digital',
+  'bajamegas'
 ];
 
 test('WEB-135 suma solo casos nuevos con identidad explícita', () => {
