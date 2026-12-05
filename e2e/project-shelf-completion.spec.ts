@@ -4,12 +4,12 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
 });
 
-test('WEB-135 · el estante publica nueve proyectos verificables', async ({ page }) => {
+test('WEB-135 · el estante publica diez proyectos verificables', async ({ page }) => {
   await page.goto('/personal/');
   const books = page.locator('#proyectos .spine');
   const summaries = page.locator('#proyectos .project-summary');
-  await expect(books).toHaveCount(9);
-  await expect(summaries).toHaveCount(9);
+  await expect(books).toHaveCount(10);
+  await expect(summaries).toHaveCount(10);
   await expect(page.getByRole('button', { name: 'Abrir proyecto: JavaMoment' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: juego mobile multijugador' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: El estudio de Romi' })).toBeVisible();
@@ -54,3 +54,13 @@ test('WEB-135 · móvil conserva scroll horizontal y acceso a los casos nuevos',
   await page.getByRole('button', { name: 'Abrir proyecto: VeoCasas' }).scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: VeoCasas' })).toBeVisible();
 });
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Bajamegas case · ${lang}`, async ({page})=>{
+    await page.goto((lang==='es'?'/personal/':'/personal/'+lang+'.html')+'#project=bajamegas&page=0');
+    const dialog=page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('Bajamegas');
+    await expect(page.locator('#proyectos .spine[data-book="bajamegas"]')).toHaveCount(1);
+  });
+}

@@ -1,0 +1,3 @@
+# Bajamegas · evidencia del caso
+
+Repositorio público: https://github.com/romicaubarrere/bajamegas. README, TESTING.md, módulos y pruebas consultados el 04/12/2026. La documentación confirma seis formatos, herramientas PDF, compresión de video, OCR y transcripción local; las pruebas incluyen conversión de 1.201 páginas a EPUB y OCR. Se presenta un producto implementado, no una garantía de calidad para cualquier archivo. La conversión no preserva diseño exacto; no se verificó el despliegue público actual ni la experiencia Safari física. Se enlaza el repositorio, no una URL de ejecución sin verificar. Se mantiene el caso breve, en ES/EN/PT, sin detalles de vida privada.
