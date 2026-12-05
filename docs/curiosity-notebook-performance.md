@@ -1,0 +1,3 @@
+# Presupuesto de JavaScript del cuaderno
+
+El cuaderno es una ruta estática independiente sin la isla React del portfolio. El límite original de 220 KiB sigue aplicando a los recursos del portfolio, incluyendo cualquier script compartido. Se separa el JavaScript exclusivo referenciado por la página del cuaderno, con máximo de 20 KiB; el total no puede superar 240 KiB. Los presupuestos de CSS, recursos compartidos, HTML y PDF permanecen sin cambios. Esto corrige la medición agregada de rutas independientes, no representa una reducción de bytes ni una mejora de velocidad demostrada. El test específico del cuaderno también conserva su límite de transferencia.
