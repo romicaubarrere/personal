@@ -1,0 +1,9 @@
+type Lang = 'es' | 'en' | 'pt';
+export const graduationSource = 'https://utec.edu.uy/es/actividad/titulaciones-utec-este-noviembre-2026/';
+export const graduationVideo = 'https://www.youtube.com/watch?v=5eC3rXiqtTI&t=654s';
+const graduation = {
+  es: { date:'20 nov 2026', role:'Testimonio de egreso', event:'Ceremonia de titulaciones de UTEC Este', org:'UTEC · ITR Este', place:'UTEC Minas', topic:'Compartí mi experiencia como egresada en una entrevista grabada sobre la comunidad universitaria, el recorrido de cuatro años y lo que significa pertenecer a UTEC.', note:'Ceremonia de entrega de títulos de grado.', link:'Ver actividad institucional', videoLabel:'Ver mi participación en YouTube (10:54)', education:'Titulación · 20 de noviembre de 2026' },
+  en: { date:'20 Nov 2026', role:'Graduate testimony', event:'UTEC East graduation ceremony', org:'UTEC · ITR Este', place:'UTEC Minas', topic:'I shared my experience as a graduate in a recorded interview about the university community, my four-year journey and what it means to belong to UTEC.', note:'Degree awarding ceremony.', link:'View the official event', videoLabel:'Watch my testimony on YouTube (10:54)', education:'Graduation · November 20, 2026' },
+  pt: { date:'20 nov 2026', role:'Depoimento de egressa', event:'Cerimônia de titulação da UTEC Este', org:'UTEC · ITR Este', place:'UTEC Minas', topic:'Compartilhei minha experiência como egressa em uma entrevista gravada sobre a comunidade universitária, a trajetória de quatro anos e o significado de pertencer à UTEC.', note:'Cerimônia de entrega de diplomas de graduação.', link:'Ver atividade institucional', videoLabel:'Ver meu depoimento no YouTube (10:54)', education:'Titulação · 20 de novembro de 2026' }
+} as const;
+export function graduationFor(lang: Lang) { return {...graduation[lang], source: graduationSource, video: graduationVideo}; }
