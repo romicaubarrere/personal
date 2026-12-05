@@ -62,7 +62,7 @@ function mountPlayer(video){
  player.addEventListener('canplay',ready);
  player.addEventListener('pause',clear);
  player.addEventListener('error',failed);
- retry.onclick=()=>{waiting();player.load();};
+ retry.onclick=()=>{waiting();player.load();player.play().catch(()=>{if(!disposed)failed();});};
  status.textContent='Tocá reproducir para ver el video.';
  retry.hidden=true;
  player.src=video.file;
