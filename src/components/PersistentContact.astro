@@ -7,7 +7,7 @@ const copy = HOME_COPY[lang];
 const href = home ? '#contacto' : lang === 'es' ? '/personal/#contacto' : `/personal/${lang}.html#contacto`;
 const label = {es:'Ir a las opciones de contacto',en:'Go to contact options',pt:'Ir para as opções de contato'}[lang];
 ---
-<a class="contact-tab" href={href} aria-label={label} data-analytics-event="persistent_contact_click" hidden={hidden || undefined}>{copy.talk}</a>
+<div class="contact-dock" hidden={hidden || undefined}><a class="contact-tab" href={href} aria-label={label} data-analytics-event="persistent_contact_click" hidden={hidden || undefined}>{copy.talk}</a></div>
 
 <script>
   import '../scripts/analytics.js';

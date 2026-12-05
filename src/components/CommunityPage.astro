@@ -112,7 +112,6 @@ const talks = spanishTalks.map((item,i) => {
       <a href={home+"#charlas"} aria-label={copy.backLabel}><span class="back-copy">&larr; {copy.back}</span><span class="back-short" aria-hidden="true">&larr; {copy.backShort}</span></a>
       <nav aria-label={copy.navLabel}><a href="#comunidades">{copy.nav[0]}</a><a href="#registro-charlas">{copy.nav[1]}</a><a href="#organizacion">{copy.nav[2]}</a></nav>
     </div>
-    <PersistentContact {lang} />
 
     <header class="academic-hero brick" id="inicio">
       <div class="hero-inner"><div class="open-folder" data-label={copy.folder}><div class="folder-pages">
@@ -151,6 +150,7 @@ const talks = spanishTalks.map((item,i) => {
 
       
     </main>
+    <PersistentContact {lang} />
 
     <footer><p>{copy.footer}</p><a href={home+"#charlas"}>{copy.portfolio}</a><p><a href={privacy}>{copy.privacy}</a></p></footer>
 

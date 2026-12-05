@@ -9,7 +9,14 @@ for (const lang of ['es','en','pt'] as const) {
       const cta = page.locator('.contact-tab');
       await expect(cta).toHaveCount(1);
       await expect(cta).toBeVisible();
-      await expect(cta).toHaveCSS('position','fixed');
+      const mobile = page.viewportSize()!.width <= 760;
+      await expect(cta).toHaveCSS('position',mobile ? 'relative' : 'fixed');
+      if (mobile) {
+        expect(await cta.evaluate(el => Boolean(el.closest('.contact-dock')?.previousElementSibling?.matches('main')))).toBe(true);
+        const initial = await cta.boundingBox();
+        expect(initial!.y).toBeGreaterThan(page.viewportSize()!.height);
+        await cta.scrollIntoViewIfNeeded();
+      }
       await expect(cta).toHaveAttribute('href',home + '#contacto');
       await expect(cta).toHaveAttribute('data-analytics-event','persistent_contact_click');
       const box = await cta.boundingBox();
@@ -21,6 +28,7 @@ for (const lang of ['es','en','pt'] as const) {
       expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1);
       expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height + 1);
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+      if (mobile) await cta.scrollIntoViewIfNeeded();
       await expect(cta).toBeVisible();
       await page.emulateMedia({reducedMotion:'reduce'});
       await expect(cta).toHaveCSS('transform','none');
@@ -40,3 +48,14 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(page.locator('.contact-tab')).toBeHidden();
   });
 }
+
+test('mobile work hero action is not covered by the contact link', async ({page}) => {
+  await page.setViewportSize({width:393,height:852});
+  await page.goto('/personal/como-trabajo.html');
+  const start = page.locator('.kitchen-start');
+  await start.scrollIntoViewIfNeeded();
+  await expect(start).toBeVisible();
+  expect(await start.evaluate(el => { const r=el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)); })).toBe(true);
+  await start.click();
+  await expect(page).toHaveURL(/#fortalezas$/);
+});

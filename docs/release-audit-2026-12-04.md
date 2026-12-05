@@ -47,3 +47,7 @@ No se realizó este recorrido humano durante la presente auditoría. No se simul
 ### Revisión visual del artefacto del PR #207
 
 Se inspeccionaron las 42 capturas Chromium desktop/móvil emulado, ES/EN/PT (artefacto 15902555171, run 47449240717). El retrato, las portadas, el índice compacto y las cabeceras de Comunidad y Lecturas conservan el diseño esperado en las vistas revisadas. Se detectó un menú de Formación ES móvil que ocupa parte del contenido, debido a estilos generales de navegación de la portada, y solapamiento selector/volver en Formación y Cómo trabajo EN/PT. Algunas capturas de biblioteca se tomaron durante la animación de entrada del título. Se corrigen estos defectos y se añade regresión; no se declara cerrada la auditoría manual.
+
+### Contacto en pantallas pequeñas
+
+La segunda revisión visual del PR #209 (run 47450999228, artefacto 15902593157) confirma que se corrigieron el menú de Formación, los solapamientos con el selector y el título de biblioteca. Se identificó otra superposición: el contacto fijo cubría parcialmente el botón de capacidades en Cómo trabajo ES móvil. Se conserva la etiqueta flotante en escritorio, pero en móvil pasa al flujo de página después de main, antes del footer, para evitar cubrir controles. Se conserva la misma etiqueta, destino, tamaño táctil y foco. Esta decisión de QA cambia deliberadamente la persistencia móvil, no el acceso a contacto. El PR añade una regresión de interacción real con el botón de capacidades. Pendiente CI y confirmación de producción.
