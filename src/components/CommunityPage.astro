@@ -2,6 +2,7 @@
 import { graduationFor } from '../data/graduation';
 import { campusPartyFor } from '../data/campus-party-2026';
 import { pummFor } from '../data/pumm-2026';
+import { pmiCongressFor, pmiMentoringFor } from '../data/pmi-2026';
 import PersistentContact from './PersistentContact.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { communityTranslations } from '../data/community-translations';
@@ -52,15 +53,15 @@ const spanishTalks = [
   { date: 'marzo · año por confirmar', role: 'Oradora', event: 'Charla de ciberseguridad', org: 'Colegio y Liceo Pablo Neruda', place: 'Atlántida', topic: 'Ciberseguridad para estudiantes de 4.º, 5.º y 6.º, junto a Karina Urrutia.' },
   { date: 'Fecha por confirmar', role: 'Ponente', event: 'Gala de clausura LPF Hackathon', org: 'PMI Andes Patagonia', place: 'Lugar por confirmar', topic: 'Presentación de MetaConnect junto a Daniela Lopes.' }
 ];
-const communities = spanishCommunities.map((item,i) => {
+const communities = [...spanishCommunities.map((item,i) => {
   const row = localized?.communities[i];
   return row ? {...item,role:row[0],period:row[1],contribution:row[2]} : item;
-});
+}), pmiMentoringFor(lang)];
 const organizedEvents = spanishEvents.map((item,i) => {
   const row = localized?.organized[i];
   return row ? {...item,date:row[0],title:row[1],format:row[2],attendance:row[3],detail:row[4],place:lang === 'pt' ? item.place.replace('Montevideo','Montevidéu').replace('Sala E','Sala E') : item.place} : item;
 });
-const talks = [graduationFor(lang), campusPartyFor(lang), pummFor(lang), ...spanishTalks.map((item,i) => {
+const talks = [graduationFor(lang), campusPartyFor(lang), pmiCongressFor(lang), pummFor(lang), ...spanishTalks.map((item,i) => {
   const row = localized?.presentations[i];
   return row ? {...item,date:row[0],role:row[1],event:row[2],org:row[3],place:row[4],topic:row[5],note:row[6]} : item;
 })];
