@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/ahoramediopor.css';
+const title = "Estoy estudiando criptografía y acaba de pasar algo que me llamó mucho la atención | Ahora me dio por…";
+const description = 'Mi primer artículo sobre criptografía: qué sabemos de las debilidades matemáticas halladas al evaluar IA y por qué importa la transición poscuántica.';
+const canonical = 'https://romicaubarrere.github.io/personal/ahora-me-dio-por/ia-criptografia-openai-anthropic.html';
+const articleData = {'@context':'https://schema.org','@type':'Article',headline:"Estoy estudiando criptografía y acaba de pasar algo que me llamó mucho la atención",description,datePublished:'2026-12-05',author:{'@type':'Person',name:'Romina Caubarrere'},mainEntityOfPage:canonical,inLanguage:'es-UY'};
+---
+<BaseLayout {title} {description} {canonical} ogType="article">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(articleData)}></script>
+  <a class="skip-link" href="#main-content">Ir al artículo</a>
+  <header class="topbar"><a class="back-studio" href="/personal/ahora-me-dio-por.html#articulos">Ahora me dio por…</a><a class="brand-icon" href="/personal/ahora-me-dio-por.html" aria-label="Volver a Ahora me dio por"><img src="/personal/ahoramediopor/assets/logo.png" width="38" height="38" alt="" /></a></header>
+  <main id="main-content" class="reading-desk" tabindex="-1">
+    <article class="article-paper">
+      <a class="article-back" href="/personal/ahora-me-dio-por.html#articulos">← Volver a los artículos</a>
+      <p class="hand article-kicker">Actualidad · Criptografía e inteligencia artificial</p>
+      <h1>Estoy estudiando criptografía y acaba de pasar algo que me llamó mucho la atención</h1>
+      <p class="article-byline">Por Romina Caubarrere · <time datetime="2026-12-05">5 de diciembre de 2026</time></p>
+      <div class="article-body">
+<p>Hace unos días empecé a estudiar criptografía por mi cuenta. Entre conceptos de matemática discreta, números primos y aritmética modular, fui descubriendo cómo se relacionan las matemáticas con la seguridad de la información.</p>
+<p>Y justo hoy, 5 de diciembre, OpenAI y Anthropic publicaron un comunicado conjunto sobre avances recientes en criptografía.</p>
+<p>Lo primero que me llamó la atención fue que dos empresas que compiten directamente entre sí decidieran comunicar esto juntas.</p>
+<p>Resulta que, mientras estaban probando modelos de inteligencia artificial que todavía no habían lanzado, investigadores de ambas empresas encontraron, de manera independiente, debilidades matemáticas en algunos de los mecanismos criptográficos que protegen internet.</p>
+<p>Y acá hay algo que me parece particularmente interesante: esas debilidades ya existían. La inteligencia artificial está ayudando a encontrarlas.</p>
+<h2>Un poco de matemática</h2>
+<p>Algo que estoy aprendiendo en estos días es que, detrás de muchos de los mecanismos de seguridad que utilizamos diariamente, hay problemas matemáticos que son muy difíciles de resolver.</p>
+<p>Un ejemplo bastante sencillo para entender esto es la factorización.</p>
+<p>Si multiplicamos dos números primos, obtener el resultado es fácil. Pero si conocemos únicamente el resultado y queremos encontrar cuáles fueron esos dos números, el problema puede volverse mucho más complicado a medida que aumentamos su tamaño.</p>
+<p>Esta dificultad está relacionada con el funcionamiento de RSA, uno de los algoritmos criptográficos más conocidos.</p>
+<p>Aclaro que esto no significa que OpenAI y Anthropic hayan logrado romper RSA. Todavía no sabemos exactamente qué mecanismos están afectados. Lo menciono porque me parece un buen ejemplo para entender por qué las matemáticas tienen un papel tan importante en todo esto.</p>
+<h2>¿Y la criptografía poscuántica?</h2>
+<p>Este es otro de los temas en los que quiero profundizar.</p>
+<p>Hasta ahora, gran parte de lo que venía leyendo sobre el futuro de la criptografía estaba relacionado con el avance de la computación cuántica y su potencial para comprometer ciertos algoritmos actuales.</p>
+<p>De hecho, en 2024, el NIST publicó sus primeros tres estándares de criptografía poscuántica, pensados para resistir ataques tanto de computadoras tradicionales como cuánticas.</p>
+<p>Lo interesante del comunicado de hoy es que, según ambas empresas, las debilidades encontradas no afectan estos nuevos estándares.</p>
+<p>OpenAI y Anthropic también anunciaron que están adelantando la migración de sus sistemas al primer semestre de 2027.</p>
+<p>Y todo esto me deja pensando en algo: ¿qué pasa si la inteligencia artificial consigue descubrir debilidades matemáticas antes de que tengamos computadoras cuánticas capaces de comprometer los mecanismos criptográficos actuales?</p>
+<p>No sabemos todavía el alcance exacto de estos descubrimientos. Las empresas no publicaron los métodos utilizados y aclararon que no existe una amenaza inmediata para el público.</p>
+<p>Pero creo que es un tema al que vale la pena prestarle atención.</p>
+<p>Una de las cosas que más disfruto de estudiar tecnología es justamente esto. Empezás intentando entender un concepto matemático, terminás leyendo sobre inteligencia artificial, seguridad informática y computación cuántica, y te das cuenta de la cantidad de cosas que están relacionadas entre sí.</p>
+<p>Todavía me queda muchísimo por aprender sobre criptografía, pero quería compartir esta noticia porque me pareció especialmente interesante en el contexto de lo que estoy estudiando.</p>
+<p>Y seguramente termine siendo uno de los próximos temas que me dé por investigar.</p>
+<section class="article-sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Fuentes para quienes quieran seguir leyendo:</h2><ul>
+<li><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Comunicado conjunto de OpenAI y Anthropic, 5 de diciembre de 2026</a></li>
+<li><a href="https://x.com/openai/status/2129265016436334731">Publicación original en X</a></li>
+<li><a href="https://www.nist.gov/pqc">NIST: criptografía poscuántica</a></li>
+</ul></section>
+
+      </div>
+      <p class="hand article-signature">Romi<br/>Ahora me dio por…</p>
+    </article>
+  </main>
+  <footer><p>Un rincón de El estudio de Romi. <a href="/personal/privacidad.html">Privacidad</a></p><a href="/personal/ahora-me-dio-por.html#articulos">Volver a los artículos</a></footer>
+</BaseLayout>
+<style>
+  .reading-desk{padding:clamp(20px,5vw,64px) 16px;background:var(--cork)}
+  .article-paper{max-width:800px;margin:0 auto;padding:clamp(22px,5vw,64px);background:var(--cream);box-shadow:5px 7px 0 #5d3b2233,0 12px 28px #5d3b2233;border:1px solid #b5a182}
+  .article-back{display:inline-block;color:var(--deep);font-weight:700;margin-bottom:24px;text-underline-offset:4px}
+  .article-kicker{color:var(--brick);font-size:clamp(20px,3vw,26px);margin-bottom:12px}
+  h1{font:500 clamp(32px,5vw,52px)/1.12 var(--serif);letter-spacing:-1px;margin-bottom:18px;overflow-wrap:break-word}
+  .article-byline{font-size:14px;color:var(--muted);border-bottom:1px solid #b5a182;padding-bottom:24px;margin-bottom:28px}
+  .article-body{font-size:clamp(16px,2vw,18px);line-height:1.8;overflow-wrap:break-word}
+  .article-body p{margin-bottom:18px}
+  .article-body h2{font:500 clamp(25px,4vw,33px)/1.25 var(--serif);color:var(--deep);margin:36px 0 15px}
+  .article-sources{border-top:1px solid #b5a182;margin-top:30px}
+  .article-sources ul{padding-left:23px}
+  .article-sources a{color:var(--deep);text-underline-offset:3px}
+  .article-signature{font-size:27px;line-height:1.2;color:var(--brick);margin-top:32px}
+</style>
