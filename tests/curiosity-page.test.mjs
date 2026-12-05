@@ -17,6 +17,8 @@ test('el cuaderno no carga React ni reproductores hasta que se necesitan', async
   assert.ok(await total(scriptPaths) < 20 * 1024, 'la página carga menos de 20 KiB de JS propio');
   assert.ok(await total(cssPaths) < 30 * 1024, 'la página carga menos de 30 KiB de CSS propio');
   const app = await readFile(new URL('src/scripts/ahoramediopor/app.js', root), 'utf8');
-  assert.match(app, /youtube-nocookie\.com\/embed\//);
+  assert.match(app, /document\.createElement\('video'\)/);
+  assert.match(app, /player\.preload='none'/);
+  assert.doesNotMatch(app, /document\.createElement\('iframe'\)/);
   assert.doesNotMatch(app, /autoplay=1/);
 });
