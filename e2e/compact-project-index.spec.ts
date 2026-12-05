@@ -19,11 +19,14 @@ for (const lang of ['es','en','pt'] as const) {
     const buttons = index.locator('.project-brief');
     expect(await buttons.evaluateAll(nodes => nodes.map(n => n.getAttribute('data-project')))).toEqual(books);
     const trigger = buttons.last();
+    const expectedProject = await trigger.getAttribute('data-project');
+    expect(expectedProject).toBeTruthy();
+    expect(expectedProject).toBe(books.at(-1));
     await trigger.focus();
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(page).toHaveURL(/#project=bajamegas&page=0/);
+    await expect(page).toHaveURL(url => url.hash === `#project=${expectedProject}&page=0`);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
