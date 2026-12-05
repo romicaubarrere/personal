@@ -5,4 +5,4 @@ const { lang = 'es' } = Astro.props;
 const copy = HOME_COPY[lang];
 const privacyHref = lang === 'es' ? '/personal/privacidad.html' : `/personal/${lang}/${lang === 'en' ? 'privacy' : 'privacidade'}.html`;
 ---
-  <footer>{copy.footer} &middot; Romina Caubarrere &middot; <a href={privacyHref}>{copy.privacy}</a></footer>
+  <footer>{lang === 'es' && <a href="/personal/ahora-me-dio-por.html">Ahora me dio por…</a>} {lang === 'es' && <span aria-hidden="true"> · </span>}{copy.footer} &middot; Romina Caubarrere &middot; <a href={privacyHref}>{copy.privacy}</a></footer>
