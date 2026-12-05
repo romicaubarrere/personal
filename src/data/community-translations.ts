@@ -10,7 +10,7 @@ export const communityTranslations = {
     evidence:'I compared the Advocu record with my LinkedIn activity. Attendance figures are recorded in Advocu; dates, places and individual responsibilities that are not confirmed remain explicitly pending.',
     communities:[
       ['Ambassador','July 2023 to present','I organize events, speak and create content to expand the presence of women in technology.'],
-      ['Ambassador','March 2026 to present','I support initiatives that bring more young women into technology and take part in community activities.'],
+      ['Ambassador','March 2026 to present','I support initiatives that bring more young women into technology. In October 2026 I worked with guest Letsi López Peza to prepare the live CET session “Beyond code: being a woman in computing, breaking barriers and discovering opportunities”, announced for November 26.'],
       ['VP of Partnerships','July 2022 to October 2023','I designed and implemented a public relations program to create and sustain partnerships.'],
       ['Graduate','completed program','One of the entry points into my journey in technology and web development.'],
       ['Reverse mentor','2022 · PMI and PMIEF','I participated as a reverse mentor, connecting generational perspectives on leadership and projects.'],
@@ -47,7 +47,7 @@ export const communityTranslations = {
     evidence:'Comparei o registro do Advocu com minha atividade no LinkedIn. Os números de participantes estão registrados no Advocu; datas, locais e responsabilidades individuais não confirmados continuam explicitamente pendentes.',
     communities:[
       ['Ambassador','julho de 2023 até hoje','Organizo encontros, participo como palestrante e crio conteúdo para ampliar a presença de mulheres na tecnologia.'],
-      ['Embaixadora','março de 2026 até hoje','Apoio iniciativas que aproximam mais mulheres jovens da tecnologia e participo de atividades da comunidade.'],
+      ['Embaixadora','março de 2026 até hoje','Apoio iniciativas que aproximam mais mulheres jovens da tecnologia. Em outubro de 2026 trabalhei com a convidada Letsi López Peza na preparação da sessão CET ao vivo «Além do código: ser mulher na informática, romper barreiras e descobrir oportunidades», anunciada para 26 de novembro.'],
       ['VP de Parcerias','julho de 2022 a outubro de 2023','Desenhei e implementei um programa de relações públicas para criar e sustentar parcerias.'],
       ['Egressa','trajetória concluída','Foi uma das portas de entrada na minha trajetória em tecnologia e desenvolvimento web.'],
       ['Retromentora','2022 · PMI e PMIEF','Participei da retromentoria, conectando perspectivas geracionais sobre liderança e projetos.'],

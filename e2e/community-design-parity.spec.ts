@@ -88,3 +88,14 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(mentoring.locator('.contribution')).toBeVisible();
   });
 }
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`CET ambassador preparation contribution · ${lang}`, async ({page}) => {
+    await page.goto('/personal/' + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
+    const card = page.locator('.community-note').filter({hasText:'Chicas en Tecnología'});
+    await card.locator('summary').click();
+    await expect(card.locator('.contribution')).toContainText('Letsi López Peza');
+    await expect(card.locator('.contribution')).toContainText('2026');
+    await expect(card.locator('.contribution')).toBeVisible();
+  });
+}
