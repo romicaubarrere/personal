@@ -60,3 +60,13 @@ test('CROSS-BROWSER · reduced motion mantiene contenido visible', async ({ page
   await page.goto('/personal/formacion.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#experiencia')).toBeVisible();
 });
+
+test('CROSS-BROWSER · el video del cuaderno avanza y se detiene al cerrar',async({page})=>{
+ await page.goto('/personal/ahora-me-dio-por.html');
+ await page.getByRole('button',{name:'Reproducir acá: ¿La NSA les pidió a OpenAI y Anthropic que frenaran su investigación?',exact:true}).click();
+ const video=page.locator('#player video');
+ await video.evaluate(async(element:HTMLVideoElement)=>{element.muted=true;await element.play();});
+ await expect.poll(()=>video.evaluate((element:HTMLVideoElement)=>element.currentTime),{timeout:20000}).toBeGreaterThan(0);
+ await page.getByRole('button',{name:'Cerrar video',exact:true}).click();
+ await expect(page.locator('#player video')).toHaveCount(0);
+});

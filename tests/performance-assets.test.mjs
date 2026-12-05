@@ -35,7 +35,12 @@ test('los recursos compilados respetan presupuestos de transferencia', async () 
   const javascript = files.filter((path) => extname(path) === '.js');
   const styles = files.filter((path) => extname(path) === '.css');
   const downloadableDocuments = files.filter((path) => extname(path) === '.pdf');
-  const sharedResources = files.filter((path) => !['.pdf', '.html'].includes(extname(path)));
+  // Videos are requested only after selecting a card, never as page resources.
+  const media = files.filter((path) => extname(path) === '.mp4');
+  const sharedResources = files.filter((path) => !['.pdf', '.html', '.mp4'].includes(extname(path)));
+  assert.equal(media.length, 6, 'Solo los seis videos ya publicados');
+  assert.ok(await totalBytes(media) <= 20 * 1024 * 1024, 'Los videos superan 20 MiB');
+  for (const path of media) assert.ok((await stat(path)).size <= 5 * 1024 * 1024, 'Cada video debe pesar menos de 5 MiB');
   const htmlDocuments = files.filter((path) => extname(path) === '.html');
 
   // The independent notebook does not load the portfolio's React island.
