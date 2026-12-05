@@ -10,6 +10,7 @@ import PortfolioCaseStudy from './PortfolioCaseStudy.astro';
 import LanguageSwitcher from '../LanguageSwitcher.astro';
 import ProjectBookcase from '../islands/ProjectBookcase';
 import Reads from './Reads.astro';
+import CuriosityTeaser from './CuriosityTeaser.astro';
 import StudioTransition from './StudioTransition.astro';
 import Talks from './Talks.astro';
 import WorkTeaser from './WorkTeaser.astro';
@@ -41,6 +42,7 @@ const projects = [
   <StudioTransition />
   <Talks {lang} />
   <Reads {lang} />
+  {lang === 'es' && <CuriosityTeaser />}
   <StudioTransition />
   <Contact {lang} />
 </main>
