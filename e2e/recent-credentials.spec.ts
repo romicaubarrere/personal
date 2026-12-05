@@ -1,0 +1,12 @@
+import { test, expect } from '@playwright/test';
+for (const lang of ['es','en','pt'] as const) {
+ test(`Verified credential statuses · ${lang}`, async ({page}) => {
+   await page.goto('/personal/' + (lang === 'es' ? '' : lang + '/') + 'formacion.html');
+   const section=page.locator(lang==='es'?'#complementaria':'#additional');
+   await expect(section).toContainText('Product HUB');
+   await expect(section).toContainText('Santander Open Academy');
+   await expect(section).toContainText(/(En curso|In progress|Em andamento)/);
+   await expect(section).toContainText(/(Finalizado|Completed|Concluído)/);
+   await expect(section).toContainText(/(Programa de Mentorías PMI|PMI Mentoring Program|Programa de Mentoria PMI)/);
+ });
+}

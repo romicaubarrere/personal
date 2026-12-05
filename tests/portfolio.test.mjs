@@ -757,7 +757,7 @@ test('el recorrido académico conserva toda la información aprobada', () => {
   assert.equal((formationHtml.match(/<details\b/g) ?? []).length, 8);
   assert.equal((formationHtml.match(/<li>/g) ?? []).length, 45);
   assert.equal((formationHtml.match(/class="project-sheet"/g) ?? []).length, 4);
-  assert.equal((formationHtml.match(/class="extra-note"/g) ?? []).length, 3);
+  assert.equal((formationHtml.match(/class="extra-note"/g) ?? []).length, 6);
 });
 
 
