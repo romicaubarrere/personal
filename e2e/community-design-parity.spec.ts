@@ -10,7 +10,7 @@ for (const lang of ['es','en','pt'] as const) {
     await page.goto(routes[lang]);
     await expect(page.locator('html')).toHaveAttribute('lang',lang);
     await expect(page.locator('.community-note')).toHaveCount(6);
-    await expect(page.locator('.talk-card')).toHaveCount(11);
+    await expect(page.locator('.talk-card')).toHaveCount(12);
     await expect(page.locator('.org-event')).toHaveCount(5);
     const sections = await page.locator('main > section').evaluateAll(nodes => nodes.map(n => n.id));
     expect(sections).toEqual(['comunidades','registro-charlas','organizacion']);
@@ -27,7 +27,7 @@ for (const lang of ['es','en','pt'] as const) {
     const counts = page.locator('.community-counts span');
     await expect(counts).toHaveCount(2);
     await expect(counts.first()).toHaveText(/^6 /);
-    await expect(counts.last()).toHaveText(/^11 /);
+    await expect(counts.last()).toHaveText(/^12 /);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
     for (const locator of [title, page.locator('.community-counts')]) {
       expect(await locator.evaluate(n => n.scrollWidth <= n.clientWidth + 2)).toBe(true);
@@ -48,5 +48,16 @@ for (const lang of ['es','en','pt'] as const) {
     await page.goto(prefix + 'formacion.html');
     await expect(page.locator('a[href="' + source + '"]')).toBeVisible();
     await expect(page.locator('a[href="' + video + '"]')).toBeVisible();
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Campus Party 2026 recap is distinct from 2025 · ${lang}`, async ({page}) => {
+    await page.goto('/personal/' + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
+    const card = page.locator('.talk-card').filter({hasText:'Campus Party Uruguay'}).filter({hasText:/30 (oct|Oct|out) 2026/});
+    await expect(card).toHaveCount(1);
+    await card.locator('summary').click();
+    await expect(card.locator('a[href="https://es.linkedin.com/posts/sofia-maiolo-cabrera_soy-solo-yo-o-octubre-fue-intens%C3%ADsimo-activity-7523137051349741568-aJ15"]')).toBeVisible();
+    await expect(page.locator('.talk-card').filter({hasText:'Campus Party Uruguay'}).filter({hasText:'2025'})).toHaveCount(1);
   });
 }
