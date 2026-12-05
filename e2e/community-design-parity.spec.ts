@@ -10,7 +10,7 @@ for (const lang of ['es','en','pt'] as const) {
     await page.goto(routes[lang]);
     await expect(page.locator('html')).toHaveAttribute('lang',lang);
     await expect(page.locator('.community-note')).toHaveCount(6);
-    await expect(page.locator('.talk-card')).toHaveCount(10);
+    await expect(page.locator('.talk-card')).toHaveCount(11);
     await expect(page.locator('.org-event')).toHaveCount(5);
     const sections = await page.locator('main > section').evaluateAll(nodes => nodes.map(n => n.id));
     expect(sections).toEqual(['comunidades','registro-charlas','organizacion']);
@@ -32,5 +32,18 @@ for (const lang of ['es','en','pt'] as const) {
     for (const locator of [title, page.locator('.community-counts')]) {
       expect(await locator.evaluate(n => n.scrollWidth <= n.clientWidth + 2)).toBe(true);
     }
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`graduation evidence in community and education · ${lang}`, async ({page}) => {
+    const prefix = '/personal/' + (lang === 'es' ? '' : lang + '/');
+    const source = 'https://utec.edu.uy/es/actividad/titulaciones-utec-este-noviembre-2026/';
+    await page.goto(prefix + 'comunidad-charlas.html');
+    const card = page.locator('.talk-card').first();
+    await card.locator('summary').click();
+    await expect(card.locator('a[href="' + source + '"]')).toBeVisible();
+    await page.goto(prefix + 'formacion.html');
+    await expect(page.locator('a[href="' + source + '"]')).toBeVisible();
   });
 }

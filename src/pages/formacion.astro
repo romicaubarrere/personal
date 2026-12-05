@@ -1,4 +1,5 @@
 ---
+import { graduationFor } from '../data/graduation';
 import PersistentContact from '../components/PersistentContact.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -64,6 +65,7 @@ const alternates = [
             <span class="label">Expediente 2022&ndash;2026</span>
             <h2>Licenciatura en Tecnolog&iacute;as de la Informaci&oacute;n</h2>
             <p>UTEC, sede Minas. Plan 2018.</p>
+            <p><a href={graduationFor("es").source}>{graduationFor("es").education}</a></p>
             <p class="spoiler">No termin&eacute; trabajando como programadora. Igual, saber c&oacute;mo se construye software cambia por completo c&oacute;mo gestiono.</p>
             <div class="file-stamps"><span>Finalizada</span><span>Proyecto final: habITar</span></div>
           </aside>
