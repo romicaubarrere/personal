@@ -30,7 +30,7 @@ test('el portfolio no convierte clientes o material interno en evidencia persona
   const role = currentRoleBlock(formation);
   for (const forbidden of [
     /Sweat Connect/i,
-    /Veo Casas/i,
+    /Veo[\\s_-]*Casas/i,
     /BODYROK/i,
     /MindBody/i,
     /roadmap/i,
