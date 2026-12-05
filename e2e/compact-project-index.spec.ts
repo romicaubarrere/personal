@@ -23,7 +23,7 @@ for (const lang of ['es','en','pt'] as const) {
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(page).toHaveURL(/#project=veocasas&page=0/);
+    await expect(page).toHaveURL(/#project=bajamegas&page=0/);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();

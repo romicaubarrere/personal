@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
 });
 
-test('WEB-135 · el estante publica nueve proyectos verificables', async ({ page }) => {
+test('WEB-135 · el estante publica diez proyectos verificables', async ({ page }) => {
   await page.goto('/personal/');
   const books = page.locator('#proyectos .spine');
   const summaries = page.locator('#proyectos .project-summary');
