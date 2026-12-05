@@ -79,6 +79,25 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
       results: 'El portfolio funciona como producto vivo y como caso de estudio: sus decisiones, tickets, pruebas, CI y evolución visual son parte de lo que muestra, no solamente infraestructura invisible.'
     }
   },
+{
+  id: 'bajamegas',
+  spineClass: "s5",
+  spineLabel: "Bajamegas",
+  ariaLabel: "Abrir proyecto: Bajamegas",
+  bands: 1,
+  tag: "Producto propio · web · 2026",
+  color: "#657249",
+  title: "Bajamegas",
+  subtitle: "archivos que se adaptan a lo que necesito",
+  summary: "Una caja de herramientas gratuita para comprimir videos, convertir documentos y preparar libros digitales, sin enviar los archivos a un servidor.",
+  sections: {
+    context: "Bajamegas nació para resolver tareas cotidianas con archivos sin depender de una suscripción ni de subir documentos a servicios externos.",
+    challenge: "Reunir herramientas útiles sin complicar la navegación, y procesar archivos grandes dentro de los límites de un navegador.",
+    role: "Es un proyecto propio de producto, diseño y desarrollo. Priorizo privacidad, utilidad y una interfaz que permita encontrar cada herramienta rápidamente.",
+    decisions: "Procesamiento local, sitio estático, OCR y transcripción en el navegador. Las bibliotecas y modelos externos requieren conexión. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>",
+    results: "El repositorio incluye compresión de video, conversión entre seis formatos, herramientas PDF y transcripción. Las pruebas documentan la conversión de un PDF de 1.201 páginas a un único EPUB y el reconocimiento de texto escaneado. La conversión prioriza texto y títulos, no la reproducción exacta del diseño."
+  }
+},
   {
     id: 'neruda-digital',
     spineClass: 's2',
@@ -102,6 +121,19 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
 
 const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook>>> = {
   en: {
+    bajamegas: {
+  ariaLabel: "Open project: Bajamegas",
+  tag: "Own product · web · 2026",
+  subtitle: "files that adapt to what I need",
+  summary: "A free toolkit to compress videos, convert documents and prepare digital books without uploading files to a server.",
+  sections: {
+    context: "Bajamegas began with everyday file tasks that should not require subscriptions or uploads to external services.",
+    challenge: "Bring useful tools together while keeping navigation simple and handling large files within browser limits.",
+    role: "My own product, design and development project, with privacy, usefulness and discoverability as priorities.",
+    decisions: "Local processing, static website, browser-based OCR and transcription. External libraries and models require an internet connection. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>",
+    results: "The repository includes video compression, conversion across six formats, PDF tools and transcription. Documented tests cover a 1,201-page PDF converted to a single EPUB and scanned text recognition. Conversion prioritizes text and headings rather than exact layout."
+  }
+},
     javamoment: {
       ariaLabel: 'Open project: JavaMoment', tag: 'UTEC · 2022–2024', subtitle: 'a system that grew with me through university',
       summary: 'A UTEC academic project that evolved from requirements and UML in 2022 to the final Technologist project in 2024: a system for collecting and managing field data for the IT degree.',
@@ -162,6 +194,19 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     }
   },
   pt: {
+    bajamegas: {
+  ariaLabel: "Abrir projeto: Bajamegas",
+  tag: "Produto próprio · web · 2026",
+  subtitle: "arquivos que se adaptam ao que preciso",
+  summary: "Uma caixa de ferramentas gratuita para comprimir vídeos, converter documentos e preparar livros digitais sem enviar arquivos a um servidor.",
+  sections: {
+    context: "Bajamegas nasceu para resolver tarefas cotidianas com arquivos sem depender de assinaturas ou envios a serviços externos.",
+    challenge: "Reunir ferramentas úteis com navegação simples e processar arquivos grandes dentro dos limites do navegador.",
+    role: "Projeto próprio de produto, design e desenvolvimento. Priorizo privacidade, utilidade e facilidade de encontrar cada ferramenta.",
+    decisions: "Processamento local, site estático, OCR e transcrição no navegador. Bibliotecas e modelos externos exigem conexão. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>",
+    results: "O repositório inclui compressão de vídeo, conversão entre seis formatos, ferramentas PDF e transcrição. Os testes documentam um PDF de 1.201 páginas convertido em um único EPUB e o reconhecimento de texto digitalizado. A conversão prioriza texto e títulos, não o layout exato."
+  }
+},
     javamoment: {
       ariaLabel: 'Abrir projeto: JavaMoment', tag: 'UTEC · 2022–2024', subtitle: 'um sistema que cresceu comigo durante a graduação',
       summary: 'Projeto acadêmico da UTEC que evoluiu de requisitos e UML em 2022 até o Projeto Final de Tecnólogo em 2024: um sistema para coletar e gerenciar dados de campo da graduação em TI.',
