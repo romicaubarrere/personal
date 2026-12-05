@@ -1,5 +1,6 @@
 ---
 import PersistentContact from '../components/PersistentContact.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Experience from '../components/home/Experience.astro';
 import '../styles/home.css';
@@ -19,7 +20,8 @@ const alternates = [
 <BaseLayout {title} {description} {canonical} {alternates}>
   <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-  <div class="topbar">
+  <LanguageSwitcher current="es" page="education" />
+  <div class="topbar internal-topbar">
     <a href="/personal/#sobre" aria-label="Volver a Un vistazo a mi mundo"><span class="back-copy">&larr; Volver al estudio</span><span class="back-short" aria-hidden="true">&larr; Estudio</span></a>
     <nav aria-label="Secciones del recorrido">
       <a href="#experiencia">Experiencia</a>
