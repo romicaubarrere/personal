@@ -108,3 +108,34 @@ Una revisión se considera completa cuando:
 - los checks automáticos están verdes;
 - cualquier cambio realizado quedó versionado y trazado a un ticket;
 - las secciones sin información vigente se ocultan antes que publicar placeholders o contenido inventado.
+
+## Registro operativo de fuentes y cortes
+
+Revisión documental: 05/12/2026. El inventario de hallazgos del 04/12 se conserva como fotografía histórica; no se sustituye su fecha por la fecha de esta revisión. La tabla enlaza los registros existentes, no certifica una nueva revisión de las fuentes originales.
+
+| Área | Fuente de verdad en el repositorio | Último corte documentado | Acción pendiente |
+| --- | --- | --- | --- |
+| Charlas y comunidades | [Inventario del 04/12](content-evidence-inventory-2026-12-04.md), [reglas de comunidad](community-events.md), [PUMM](pumm-2026-evidence.md), [PMI](pmi-2026-evidence.md), [Campus Party](campus-party-2026-evidence.md), [comunidad reciente](recent-community-evidence-2026-12-04.md) | 04/12/2026, inventario de agosto a diciembre | Conciliar roles, realización efectiva y fuentes públicas; no tratar RSVP como asistencia. |
+| Formación y credenciales | [Credenciales recientes](recent-credentials-evidence.md), [graduación UTEC](utec-graduation-evidence.md) | 04/12/2026, credenciales recientes | Revisar LinkedIn/export y CV; distinguir matrícula, curso en curso, finalización y certificación. |
+| Casos profesionales | [Alcance público del trabajo](current-work-public-scope.md), [VeoCasas](veocasas-case-evidence.md) | 03/09/2026, aprobación VeoCasas; otros casos requieren su propio corte | Revisar autorización, rol, resultados y confidencialidad antes de editar. |
+| Proyectos propios | [habITar](habitar-source-audit-2026-08-23.md), [Bajamegas](bajamegas-case-evidence.md), [historial del portfolio](project-history.md) | 23/08/2026 (habITar); 04/12/2026 (Bajamegas) | Validar repositorio, implementación, despliegue y enlaces por proyecto; los candidatos no son automáticamente casos publicados. |
+| Lecturas | [Registro de lectura](reading-now.md), `src/data/reading.ts`, `src/data/reading-display.ts` | 22/08/2026 (estadísticas); 08/09/2026 (avance confirmado en el registro) | Nuevo export o confirmación explícita; mantener separado el corte estadístico del progreso manual. |
+| Calidad y publicación | [Auditoría del 04/12](release-audit-2026-12-04.md), [estrategia QA](qa-strategy.md) | 04/12/2026, con seguimiento registrado en el documento | Verificar commit, CI, producción y pendientes humanos; no interpretar cobertura automática como certificación de accesibilidad. |
+
+### Registro de una nueva actualización
+
+Agregar al documento de evidencia correspondiente, o a un inventario fechado cuando afecte varias áreas, una entrada con los siguientes campos:
+
+- Afirmación concreta, fecha del hecho y rol; fecha de consulta de la evidencia por separado.
+- Tipo de fuente: pública, confirmación directa, documento privado consultado o convocatoria sin confirmar. Registrar referencia pública verificable si existe; no subir originales privados ni enlaces de acceso restringido.
+- Estado editorial: candidato, verificado, aprobado, publicado o descartado. Un estado de publicación requiere evidencia de entrega; un evento futuro puede aparecer como anunciado solo si corresponde y está autorizado, nunca como logro realizado.
+- Alcance aprobado, idiomas afectados, ticket, PR/commit y resultado de las verificaciones. Si no hay evidencia suficiente, indicar exactamente qué falta y mantener el dato fuera del sitio.
+- Fecha del próximo control y responsable editorial.
+
+### Operación periódica sin duplicación
+
+La revisión mensual usa este registro como punto de partida, no el historial conversacional. Consultar primero el tablero Personal y los PR abiertos; reutilizar un ticket activo de la misma área. La automatización existente de continuidad del portfolio puede recoger los candidatos del backlog y ejecutar el flujo de PR y CI; no crear otra automatización que compita por ramas o cierre tickets. Los descubrimientos de convocatorias y eventos futuros son entradas candidatas, no confirmación de logros.
+
+Al cerrar cada revisión, anotar fecha efectiva, áreas consultadas, cambios publicados, pendientes de evidencia y enlaces a tickets. Si no hubo cambios, registrar igualmente qué se comprobó. Si una fuente no estuvo disponible, mantener su último corte y declarar la limitación. Mantener frecuencia mensual como base (próxima revisión objetivo: enero de 2027, salvo cambios relevantes anteriores).
+
+Este procedimiento no cambia la UI ni introduce servicios pagos, conectores nuevos, datos personales o dependencias. Para revisiones exclusivamente documentales, comprobar enlaces relativos y coherencia con los registros de evidencia; no exigir una nueva inspección visual como si se hubiera cambiado la interfaz. Mantener el gate de CI del repositorio y verificar despliegue cuando el cambio afecte al sitio.
