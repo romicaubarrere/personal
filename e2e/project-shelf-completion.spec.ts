@@ -4,12 +4,12 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
 });
 
-test('WEB-135 · el estante publica diez proyectos verificables', async ({ page }) => {
+test('WEB-135 · el estante publica nueve proyectos verificables', async ({ page }) => {
   await page.goto('/personal/');
   const books = page.locator('#proyectos .spine');
   const summaries = page.locator('#proyectos .project-summary');
-  await expect(books).toHaveCount(10);
-  await expect(summaries).toHaveCount(10);
+  await expect(books).toHaveCount(9);
+  await expect(summaries).toHaveCount(9);
   await expect(page.getByRole('button', { name: 'Abrir proyecto: JavaMoment' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: juego mobile multijugador' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: El estudio de Romi' })).toBeVisible();
@@ -33,15 +33,6 @@ test('WEB-135 · el juego mobile se presenta explícitamente como trabajo activo
   await expect(dialog).toContainText(/no lo presento como un producto terminado|not present it as a finished product/i);
 });
 
-test('WEB-012 y WEB-016 · VeoCasas abre como caso de Project Management', async ({ page }) => {
-  await page.goto('/personal/#project=veocasas&page=3');
-  const dialog = page.getByRole('dialog');
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('VeoCasas');
-  await expect(dialog).toContainText('Project Manager');
-  await expect(dialog).toContainText('Preparo y facilito plannings');
-  await expect(dialog).toContainText('bloqueos, dependencias, riesgos y entregas');
-});
 
 test('WEB-135 · móvil conserva scroll horizontal y acceso a los casos nuevos', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -51,8 +42,8 @@ test('WEB-135 · móvil conserva scroll horizontal y acceso a los casos nuevos',
   expect(['auto', 'scroll']).toContain(overflow);
   await page.getByRole('button', { name: 'Abrir proyecto: presencia digital del Colegio y Liceo Pablo Neruda' }).scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: presencia digital del Colegio y Liceo Pablo Neruda' })).toBeVisible();
-  await page.getByRole('button', { name: 'Abrir proyecto: VeoCasas' }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole('button', { name: 'Abrir proyecto: VeoCasas' })).toBeVisible();
+  await page.locator('#proyectos .spine[data-project="bajamegas"]').scrollIntoViewIfNeeded();
+  await expect(page.locator('#proyectos .spine[data-project="bajamegas"]')).toBeVisible();
 });
 
 for (const lang of ['es','en','pt'] as const) {
@@ -62,5 +53,16 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('Bajamegas');
     await expect(page.locator('#proyectos .spine[data-project="bajamegas"]')).toHaveCount(1);
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`withdrawn client case is not publicly accessible · ${lang}`, async ({ page }) => {
+    const home = lang === 'es' ? '/personal/' : '/personal/' + lang + '.html';
+    await page.goto(home + '#project=veocasas&page=3');
+    await expect(page.locator('#proyectos .spine[data-project="veocasas"]')).toHaveCount(0);
+    await expect(page.locator('#proyectos .project-brief[data-project="veocasas"]')).toHaveCount(0);
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(page.locator('body')).not.toContainText(/veo[\\s_-]*casas/i);
   });
 }

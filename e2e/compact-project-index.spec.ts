@@ -7,8 +7,8 @@ for (const lang of ['es','en','pt'] as const) {
     const shelf = page.locator('#proyectos');
     const index = shelf.locator('.project-summary-index');
     const toggle = index.locator('summary');
-    await expect(shelf.locator('.spine')).toHaveCount(10);
-    await expect(index.locator('.project-summary')).toHaveCount(10);
+    await expect(shelf.locator('.spine')).toHaveCount(9);
+    await expect(index.locator('.project-summary')).toHaveCount(9);
     await expect(toggle).toBeVisible();
     await expect(index).not.toHaveAttribute('open','');
     await expect(index.locator('.project-brief').first()).toBeHidden();
@@ -19,11 +19,14 @@ for (const lang of ['es','en','pt'] as const) {
     const buttons = index.locator('.project-brief');
     expect(await buttons.evaluateAll(nodes => nodes.map(n => n.getAttribute('data-project')))).toEqual(books);
     const trigger = buttons.last();
+    const expectedProject = await trigger.getAttribute('data-project');
+    expect(expectedProject).toBeTruthy();
+    expect(expectedProject).toBe(books.at(-1));
     await trigger.focus();
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(page).toHaveURL(/#project=veocasas&page=0/);
+    await expect(page).toHaveURL(url => url.hash === `#project=${expectedProject}&page=0`);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
