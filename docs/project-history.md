@@ -293,3 +293,8 @@ Agregar un nuevo bloque cuando ocurra un cambio que altere de forma significativ
 ## 5 de diciembre de 2026 · Bajamegas
 
 Caso de producto propio en ES/EN/PT, sustentado en README y TESTING.md del repositorio público. Se amplía el estante a diez proyectos, manteniendo su índice compacto. Se ajustan las pruebas de conteo y de acceso directo al caso. No se afirma que el despliegue de Bajamegas esté verificado. El merge y la publicación del portfolio quedan sujetos a CI y verificación de producción.
+
+
+### 5 de diciembre de 2026 · Paridad de Cómo trabajo
+
+Se comparte la página de cocina entre ES, EN y PT, conservando estructura y texto original en español, cuatro fortalezas, cuatro pasos, cinco servicios, ovillo, índice, navegación y contacto. Traducciones de los textos aprobados y estados accesibles del crochet. Los fragmentos previos EN/PT se conservan como anclas de compatibilidad. Sin dependencias nuevas. La revisión visual humana y la verificación de producción siguen pendientes hasta superar CI.
