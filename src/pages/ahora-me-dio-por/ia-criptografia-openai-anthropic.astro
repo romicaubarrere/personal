@@ -4,7 +4,7 @@ import '../../styles/ahoramediopor.css';
 const title = "Estoy estudiando criptografía y acaba de pasar algo que me llamó mucho la atención | Romina Caubarrere";
 const description = 'Mi primer artículo sobre criptografía: qué sabemos de las debilidades matemáticas halladas al evaluar IA y por qué importa la transición poscuántica.';
 const canonical = 'https://romicaubarrere.github.io/personal/ahora-me-dio-por/ia-criptografia-openai-anthropic.html';
-const articleData = {'@context':'https://schema.org','@type':'Article',headline:"Estoy estudiando criptografía y acaba de pasar algo que me llamó mucho la atención",description,datePublished:'2026-12-05',author:{'@type':'Person',name:'Romina Caubarrere'},mainEntityOfPage:canonical,inLanguage:'es-UY'};
+const articleData = {'@context':'https://schema.org','@type':'Article',headline:"Estoy estudiando criptografía y acaba de pasar algo que me llamó mucho la atención",description,datePublished:'2026-12-05',dateModified:'2026-12-06',author:{'@type':'Person',name:'Romina Caubarrere'},mainEntityOfPage:canonical,inLanguage:'es-UY'};
 ---
 <BaseLayout {title} {description} {canonical} ogType="article">
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(articleData)}></script>
@@ -15,7 +15,7 @@ const articleData = {'@context':'https://schema.org','@type':'Article',headline:
       <a class="article-back" href="/personal/ahora-me-dio-por.html#articulos">← Volver a los artículos</a>
       <p class="hand article-kicker">Actualidad · Criptografía e inteligencia artificial</p>
       <h1>Estoy estudiando criptografía y acaba de pasar algo que me llamó mucho la atención</h1>
-      <p class="article-byline">Por Romina Caubarrere · <time datetime="2026-12-05">5 de diciembre de 2026</time></p>
+      <p class="article-byline">Por Romina Caubarrere · <time datetime="2026-12-05">5 de diciembre de 2026</time> · Actualizado el <time datetime="2026-12-06">6 de diciembre de 2026</time></p>
       <div class="article-body">
 <p>Hace unos días empecé a estudiar criptografía por mi cuenta. Entre conceptos de matemática discreta, números primos y aritmética modular, fui descubriendo cómo se relacionan las matemáticas con la seguridad de la información.</p>
 <p>Y justo hoy, 5 de diciembre, OpenAI y Anthropic publicaron un comunicado conjunto sobre avances recientes en criptografía.</p>
@@ -40,9 +40,18 @@ const articleData = {'@context':'https://schema.org','@type':'Article',headline:
 <p>Una de las cosas que más disfruto de estudiar tecnología es justamente esto. Empezás intentando entender un concepto matemático, terminás leyendo sobre inteligencia artificial, seguridad informática y computación cuántica, y te das cuenta de la cantidad de cosas que están relacionadas entre sí.</p>
 <p>Todavía me queda muchísimo por aprender sobre criptografía, pero quería compartir esta noticia porque me pareció especialmente interesante en el contexto de lo que estoy estudiando.</p>
 <p>Y seguramente termine siendo uno de los próximos temas que me dé por investigar.</p>
+<h2>Actualización del 6 de diciembre: ¿qué pasa con P-256?</h2>
+<p>Después de publicar este artículo, seguí leyendo sobre los anuncios de los navegadores. Y hay una distinción que me parece importante hacer antes de sacar conclusiones.</p>
+<p>El 3 de diciembre, Google anunció que Chrome prevé dejar de confiar en las cadenas de certificados que incluyan claves ECDSA P-256 de autoridades certificadoras a partir del 15 de marzo de 2027. Mozilla, por su parte, anunció que priorizará P-384 en el intercambio clásico de claves cuando no esté disponible la alternativa híbrida poscuántica. Son medidas distintas: una afecta la confianza en certificados y la otra, el acuerdo de claves.</p>
+<p>P-256 es una curva elíptica que se utiliza, entre otras cosas, para firmas digitales y acuerdos de claves. Su seguridad está relacionada con la dificultad del problema del logaritmo discreto sobre curvas elípticas. P-384 también es criptografía clásica, no poscuántica.</p>
+<p>Mozilla informó de un avance importante en criptoanálisis clásico, pero dijo no conocer su naturaleza exacta. Y aunque las medidas de los navegadores coinciden temporalmente con el comunicado de OpenAI y Anthropic, eso no demuestra que las empresas hayan encontrado un ataque práctico contra P-256.</p>
+<p><strong>Lo que todavía no sabemos:</strong> qué algoritmo está afectado, cuánto costaría explotarlo, si P-256 perdió seguridad frente a RSA-2048 o cuántos sitios necesitarán cambios. Tampoco tenemos una validación independiente de los métodos que las empresas decidieron no divulgar.</p>
+<p>Lo que me interesa de todo esto es entender cómo se toman decisiones de seguridad cuando todavía hay incertidumbre. Que se acelere una migración no significa necesariamente que el mecanismo anterior ya esté roto. Y esa diferencia es justamente una de las cosas que quiero seguir investigando.</p>
 <section class="article-sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Fuentes para quienes quieran seguir leyendo:</h2><ul>
 <li><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Comunicado conjunto de OpenAI y Anthropic, 5 de diciembre de 2026</a></li>
 <li><a href="https://x.com/openai/status/2129265016436334731">Publicación original en X</a></li>
+<li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google: seguridad de las conexiones HTTPS en Chrome, 3 de diciembre de 2026</a></li>
+<li><a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Mozilla: transición poscuántica, 3 de diciembre de 2026</a></li>
 <li><a href="https://www.nist.gov/pqc">NIST: criptografía poscuántica</a></li>
 </ul></section>
 
