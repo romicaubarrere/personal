@@ -12,7 +12,7 @@ for(const lang of ['es','en','pt'] as const) {
     const link=note.locator('a');
     await expect(link).toHaveAttribute('href',sitePath('ahora-me-dio-por.html'));
     await expect(link).toHaveAttribute('hreflang','es');
-    await expect(page.locator('footer a[href=sitePath("ahora-me-dio-por.html")]')).toHaveCount(1);
+    await expect(page.locator(`footer a[href="${sitePath('ahora-me-dio-por.html')}"]`)).toHaveCount(1);
     if(lang !== 'es') await expect(link).toContainText(lang==='en'?'Spanish':'espanhol');
     expect(await note.evaluate(el=>el.scrollWidth <= el.clientWidth+2)).toBe(true);
     await link.click();
