@@ -1,3 +1,4 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -5,9 +6,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 const messages = [
-  ['/personal/', 'Hago muchas preguntas, ordeno lo complejo y convierto decisiones en un plan que el equipo puede ejecutar.'],
-  ['/personal/en.html', 'I ask a lot of questions, bring order to complexity and turn decisions into a plan the team can execute.'],
-  ['/personal/pt.html', 'Faço muitas perguntas, organizo a complexidade e transformo decisões em um plano que a equipe consegue executar.']
+  [sitePath(''), 'Hago muchas preguntas, ordeno lo complejo y convierto decisiones en un plan que el equipo puede ejecutar.'],
+  [sitePath('en.html'), 'I ask a lot of questions, bring order to complexity and turn decisions into a plan the team can execute.'],
+  [sitePath('pt.html'), 'Faço muitas perguntas, organizo a complexidade e transformo decisões em um plano que a equipe consegue executar.']
 ] as const;
 
 for (const [path, message] of messages) {
@@ -19,7 +20,7 @@ for (const [path, message] of messages) {
 }
 
 test('HERO-AUDIT · CTA tienen costura visible y siguen siendo enlaces accesibles', async ({ page }) => {
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
   const actions = page.locator('.hero-actions .hero-link');
   await expect(actions).toHaveCount(2);
   await expect(actions.nth(0)).toHaveAttribute('href', '#proyectos');
@@ -41,7 +42,7 @@ test('HERO-AUDIT · CTA tienen costura visible y siguen siendo enlaces accesible
 
 test('HERO-AUDIT · reduced motion elimina el desplazamiento del CTA', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
   const cta = page.locator('.hero-actions .hero-link').first();
   await cta.focus();
   const transform = await cta.evaluate((node) => getComputedStyle(node).transform);

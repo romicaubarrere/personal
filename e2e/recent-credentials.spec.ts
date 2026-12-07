@@ -1,7 +1,8 @@
+import { sitePath } from './site-path';
 import { test, expect } from '@playwright/test';
 for (const lang of ['es','en','pt'] as const) {
  test(`Verified credential statuses · ${lang}`, async ({page}) => {
-   await page.goto('/personal/' + (lang === 'es' ? '' : lang + '/') + 'formacion.html');
+   await page.goto(sitePath('') + (lang === 'es' ? '' : lang + '/') + 'formacion.html');
    const section=page.locator(lang==='es'?'#complementaria':'#additional');
    await expect(section).toContainText('Product HUB');
    await expect(section).toContainText('Santander Open Academy');

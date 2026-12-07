@@ -1,14 +1,15 @@
 ---
+import { siteUrl } from '../utils/urls';
 import Home from '../components/home/Home.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/home.css';
 
-const canonical = 'https://romicaubarrere.github.io/personal/en.html';
+const canonical = siteUrl('en.html');
 const alternates = [
-  { lang: 'es', href: 'https://romicaubarrere.github.io/personal/' },
+  { lang: 'es', href: siteUrl('') },
   { lang: 'en', href: canonical },
-  { lang: 'pt', href: 'https://romicaubarrere.github.io/personal/pt.html' },
-  { lang: 'x-default', href: 'https://romicaubarrere.github.io/personal/' }
+  { lang: 'pt', href: siteUrl('pt.html') },
+  { lang: 'x-default', href: siteUrl('') }
 ];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const title = 'Romina Caubarrere | Software Project Manager';

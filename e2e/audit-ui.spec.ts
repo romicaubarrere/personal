@@ -1,3 +1,4 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -5,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('AUDIT-UI-001 · selector de idiomas es compacto, transparente y no tapa controles del menú', async ({ page }) => {
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
   const switcher = page.locator('.language-switcher');
   await expect(switcher).toBeVisible();
   await expect(switcher.locator('a')).toHaveCount(3);
@@ -54,7 +55,7 @@ test('AUDIT-UI-002 · experiencia se ve sin depender de IntersectionObserver', a
     // @ts-expect-error simulated legacy/no-observer environment
     window.IntersectionObserver = undefined;
   });
-  await page.goto('/personal/formacion.html#experiencia');
+  await page.goto(sitePath('formacion.html#experiencia'));
 
   await expect(page.locator('#experiencia')).toBeVisible();
   await expect(page.locator('#experiencia .job-card')).toHaveCount(4);
@@ -65,7 +66,7 @@ test('AUDIT-UI-002 · experiencia se ve sin depender de IntersectionObserver', a
 });
 
 test('AUDIT-UI-003 · la transición entre secciones ya no crea un bloque crema', async ({ page }) => {
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
   const seams = page.locator('.studio-seam');
   await expect(seams).toHaveCount(3);
 
@@ -77,7 +78,7 @@ test('AUDIT-UI-003 · la transición entre secciones ya no crea un bloque crema'
 
 test('AUDIT-UI-004 · mobile conserva selector e interacción de menú sin solapamiento', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.startsWith('mobile'), 'Cobertura exclusiva de mobile');
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
 
   const switcher = page.locator('.language-switcher');
   const toggle = page.locator('#navToggle');

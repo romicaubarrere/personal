@@ -1,3 +1,4 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 // Contrato visual aprobado: el libro mantiene doble página visible también en mobile.
@@ -50,7 +51,7 @@ test.beforeEach(async ({ page }, testInfo) => {
 test('TC-RWD-001 · 320/375/390/430px no generan overflow y mantienen controles del modal', async ({ page }) => {
   for (const width of mobileWidths) {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto('/personal/');
+    await page.goto(sitePath(''));
     await expectNoHorizontalOverflow(page);
     await openFirstProject(page);
     await expectCloseControlInsideViewport(page);
@@ -61,7 +62,7 @@ test('TC-RWD-001 · 320/375/390/430px no generan overflow y mantienen controles 
 test('TC-RWD-002 · 719/720/721px mantienen el libro abierto en doble página', async ({ page }) => {
   for (const width of bookBreakpointWidths) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/personal/');
+    await page.goto(sitePath(''));
     await openFirstProject(page);
 
     await expect(page.locator('.pg-left')).toBeVisible();
@@ -74,7 +75,7 @@ test('TC-RWD-002 · 719/720/721px mantienen el libro abierto en doble página', 
 test('TC-RWD-003 · 469/470/471px de alto conservan cierre accesible', async ({ page }) => {
   for (const height of shortHeights) {
     await page.setViewportSize({ width: 390, height });
-    await page.goto('/personal/');
+    await page.goto(sitePath(''));
     await openFirstProject(page);
     await expectCloseControlInsideViewport(page);
     await closeProject(page);
@@ -83,7 +84,7 @@ test('TC-RWD-003 · 469/470/471px de alto conservan cierre accesible', async ({ 
 
 test('TC-RWD-004 · cambiar portrait/landscape no pierde el estado del modal', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
   await openFirstProject(page);
   await expect(page).toHaveURL(/#project=fisica&page=0$/);
 

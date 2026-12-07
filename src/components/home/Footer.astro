@@ -1,9 +1,10 @@
 ---
+import { sitePath } from '../../utils/urls';
 import { curiosityCopy, curiosityPath } from '../../data/curiosity-copy';
 import { HOME_COPY, type HomeLanguage } from '../../data/home-copy';
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
 const copy = HOME_COPY[lang];
-const privacyHref = lang === 'es' ? '/personal/privacidad.html' : `/personal/${lang}/${lang === 'en' ? 'privacy' : 'privacidade'}.html`;
+const privacyHref = lang === 'es' ? sitePath('privacidad.html') : sitePath(`${lang}/${lang === 'en' ? 'privacy' : 'privacidade'}.html`);
 ---
   <footer><a href={curiosityPath} hreflang="es">{curiosityCopy[lang].footer}</a> <span aria-hidden="true"> · </span>{copy.footer} &middot; Romina Caubarrere &middot; <a href={privacyHref}>{copy.privacy}</a></footer>

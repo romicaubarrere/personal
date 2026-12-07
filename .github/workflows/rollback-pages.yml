@@ -21,6 +21,8 @@ concurrency:
 jobs:
   validate:
     name: Validate rollback
+    env:
+      PORTFOLIO_CUSTOM_DOMAIN: ${{ vars.PORTFOLIO_CUSTOM_DOMAIN == '1' && '1' || '0' }}
     if: inputs.confirmation == 'ROLLBACK'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -67,9 +69,14 @@ jobs:
         run: npm run build
 
       - name: Test compiled site
+        if: vars.PORTFOLIO_CUSTOM_DOMAIN != '1'
         env:
           PUBLIC_FEEDBACK_FORM_ENDPOINT: ${{ vars.PUBLIC_FEEDBACK_FORM_ENDPOINT }}
         run: node --test
+
+      - name: Check custom-domain rollback routes
+        if: vars.PORTFOLIO_CUSTOM_DOMAIN == '1'
+        run: node scripts/check-build.mjs
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit

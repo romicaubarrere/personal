@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { sitePath } from './e2e/site-path';
 
 const fullSuite = /.*\.spec\.ts/;
 const crossBrowserSmoke = /cross-browser-smoke\.spec\.ts/;
@@ -26,7 +27,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173/personal/',
+    url: 'http://127.0.0.1:4173' + sitePath(),
     reuseExistingServer: !process.env.CI,
     timeout: 120_000
   }

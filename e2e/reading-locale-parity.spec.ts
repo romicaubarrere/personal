@@ -1,9 +1,10 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 const locales = {
-  es: { home: '/personal/', route: '/personal/lecturas.html', alt: /^Portada de/, heading: 'Registro de lectura' },
-  en: { home: '/personal/en.html', route: '/personal/en/lecturas.html', alt: /^Cover of/, heading: 'Reading record' },
-  pt: { home: '/personal/pt.html', route: '/personal/pt/lecturas.html', alt: /^Capa de/, heading: 'Registro de leitura' }
+  es: { home: sitePath(''), route: sitePath('lecturas.html'), alt: /^Portada de/, heading: 'Registro de lectura' },
+  en: { home: sitePath('en.html'), route: sitePath('en/lecturas.html'), alt: /^Cover of/, heading: 'Reading record' },
+  pt: { home: sitePath('pt.html'), route: sitePath('pt/lecturas.html'), alt: /^Capa de/, heading: 'Registro de leitura' }
 } as const;
 
 for (const lang of ['es', 'en', 'pt'] as const) {

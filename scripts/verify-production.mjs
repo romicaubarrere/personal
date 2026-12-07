@@ -48,6 +48,7 @@ async function verify() {
   }
 
   let home = '';
+  const assets = new Set();
   for (const location of sitemapLocations) {
     if (location.origin !== base.origin || !location.pathname.startsWith(base.pathname)) {
       throw new Error(`sitemap: URL fuera del portfolio ${location.href}`);
@@ -67,6 +68,10 @@ async function verify() {
     assertIncludes(body, `<html lang="${lang}">`, label);
     assertIncludes(body, `<link rel="canonical" href="${location.href}">`, label);
     assertIncludes(body, `<meta name="build-commit" content="${expectedSha}">`, label);
+    for (const match of body.matchAll(/(?:src|href)="([^"<>]+)"/g)) {
+      const url = new URL(match[1].replaceAll('&amp;', '&'), location);
+      if (url.origin === base.origin && /\.(?:js|css|png|webp|svg|pdf)$/.test(url.pathname)) assets.add(url.href);
+    }
     if (location.href === base.href) home = body;
   }
   if (!home) throw new Error('sitemap: falta la portada canónica');
@@ -84,15 +89,34 @@ async function verify() {
   const feed = await fetchText('feed.xml');
   assertIncludes(feed, '<rss', 'feed');
   assertIncludes(feed, '<channel>', 'feed');
+  assertIncludes(feed, `<link>${base.href}</link>`, 'feed');
 
   const notFound = await fetchText('404.html');
   assertIncludes(notFound, 'content="noindex,follow"', '404');
 
-  const assets = [...home.matchAll(/(?:src|href)="([^"]*\/_astro\/[^"]+)"/g)].map((match) => match[1]);
-  if (assets.length === 0) throw new Error('portada: no se encontraron assets compilados');
-  for (const asset of new Set(assets)) {
+  if (![...assets].some(asset => asset.includes('/_astro/'))) throw new Error('portada: no se encontraron assets compilados');
+  for (const asset of assets) {
     const response = await fetch(new URL(asset, base), { redirect: 'follow' });
     if (!response.ok) throw new Error(`asset ${asset}: HTTP ${response.status}`);
+  }
+
+  const video = await fetch(new URL('ahoramediopor/videos/n5-pedido-de-pausa-v1.mp4', base), {
+    headers: { Range: 'bytes=0-1023' }
+  });
+  if (!video.ok || !video.headers.get('content-type')?.includes('video/mp4')) throw new Error('video: recurso no reproducible');
+  await video.body?.cancel();
+
+  if (base.hostname === 'rominacaubarrere.com') {
+    for (const source of ['http://rominacaubarrere.com/', 'http://www.rominacaubarrere.com/', 'https://www.rominacaubarrere.com/', 'https://romicaubarrere.github.io/personal/']) {
+      const response = await fetch(source, { redirect: 'follow' });
+      if (!response.ok || response.url !== base.href) throw new Error(`redirección: ${source} termina en ${response.url}`);
+    }
+    for (const location of sitemapLocations) {
+      const relative = location.pathname.slice(base.pathname.length);
+      const alias = await fetchText('personal/' + relative);
+      assertIncludes(alias, `rel="canonical" href="${location.href}"`, 'alias anterior');
+      assertIncludes(alias, 'window.location.search + window.location.hash', 'alias anterior');
+    }
   }
 }
 
