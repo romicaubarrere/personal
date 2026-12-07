@@ -1,0 +1,49 @@
+---
+import { sitePath, siteUrl } from '../../utils/urls';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/ahoramediopor.css';
+import '../../styles/editorial-article.css';
+const title = "Nestlé y los 80 millones de dólares que presuntamente le exigen por sus datos | Romina Caubarrere";
+const description = "Qué confirmó Nestlé sobre el posible incidente, qué se sabe de la presunta extorsión y por qué disponibilidad no equivale a confidencialidad.";
+const canonical = siteUrl('ahora-me-dio-por/nestle-extorsion-datos.html');
+const articleData = {'@context':'https://schema.org','@type':'Article',headline:"Nestlé y los 80 millones de dólares que presuntamente le exigen por sus datos",description,datePublished:'2026-12-07',author:{'@type':'Person',name:'Romina Caubarrere'},mainEntityOfPage:canonical,inLanguage:'es-UY'};
+---
+<BaseLayout {title} {description} {canonical} ogType="article">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(articleData)}></script>
+  <a class="skip-link" href="#main-content">Ir al artículo</a>
+  <header class="topbar"><a class="back-studio" href={sitePath('ahora-me-dio-por.html#articulos')}>Ahora me dio por…</a><a class="brand-icon" href={sitePath('ahora-me-dio-por.html')} aria-label="Volver a Ahora me dio por"><img src={sitePath('ahoramediopor/assets/logo.png')} width="38" height="38" alt="" /></a></header>
+  <main id="main-content" class="reading-desk" tabindex="-1">
+    <article class="article-paper">
+      <a class="article-back" href={sitePath('ahora-me-dio-por.html#articulos')}>← Volver a los artículos</a>
+      <p class="hand article-kicker">Actualidad · Ciberseguridad</p>
+      <h1>Nestlé y los 80 millones de dólares que presuntamente le exigen por sus datos</h1>
+      <p class="article-byline">Por Romina Caubarrere · <time datetime="2026-12-07">7 de diciembre de 2026</time></p>
+      <div class="article-body">
+<p>Hoy me encontré con una noticia que me llamó bastante la atención. Un grupo de ciberdelincuentes afirma haber robado información de Nestlé y estaría exigiendo 80 millones de dólares a cambio de no publicarla.</p>
+<p>Me puse a investigar qué había de cierto detrás de esa cifra.</p>
+<p>El 6 de diciembre, un grupo que se hace llamar Emperador aseguró tener acceso a información interna de la compañía y amenazó con divulgarla si no recibe un pago en Bitcoin o Monero.</p>
+<p>Hoy, 7 de diciembre, Nestlé confirmó que está investigando indicios de un incidente de ciberseguridad, que incorporó especialistas externos y que, hasta el momento, no identificó un impacto en sus operaciones.</p>
+<p>Todavía no sabemos qué información fue comprometida, cómo se habría producido el acceso ni si la exigencia económica es auténtica.</p>
+<h2>¿Puede una empresa sufrir un ciberataque y seguir funcionando normalmente?</h2>
+<p>Cuando escuchamos hablar de ransomware, generalmente pensamos en un atacante que cifra los archivos de una organización y pide dinero a cambio de devolverle el acceso.</p>
+<p>Pero también existe la extorsión mediante el robo de información. En estos casos, la amenaza consiste en publicar los datos obtenidos si la empresa no paga.</p>
+<p>Los sistemas pueden seguir funcionando y, aun así, existir un problema de seguridad relacionado con la confidencialidad de la información.</p>
+<p>En el caso de Nestlé todavía no hay evidencia pública suficiente para afirmar que sus archivos hayan sido cifrados.</p>
+<h2>Algo que me interesa desde la gestión de proyectos</h2>
+<p>Cuando trabajamos con productos de software, solemos prestar mucha atención a que los sistemas estén disponibles. Tenemos indicadores, monitoreos y alertas que nos permiten saber si algo dejó de funcionar.</p>
+<p>Pero ¿cómo sabemos si alguien está accediendo a información a la que no debería tener acceso?</p>
+<p>Una aplicación puede estar funcionando perfectamente desde el punto de vista del usuario y, al mismo tiempo, tener un problema de seguridad que todavía no fue detectado.</p>
+<p>Por eso me parece interesante incorporar la seguridad a las conversaciones que tenemos durante el desarrollo: qué información almacenamos, quién necesita acceder a ella, cómo gestionamos los permisos y qué capacidad tenemos de detectar accesos anómalos.</p>
+<p>No sabemos si alguno de estos factores tuvo relación con lo ocurrido en Nestlé. Su investigación sigue abierta.</p>
+<p>Voy a seguir este caso porque me interesa entender qué información se termina confirmando y cómo responde la compañía.</p>
+<section class="article-sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Fuentes consultadas el 7 de diciembre de 2026</h2><ul>
+<li><a href="https://www.nestle.com/ask-nestle/our-company/answers/cyber-security-incident">Comunicado oficial de Nestlé</a></li>
+<li><a href="https://www.reuters.com/business/retail-consumer/nestle-probes-possible-cyberattack-says-operations-unaffected-2026-12-07/">Reuters</a></li>
+<li><a href="https://www.cyberattaque.org/nestle-un-groupe-ransomware-reclame-80-millions-de-dollars-et-menace-de-diffuser-des-donnees-internes/">Investigación de Cyberattaque.org</a></li>
+</ul></section>
+</div>
+      <p class="hand article-signature">Romi<br/>Ahora me dio por…</p>
+    </article>
+  </main>
+  <footer><p>Un rincón de El estudio de Romi. <a href={sitePath('privacidad.html')}>Privacidad</a></p><a href={sitePath('ahora-me-dio-por.html#articulos')}>Volver a los artículos</a></footer>
+</BaseLayout>
