@@ -2,8 +2,7 @@ import type { APIRoute } from 'astro';
 
 export const prerender = true;
 
-const siteOrigin = 'https://romicaubarrere.github.io';
-const basePath = '/personal';
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pageModules = import.meta.glob('./**/*.astro');
 
 function routeFromPage(page: string) {
@@ -11,14 +10,14 @@ function routeFromPage(page: string) {
   return relativePath === 'index.html' ? `${basePath}/` : `${basePath}/${relativePath}`;
 }
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = ({ site }) => {
   const routes = Object.keys(pageModules)
     .filter((page) => page !== './404.astro')
     .map(routeFromPage)
     .sort((left, right) => left.localeCompare(right, 'es'));
 
   const entries = routes
-    .map((route) => `  <url>\n    <loc>${siteOrigin}${route}</loc>\n  </url>`)
+    .map((route) => `  <url>\n    <loc>${new URL(route, site).href}</loc>\n  </url>`)
     .join('\n');
 
   return new Response(

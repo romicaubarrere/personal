@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../utils/urls';
 interface Props {
   current: 'es' | 'en' | 'pt';
   page?: 'home' | 'work' | 'community' | 'education' | 'reading' | 'questions' | 'when-you-can';
@@ -6,13 +7,13 @@ interface Props {
 
 const { current, page = 'home' } = Astro.props;
 const paths = {
-  home: { es: '/personal/', en: '/personal/en.html', pt: '/personal/pt.html' },
-  work: { es: '/personal/como-trabajo.html', en: '/personal/en/como-trabajo.html', pt: '/personal/pt/como-trabajo.html' },
-  community: { es: '/personal/comunidad-charlas.html', en: '/personal/en/comunidad-charlas.html', pt: '/personal/pt/comunidad-charlas.html' },
-  education: { es: '/personal/formacion.html', en: '/personal/en/formacion.html', pt: '/personal/pt/formacion.html' },
-  reading: { es: '/personal/lecturas.html', en: '/personal/en/lecturas.html', pt: '/personal/pt/lecturas.html' },
-  questions: { es: '/personal/posts/por-que-hago-tantas-preguntas.html', en: '/personal/en/posts/why-do-i-ask-so-many-questions.html', pt: '/personal/pt/posts/por-que-faco-tantas-perguntas.html' },
-  'when-you-can': { es: '/personal/posts/cuando-puedas.html', en: '/personal/en/posts/when-you-can.html', pt: '/personal/pt/posts/quando-puder.html' }
+  home: { es: sitePath(''), en: sitePath('en.html'), pt: sitePath('pt.html') },
+  work: { es: sitePath('como-trabajo.html'), en: sitePath('en/como-trabajo.html'), pt: sitePath('pt/como-trabajo.html') },
+  community: { es: sitePath('comunidad-charlas.html'), en: sitePath('en/comunidad-charlas.html'), pt: sitePath('pt/comunidad-charlas.html') },
+  education: { es: sitePath('formacion.html'), en: sitePath('en/formacion.html'), pt: sitePath('pt/formacion.html') },
+  reading: { es: sitePath('lecturas.html'), en: sitePath('en/lecturas.html'), pt: sitePath('pt/lecturas.html') },
+  questions: { es: sitePath('posts/por-que-hago-tantas-preguntas.html'), en: sitePath('en/posts/why-do-i-ask-so-many-questions.html'), pt: sitePath('pt/posts/por-que-faco-tantas-perguntas.html') },
+  'when-you-can': { es: sitePath('posts/cuando-puedas.html'), en: sitePath('en/posts/when-you-can.html'), pt: sitePath('pt/posts/quando-puder.html') }
 } as const;
 const links = [
   { code: 'es', label: 'Español', href: paths[page].es },

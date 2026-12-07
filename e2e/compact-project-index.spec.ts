@@ -1,8 +1,9 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 for (const lang of ['es','en','pt'] as const) {
   test(`compact project index preserves every case in ${lang}`, async ({page}) => {
-    const home = lang === 'es' ? '/personal/' : '/personal/' + lang + '.html';
+    const home = lang === 'es' ? sitePath('') : sitePath('') + lang + '.html';
     await page.goto(home);
     const shelf = page.locator('#proyectos');
     const index = shelf.locator('.project-summary-index');

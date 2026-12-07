@@ -1,3 +1,4 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 // A reviewable image of the actual compiled layout, not a golden baseline
@@ -5,8 +6,8 @@ import { expect, test } from '@playwright/test';
 for (const lang of ['es', 'en', 'pt'] as const) {
   test(`release visual checkpoints · ${lang}`, async ({ page }, testInfo) => {
     test.setTimeout(120_000);
-    const prefix = lang === 'es' ? '/personal/' : `/personal/${lang}/`;
-    const home = lang === 'es' ? '/personal/' : `/personal/${lang}.html`;
+    const prefix = lang === 'es' ? sitePath('') : sitePath(`${lang}/`);
+    const home = lang === 'es' ? sitePath('') : sitePath(`${lang}.html`);
     await page.route('https://cloud.umami.is/**', route => route.abort());
 
     const capture = async (name: string) => {

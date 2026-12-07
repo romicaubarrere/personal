@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
+const robots = await readFile(new URL('../dist/robots.txt', import.meta.url), 'utf8');
 const verifier = await readFile(new URL('../scripts/verify-production.mjs', import.meta.url), 'utf8');
 const docs = await readFile(new URL('../docs/seo-crawling.md', import.meta.url), 'utf8');
 

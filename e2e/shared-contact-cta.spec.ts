@@ -1,8 +1,9 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 for (const lang of ['es','en','pt'] as const) {
-  const prefix = lang === 'es' ? '/personal/' : '/personal/' + lang + '/';
-  const home = lang === 'es' ? '/personal/' : '/personal/' + lang + '.html';
+  const prefix = lang === 'es' ? sitePath('') : sitePath('') + lang + '/';
+  const home = lang === 'es' ? sitePath('') : sitePath('') + lang + '.html';
   for (const route of ['como-trabajo.html','comunidad-charlas.html']) {
     test(`shared contact CTA ${lang} ${route}`, async ({page}) => {
       await page.goto(prefix + route);
@@ -51,7 +52,7 @@ for (const lang of ['es','en','pt'] as const) {
 
 test('mobile work hero action is not covered by the contact link', async ({page}) => {
   await page.setViewportSize({width:393,height:852});
-  await page.goto('/personal/como-trabajo.html');
+  await page.goto(sitePath('como-trabajo.html'));
   const start = page.locator('.kitchen-start');
   await start.scrollIntoViewIfNeeded();
   await expect(start).toBeVisible();

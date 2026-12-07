@@ -1,4 +1,5 @@
 ---
+import { siteOrigin, sitePath } from '../utils/urls';
 import { graduationFor } from '../data/graduation';
 import { campusPartyFor } from '../data/campus-party-2026';
 import { pummFor } from '../data/pumm-2026';
@@ -16,12 +17,12 @@ const localized = lang === 'es' ? null : communityTranslations[lang];
 const copy = localized ?? {"title":"Comunidad y charlas","description":"Comunidades, charlas y organización de encuentros de Romina Caubarrere: Women Techmakers, Chicas en Tecnología, PMI y participaciones como oradora y panelista.","skip":"Saltar al contenido principal","back":"Volver al estudio","backShort":"Estudio","backLabel":"Volver a la muestra de comunidad y charlas del estudio","navLabel":"Secciones de comunidad y charlas","nav":["Comunidades","Charlas","Organización"],"contact":"Contacto","folder":"comunidad","kicker":"comunidad, escenario y trabajo detrás","heading":"Primero la comunidad. Después, ","emphasis":"tomar la palabra.","intro":"Gran parte de lo que aprendí sobre liderazgo, tecnología y producto también pasó fuera de una oficina: construyendo comunidades, hablando frente a otras personas y organizando espacios para que esas conversaciones sucedan.","journey":"recorrido en comunidad","spaces":"espacios","talks":"charlas y paneles","events":"eventos organizados","summary":"Oratoria, liderazgo, alianzas y organización de encuentros se cruzan en el mismo recorrido.","communitiesKicker":"los espacios donde participé y aporté","communitiesHeading":"Mis ","communitiesEm":"comunidades","communitiesIntro":"Cada tarjeta se abre para mostrar qué rol tuve y qué aporté en ese espacio.","stageKicker":"paneles, charlas y presentaciones","stageHeading":"Cuando me toca ","stageEm":"tomar el micrófono","stageIntro":"El rol cambia según el espacio: a veces presento un proyecto propio, otras converso en un panel o comparto una experiencia. Abrí cada tarjeta para ver el detalle.","orgKicker":"el trabajo que hace posible el encuentro","orgHeading":"Organizar también es ","orgEm":"construir comunidad","orgIntro":"Una línea de tiempo de los encuentros que ayudé a llevar a la práctica.","open":"abrir +","close":"cerrar −","detail":"ver detalle +","view":"Ver evento","newTab":" (abre en una nueva pestaña)","footer":"comunidad, escenario y proyectos que siguen abriendo conversaciones","portfolio":"Volver al portfolio","privacy":"Privacidad","evidence":"Contrasté el registro de Advocu con mi actividad de LinkedIn. Las cifras de asistencia están registradas en Advocu; las fechas, lugares y responsabilidades individuales sin confirmar siguen explícitamente pendientes."};
 const title = copy.title + ' · Romina Caubarrere';
 const description = copy.description;
-const origin = 'https://romicaubarrere.github.io';
-const paths = {es:'/personal/comunidad-charlas.html',en:'/personal/en/comunidad-charlas.html',pt:'/personal/pt/comunidad-charlas.html'};
+const origin = siteOrigin;
+const paths = {es:sitePath('comunidad-charlas.html'),en:sitePath('en/comunidad-charlas.html'),pt:sitePath('pt/comunidad-charlas.html')};
 const canonical = origin + paths[lang];
 const alternates = [...Object.entries(paths).map(([lang,path]) => ({lang,href:origin+path})),{lang:'x-default',href:origin+paths.es}];
-const home = lang === 'es' ? '/personal/' : '/personal/'+lang+'.html';
-const privacy = lang === 'es' ? '/personal/privacidad.html' : '/personal/'+lang+'/'+(lang === 'en' ? 'privacy' : 'privacidade')+'.html';
+const home = lang === 'es' ? sitePath('') : sitePath('')+lang+'.html';
+const privacy = lang === 'es' ? sitePath('privacidad.html') : sitePath('')+lang+'/'+(lang === 'en' ? 'privacy' : 'privacidade')+'.html';
 const legacyAnchors = lang === 'es' ? ['comunidades','registro-charlas','comunidad-en-accion'] : ['communities','talks','organized'];
 
 const spanishCommunities = [

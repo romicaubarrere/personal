@@ -1,3 +1,4 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -5,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('WEB-135 · el estante publica diez proyectos verificables', async ({ page }) => {
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
   const books = page.locator('#proyectos .spine');
   const summaries = page.locator('#proyectos .project-summary');
   await expect(books).toHaveCount(10);
@@ -16,7 +17,7 @@ test('WEB-135 · el estante publica diez proyectos verificables', async ({ page 
 });
 
 test('WEB-135 · JavaMoment abre como caso navegable y conserva su evidencia', async ({ page }) => {
-  await page.goto('/personal/#project=javamoment&page=0');
+  await page.goto(sitePath('#project=javamoment&page=0'));
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('JavaMoment');
@@ -25,7 +26,7 @@ test('WEB-135 · JavaMoment abre como caso navegable y conserva su evidencia', a
 });
 
 test('WEB-135 · el juego mobile se presenta explícitamente como trabajo activo', async ({ page }) => {
-  await page.goto('/personal/#project=monopoly-mobile&page=5');
+  await page.goto(sitePath('#project=monopoly-mobile&page=5'));
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('Juego mobile de tablero uruguayo');
@@ -34,7 +35,7 @@ test('WEB-135 · el juego mobile se presenta explícitamente como trabajo activo
 });
 
 test('WEB-012 y WEB-016 · VeoCasas abre como caso de Project Management', async ({ page }) => {
-  await page.goto('/personal/#project=veocasas&page=3');
+  await page.goto(sitePath('#project=veocasas&page=3'));
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('VeoCasas');
@@ -45,7 +46,7 @@ test('WEB-012 y WEB-016 · VeoCasas abre como caso de Project Management', async
 
 test('WEB-135 · móvil conserva scroll horizontal y acceso a los casos nuevos', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
   const shelf = page.locator('#proyectos .shelf-scroll');
   const overflow = await shelf.evaluate((node) => getComputedStyle(node).overflowX);
   expect(['auto', 'scroll']).toContain(overflow);
@@ -57,7 +58,7 @@ test('WEB-135 · móvil conserva scroll horizontal y acceso a los casos nuevos',
 
 for (const lang of ['es','en','pt'] as const) {
   test(`Bajamegas case · ${lang}`, async ({page})=>{
-    await page.goto((lang==='es'?'/personal/':'/personal/'+lang+'.html')+'#project=bajamegas&page=0');
+    await page.goto((lang==='es'?sitePath(''):sitePath('')+lang+'.html')+'#project=bajamegas&page=0');
     const dialog=page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('Bajamegas');

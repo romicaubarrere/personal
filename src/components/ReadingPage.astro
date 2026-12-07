@@ -1,4 +1,5 @@
 ---
+import { siteOrigin, sitePath } from '../utils/urls';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from './home/Footer.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -18,13 +19,13 @@ const copy = {
 }[lang];
 const title = `${copy.title} | Romina Caubarrere`;
 const description = copy.description;
-const origin = 'https://romicaubarrere.github.io';
-const paths = { es:'/personal/lecturas.html', en:'/personal/en/lecturas.html', pt:'/personal/pt/lecturas.html' };
+const origin = siteOrigin;
+const paths = { es:sitePath('lecturas.html'), en:sitePath('en/lecturas.html'), pt:sitePath('pt/lecturas.html') };
 const canonical = origin + paths[lang];
 const alternates = [...Object.entries(paths).map(([lang, path]) => ({lang, href: origin + path})), {lang:'x-default',href:origin + paths.es}];
 const recentReading = readingHistory.slice(0, visibleReadingLimit);
-const notes = home.noteTitles.map((title, i) => ({ title, description:home.noteDescriptions[i], href:'/personal/' + home.noteRoutes[i], label:copy.labels[i] }));
-const homeHref = lang === 'es' ? '/personal/#lecturas' : `/personal/${lang}.html#lecturas`;
+const notes = home.noteTitles.map((title, i) => ({ title, description:home.noteDescriptions[i], href:sitePath('') + home.noteRoutes[i], label:copy.labels[i] }));
+const homeHref = lang === 'es' ? sitePath('#lecturas') : sitePath(`${lang}.html#lecturas`);
 ---
 
 <style is:inline>

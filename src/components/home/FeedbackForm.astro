@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../utils/urls';
 import { feedbackEndpoint } from '../../data/feedback-config.mjs';
 import type { HomeLanguage } from '../../data/home-copy';
 interface Props { lang: HomeLanguage }
@@ -9,7 +10,7 @@ const copy = {
   en: { title: 'What could I improve?', intro: 'If something is not working or you have a suggestion, tell me. No name needed.', message: 'Your suggestion', submit: 'Send suggestion', sending: 'Sending…', sent: 'Thank you for helping me improve the studio.', error: 'Could not send. Please try again or contact me by email.', privacy: 'Your message is sent through Formspree. Do not include sensitive data. Privacy.' },
   pt: { title: 'O que posso melhorar?', intro: 'Se algo não funcionar ou você tiver uma sugestão, me conte. Não precisa informar seu nome.', message: 'Sua sugestão', submit: 'Enviar sugestão', sending: 'Enviando…', sent: 'Obrigada por ajudar a melhorar o estúdio.', error: 'Não foi possível enviar. Tente novamente ou escreva por email.', privacy: 'Sua mensagem é enviada pelo Formspree. Não inclua dados sensíveis. Privacidade.' }
 }[lang];
-const privacy = lang === 'es' ? '/personal/privacidad.html' : lang === 'en' ? '/personal/en/privacy.html' : '/personal/pt/privacidade.html';
+const privacy = lang === 'es' ? sitePath('privacidad.html') : lang === 'en' ? sitePath('en/privacy.html') : sitePath('pt/privacidade.html');
 ---
 {endpoint && (
   <details class="feedback-note" style="margin-top:1.5rem;text-align:left">

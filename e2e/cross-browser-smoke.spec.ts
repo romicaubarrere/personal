@@ -1,13 +1,14 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 const routes = [
-  ['/personal/', 'es'],
-  ['/personal/en.html', 'en'],
-  ['/personal/pt.html', 'pt'],
-  ['/personal/formacion.html', 'es'],
-  ['/personal/como-trabajo.html', 'es'],
-  ['/personal/comunidad-charlas.html', 'es'],
-  ['/personal/lecturas.html', 'es']
+  [sitePath(''), 'es'],
+  [sitePath('en.html'), 'en'],
+  [sitePath('pt.html'), 'pt'],
+  [sitePath('formacion.html'), 'es'],
+  [sitePath('como-trabajo.html'), 'es'],
+  [sitePath('comunidad-charlas.html'), 'es'],
+  [sitePath('lecturas.html'), 'es']
 ] as const;
 
 test('CROSS-BROWSER · las rutas principales cargan con estructura utilizable', async ({ page }) => {
@@ -20,7 +21,7 @@ test('CROSS-BROWSER · las rutas principales cargan con estructura utilizable', 
 });
 
 test('CROSS-BROWSER · idioma y navegación siguen accesibles', async ({ page }) => {
-  await page.goto('/personal/', { waitUntil: 'domcontentloaded' });
+  await page.goto(sitePath(''), { waitUntil: 'domcontentloaded' });
   const language = page.locator('[aria-label="Elegir idioma"]').first();
   await expect(language).toBeVisible();
   await expect(language.getByRole('link', { name: /EN/i })).toBeVisible();
@@ -35,7 +36,7 @@ test('CROSS-BROWSER · idioma y navegación siguen accesibles', async ({ page })
 });
 
 test('CROSS-BROWSER · un proyecto abre y cierra como diálogo', async ({ page }) => {
-  await page.goto('/personal/', { waitUntil: 'domcontentloaded' });
+  await page.goto(sitePath(''), { waitUntil: 'domcontentloaded' });
   const trigger = page.locator('.spine[data-book="habitar"]');
   await expect(trigger).toBeVisible();
   const island = trigger.locator('xpath=ancestor::astro-island');
@@ -53,16 +54,16 @@ test('CROSS-BROWSER · un proyecto abre y cierra como diálogo', async ({ page }
 test('CROSS-BROWSER · reduced motion mantiene contenido visible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 
-  await page.goto('/personal/', { waitUntil: 'domcontentloaded' });
+  await page.goto(sitePath(''), { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.hero')).toBeVisible();
   await expect(page.locator('[data-age]').first()).toBeVisible();
 
-  await page.goto('/personal/formacion.html', { waitUntil: 'domcontentloaded' });
+  await page.goto(sitePath('formacion.html'), { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#experiencia')).toBeVisible();
 });
 
 test('CROSS-BROWSER · el video del cuaderno avanza y se detiene al cerrar',async({page})=>{
- await page.goto('/personal/ahora-me-dio-por.html');
+ await page.goto(sitePath('ahora-me-dio-por.html'));
  await page.getByRole('button',{name:'Reproducir acá: ¿La NSA les pidió a OpenAI y Anthropic que frenaran su investigación?',exact:true}).click();
  const video=page.locator('#player video');
  await video.evaluate(async(element:HTMLVideoElement)=>{element.muted=true;await element.play();});

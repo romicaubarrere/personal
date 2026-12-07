@@ -1,9 +1,10 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 const routes = {
-  es: '/personal/comunidad-charlas.html',
-  en: '/personal/en/comunidad-charlas.html',
-  pt: '/personal/pt/comunidad-charlas.html'
+  es: sitePath('comunidad-charlas.html'),
+  en: sitePath('en/comunidad-charlas.html'),
+  pt: sitePath('pt/comunidad-charlas.html')
 } as const;
 
 for (const lang of ['es', 'en', 'pt'] as const) {
@@ -32,6 +33,6 @@ for (const lang of ['es', 'en', 'pt'] as const) {
     await localizedBack.focus();
     await expect(localizedBack).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(new RegExp('/personal/' + target + '\\.html(?:#.*)?$'));
+    await expect(page).toHaveURL(new RegExp(sitePath('') + target + '\\.html(?:#.*)?$'));
   });
 }
