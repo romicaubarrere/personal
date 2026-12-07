@@ -1,5 +1,15 @@
-import { mkdir, readdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+
+if (process.env.PORTFOLIO_CUSTOM_DOMAIN === 'transition') {
+  // The current build works under /personal and at the domain root while
+  // Pages/DNS switch independently. Copy a fixed inventory, never recursively
+  // copy the compatibility directory into itself.
+  const entries = (await readdir('dist')).filter(entry => entry !== 'personal');
+  await mkdir('dist/personal', { recursive: true });
+  for (const entry of entries) await cp(join('dist', entry), join('dist/personal', entry), { recursive: true });
+  console.log('Prepared identical routes and resources for both cutover locations');
+}
 
 // Pages handles the github.io -> custom-domain HTTP redirect. These documents
 // also support previously shared /personal/... paths on the custom domain.

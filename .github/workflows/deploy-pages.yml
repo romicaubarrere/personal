@@ -19,9 +19,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [legacy, custom-domain]
+        mode: [legacy, transition, custom-domain]
     env:
-      PORTFOLIO_CUSTOM_DOMAIN: ${{ matrix.mode == 'custom-domain' && '1' || '0' }}
+      PORTFOLIO_CUSTOM_DOMAIN: ${{ matrix.mode == 'custom-domain' && '1' || matrix.mode == 'transition' && 'transition' || '0' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -84,7 +84,7 @@ jobs:
           retention-days: 7
 
       - name: Upload tested Pages artifact
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && ((vars.PORTFOLIO_CUSTOM_DOMAIN == '1' && matrix.mode == 'custom-domain') || (vars.PORTFOLIO_CUSTOM_DOMAIN != '1' && matrix.mode == 'legacy'))
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && ((vars.PORTFOLIO_CUSTOM_DOMAIN == '1' && matrix.mode == 'custom-domain') || (vars.PORTFOLIO_CUSTOM_DOMAIN == 'transition' && matrix.mode == 'transition') || (vars.PORTFOLIO_CUSTOM_DOMAIN != '1' && vars.PORTFOLIO_CUSTOM_DOMAIN != 'transition' && matrix.mode == 'legacy'))
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist

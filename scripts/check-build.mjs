@@ -1,12 +1,20 @@
 import assert from 'node:assert/strict';
-import { access, readFile, readdir } from 'node:fs/promises';
+import { access, readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const custom = process.env.PORTFOLIO_CUSTOM_DOMAIN === '1';
+const transition = process.env.PORTFOLIO_CUSTOM_DOMAIN === 'transition';
 const origin = custom ? 'https://rominacaubarrere.com' : 'https://romicaubarrere.github.io';
 const base = custom ? '/' : '/personal/';
 const publicUrl = origin + base;
 const files = await readdir('dist', { recursive: true });
+if (transition) {
+  for (const file of files.filter(file => !file.startsWith('personal/'))) {
+    // readdir also includes directories; compare only original regular files.
+    if (!(await stat(join('dist', file))).isFile()) continue;
+    assert.deepEqual(await readFile(join('dist/personal', file)), await readFile(join('dist', file)), `transition copy: ${file}`);
+  }
+}
 const pages = files.filter(file => file.endsWith('.html') && file !== '404.html' && !file.startsWith('personal/'));
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);

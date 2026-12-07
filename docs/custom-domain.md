@@ -22,8 +22,12 @@ CV, imágenes, logo y catálogo de videos de Ahora me dio por.
 `PORTFOLIO_CUSTOM_DOMAIN=1` activa el origen `https://rominacaubarrere.com` y base `/`.
 La ausencia del flag mantiene el origen anterior y `/personal`.
 
-CI construye ambas variantes. La variante anterior ejecuta los contratos Node
-existentes. Ambas ejecutan la auditoría de las 26 páginas y sus referencias
+El valor `transition` conserva el build anterior y duplica sus rutas y recursos
+en `/personal/`, para servir el mismo contenido tanto desde Project Pages como
+desde el apex durante el cambio de infraestructura.
+
+CI construye las tres variantes. La variante anterior ejecuta los contratos Node
+existentes. Las tres ejecutan la auditoría de las 26 páginas y sus referencias
 internas, además de los 5 proyectos Playwright (Chromium escritorio y móvil,
 Firefox, WebKit escritorio y móvil). Solo se sube a Pages el artefacto probado
 elegido por la variable **del repositorio** `PORTFOLIO_CUSTOM_DOMAIN`.
@@ -37,6 +41,9 @@ de `github.io`, HTTP a HTTPS y `www` corresponden a GitHub Pages.
 npm test
 node scripts/check-build.mjs
 npm run test:e2e
+PORTFOLIO_CUSTOM_DOMAIN=transition npm run build
+PORTFOLIO_CUSTOM_DOMAIN=transition node scripts/check-build.mjs
+PORTFOLIO_CUSTOM_DOMAIN=transition npm run test:e2e
 PORTFOLIO_CUSTOM_DOMAIN=1 npm run build
 PORTFOLIO_CUSTOM_DOMAIN=1 node scripts/check-build.mjs
 PORTFOLIO_CUSTOM_DOMAIN=1 npm run test:e2e
@@ -48,9 +55,12 @@ PORTFOLIO_CUSTOM_DOMAIN=1 npm run test:e2e
    agregar `rominacaubarrere.com` como dominio verificado. Copiar el nombre TXT y
    valor exactos generados por GitHub, agregarlos en Porkbun y verificar. No
    inventar el token ni quitar ese TXT después de la verificación.
-2. Integrar #227 solo con ambas validaciones verdes. Antes de cambiar Pages,
-   conservar el artefacto de producción y confirmar que ambos builds sirven las
-   mismas 26 rutas. El despliegue de preparación conserva el sitio anterior.
+2. Integrar #227 solo con las tres validaciones verdes. Antes de cambiar Pages,
+   conservar el artefacto de producción y confirmar las mismas 26 rutas en las tres
+   variantes. Publicar primero la variante `transition` (variable de repositorio
+   `PORTFOLIO_CUSTOM_DOMAIN=transition`) y verificar que el sitio anterior sigue
+   funcionando. Este artefacto contiene rutas y recursos en ambas ubicaciones;
+   evita que el cambio de dominio deje sin imágenes, videos o navegación al sitio.
 3. En Pages del repositorio, guardar `rominacaubarrere.com` como dominio propio.
    El sitio publica mediante Actions: GitHub no utiliza `public/CNAME` en este modo.
 4. En Porkbun, reemplazar exclusivamente los registros de estacionamiento o
@@ -70,8 +80,9 @@ PORTFOLIO_CUSTOM_DOMAIN=1 npm run test:e2e
 | CNAME | www | romicaubarrere.github.io |
 
 5. Establecer la variable del repositorio `PORTFOLIO_CUSTOM_DOMAIN=1` y ejecutar
-   el workflow de publicación sobre `main`. Coordinar estos cambios en la misma
-   ventana: el dominio de Pages y la base del artefacto deben coincidir.
+   el workflow de publicación sobre `main`. Mantener el artefacto de
+   transición hasta que el dominio y DNS estén configurados. Luego reemplazarlo
+   por la variante raíz, con sus canonical definitivos.
 6. Esperar el DNS check y el certificado de GitHub. Activar **Enforce HTTPS**
    cuando esté disponible. Comprobar A/AAAA, CNAME, TXT, HTTPS, `www`, HTTP y
    enlaces anteriores. No dar por completo el cambio mientras haya una advertencia
@@ -88,6 +99,8 @@ PORTFOLIO_CUSTOM_DOMAIN=1 npm run test:e2e
 ## Recuperación
 
 Durante la preparación basta con mantener la variable ausente o en `0`.
+La variante `transition` permite detener el cambio de infraestructura conservando
+las rutas físicas de ambas ubicaciones.
 Después del cambio, volver a desplegar un commit que incluya esta migración y
 conservar el flag `1` mantiene las rutas correctas del dominio nuevo. No desplegar
 un commit anterior a #227 con el dominio propio activo: ese código fija `/personal`.

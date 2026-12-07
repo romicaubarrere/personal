@@ -75,7 +75,8 @@ despliegues innecesarios. El contrato completo está en
 
 Astro genera un sitio completamente estático con base pública `/personal`. Con
 `PORTFOLIO_CUSTOM_DOMAIN=1` genera la misma web en la raíz de
-`https://rominacaubarrere.com`. CI prueba ambas variantes; la variable del
+`https://rominacaubarrere.com`. El valor `transition` sirve ambas ubicaciones durante el cambio. CI prueba las
+tres variantes; la variable del
 repositorio del mismo nombre selecciona el artefacto publicado. La secuencia de
 activación está en [`docs/custom-domain.md`](docs/custom-domain.md).
 
