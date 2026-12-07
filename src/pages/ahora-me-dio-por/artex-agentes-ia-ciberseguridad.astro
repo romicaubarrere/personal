@@ -1,0 +1,71 @@
+---
+import { sitePath, siteUrl } from '../../utils/urls';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/ahoramediopor.css';
+const title = "Estuve investigando ARTEX y cómo se está utilizando la IA en los ciberataques | Romina Caubarrere";
+const description = "Qué es ARTEX, qué documentó el FBI y cómo los agentes de IA cambian la seguridad de los sistemas y la gestión de identidades.";
+const canonical = siteUrl('ahora-me-dio-por/artex-agentes-ia-ciberseguridad.html');
+const articleData = {'@context':'https://schema.org','@type':'Article',headline:"Estuve investigando ARTEX y cómo se está utilizando la IA en los ciberataques",description,datePublished:'2026-12-07',author:{'@type':'Person',name:'Romina Caubarrere'},mainEntityOfPage:canonical,inLanguage:'es-UY'};
+---
+<BaseLayout {title} {description} {canonical} ogType="article">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(articleData)}></script>
+  <a class="skip-link" href="#main-content">Ir al artículo</a>
+  <header class="topbar"><a class="back-studio" href={sitePath('ahora-me-dio-por.html#articulos')}>Ahora me dio por…</a><a class="brand-icon" href={sitePath('ahora-me-dio-por.html')} aria-label="Volver a Ahora me dio por"><img src={sitePath('ahoramediopor/assets/logo.png')} width="38" height="38" alt="" /></a></header>
+  <main id="main-content" class="reading-desk" tabindex="-1">
+    <article class="article-paper">
+      <a class="article-back" href={sitePath('ahora-me-dio-por.html#articulos')}>← Volver a los artículos</a>
+      <p class="hand article-kicker">Actualidad · Ciberseguridad e inteligencia artificial</p>
+      <h1>Estuve investigando ARTEX y cómo se está utilizando la IA en los ciberataques</h1>
+      <p class="article-byline">Por Romina Caubarrere · <time datetime="2026-12-07">7 de diciembre de 2026</time></p>
+      <div class="article-body">
+<p>El 5 de diciembre, el FBI publicó una alerta sobre el uso de agentes de inteligencia artificial para automatizar ciberataques. A raíz de esto, me puse a investigar un poco más sobre ARTEX, una herramienta que aparece mencionada en el informe y que no conocía.</p>
+<p>ARTEX es un framework de pentesting autónomo desarrollado en Go. Originalmente se publicó como código abierto en julio de 2026 y, según el FBI, ya en agosto se estaba utilizando con fines maliciosos.</p>
+<p>Para quienes no estén familiarizados con el término, el pentesting consiste en realizar pruebas de penetración sobre un sistema, con autorización, para identificar vulnerabilidades que podrían ser aprovechadas por un atacante.</p>
+<p>Lo que diferencia a ARTEX de otras herramientas es la incorporación de agentes de inteligencia artificial.</p>
+<p>Un agente puede interpretar los resultados de una acción y decidir cómo continuar en función de lo que encuentra. Esto permite automatizar procesos que anteriormente requerían una mayor intervención humana.</p>
+<p>En noviembre, el FBI publicó un primer informe sobre ARTEX en el que documentó casos en los que se obtuvo acceso privilegiado a sistemas en menos de tres horas.</p>
+<p>Ese dato me llamó particularmente la atención.</p>
+<h2>¿Cómo estamos evaluando la seguridad de nuestros sistemas?</h2>
+<p>Por mi trabajo en gestión de proyectos de software, inevitablemente terminé relacionando esto con los procesos de desarrollo.</p>
+<p>En muchos proyectos tenemos despliegues a producción todas las semanas, incluso varias veces por semana. Agregamos funcionalidades, cambiamos integraciones y tomamos decisiones técnicas que pueden tener implicaciones de seguridad.</p>
+<p>Sin embargo, no siempre revisamos la seguridad con esa misma frecuencia.</p>
+<p>Un pentest realizado hace seis meses puede haber evaluado una versión del producto bastante distinta de la que tenemos hoy en producción.</p>
+<p>Esto no significa que tengamos que dejar de hacer pentesting tradicional, pero sí me parece interesante pensar cómo podemos incorporar más controles de seguridad al propio proceso de desarrollo, en lugar de depender exclusivamente de evaluaciones puntuales.</p>
+<h2>Lo que recomienda el FBI</h2>
+<p>En la nueva alerta se publicaron 102 direcciones IP vinculadas a actividades investigadas, además de distintos indicadores que podrían ayudar a identificar estos ataques.</p>
+<p>Entre las recomendaciones del FBI están la automatización de la revocación de credenciales comprometidas, el aislamiento de equipos afectados y el uso de credenciales de corta duración.</p>
+<p>Esta última recomendación me interesó especialmente por lo que vengo estudiando de criptografía.</p>
+<p>Muchas veces, cuando hablamos de seguridad, ponemos el foco en los algoritmos que utilizamos. Pero un atacante que consigue acceder a una credencial válida podría utilizarla sin necesidad de romper ningún algoritmo criptográfico.</p>
+<p>Por más seguro que sea el algoritmo, sigue importando cómo administramos las claves, cuánto tiempo son válidas nuestras credenciales y qué permisos tienen asociados.</p>
+<h2>Hay otro tema que me interesa investigar</h2>
+<p>Mientras leía sobre ARTEX, llegué también al OWASP Top 10 for Agentic Applications 2026, que reúne riesgos de seguridad específicos de las aplicaciones que utilizan agentes de IA.</p>
+<p>Hasta ahora estaba investigando cómo se utiliza la inteligencia artificial para atacar otros sistemas, pero este documento aborda qué sucede cuando el propio agente es vulnerable.</p>
+<p>Por ejemplo, qué pasa cuando un agente tiene acceso al correo electrónico, a un repositorio de código o a información interna de una empresa y recibe instrucciones maliciosas dentro de un documento que está analizando.</p>
+<p>Es un tema especialmente relevante ahora que estamos incorporando agentes a prácticamente todos nuestros procesos de trabajo.</p>
+<p>Todavía tengo bastante para leer sobre esto, particularmente sobre la gestión de identidades y permisos en sistemas agénticos. Seguramente sea uno de los próximos temas que comparta por acá.</p>
+<section class="article-sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Fuentes</h2><ul>
+<li><a href="https://www.ic3.gov/CSA/2026/261113.Pdf">FBI: informe sobre ARTEX, 13 de noviembre de 2026</a></li>
+<li><a href="https://www.ic3.gov/PSA/2026/PSA261205">FBI: alerta del 5 de diciembre de 2026</a></li>
+<li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">OWASP Top 10 for Agentic Applications 2026</a></li>
+</ul></section>
+</div>
+      <p class="hand article-signature">Romi<br/>Ahora me dio por…</p>
+    </article>
+  </main>
+  <footer><p>Un rincón de El estudio de Romi. <a href={sitePath('privacidad.html')}>Privacidad</a></p><a href={sitePath('ahora-me-dio-por.html#articulos')}>Volver a los artículos</a></footer>
+</BaseLayout>
+<style>
+  .reading-desk{padding:clamp(20px,5vw,64px) 16px;background:var(--cork)}
+  .article-paper{max-width:800px;margin:0 auto;padding:clamp(22px,5vw,64px);background:var(--cream);box-shadow:5px 7px 0 #5d3b2233,0 12px 28px #5d3b2233;border:1px solid #b5a182}
+  .article-back{display:inline-block;color:var(--deep);font-weight:700;margin-bottom:24px;text-underline-offset:4px}
+  .article-kicker{color:var(--brick);font-size:clamp(20px,3vw,26px);margin-bottom:12px}
+  h1{font:500 clamp(32px,5vw,52px)/1.12 var(--serif);letter-spacing:-1px;margin-bottom:18px;overflow-wrap:break-word}
+  .article-byline{font-size:14px;color:var(--muted);border-bottom:1px solid #b5a182;padding-bottom:24px;margin-bottom:28px}
+  .article-body{font-size:clamp(16px,2vw,18px);line-height:1.8;overflow-wrap:break-word}
+  .article-body p{margin-bottom:18px}
+  .article-body h2{font:500 clamp(25px,4vw,33px)/1.25 var(--serif);color:var(--deep);margin:36px 0 15px}
+  .article-sources{border-top:1px solid #b5a182;margin-top:30px}
+  .article-sources ul{padding-left:23px}
+  .article-sources a{color:var(--deep);text-underline-offset:3px}
+  .article-signature{font-size:27px;line-height:1.2;color:var(--brick);margin-top:32px}
+</style>
