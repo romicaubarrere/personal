@@ -30,7 +30,7 @@ async function verifyRootRobots() {
   if (!response.ok) throw new Error(`${url.href}: HTTP ${response.status}`);
 
   const body = await response.text();
-  if (!body.includes('https://romicaubarrere.github.io/personal/sitemap.xml')) {
+  if (!body.includes(new URL('sitemap.xml', base).href)) {
     console.warn(`robots raíz existente sin referencia al sitemap del portfolio: ${url.href}`);
   }
 }
@@ -77,7 +77,7 @@ async function verify() {
   assertIncludes(sitemap, 'como-trabajo.html', 'sitemap');
 
   const projectRobots = await fetchText('robots.txt');
-  assertIncludes(projectRobots, 'Allow: /personal/', 'robots del proyecto');
+  assertIncludes(projectRobots, `Allow: ${base.pathname}`, 'robots del proyecto');
   assertIncludes(projectRobots, `Sitemap: ${sitemapUrl.href}`, 'robots del proyecto');
   await verifyRootRobots();
 
