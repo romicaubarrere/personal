@@ -2,6 +2,7 @@
 import { sitePath, siteUrl } from '../../utils/urls';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/ahoramediopor.css';
+import '../../styles/editorial-article.css';
 const title = "¿Puede un correo electrónico comprometer tu sesión de Outlook? | Romina Caubarrere";
 const description = "Qué significa la vulnerabilidad crítica CVE-2026-145693 de Microsoft Exchange, a quién afecta y qué medidas temporales recomienda Microsoft.";
 const canonical = siteUrl('ahora-me-dio-por/microsoft-exchange-zero-day.html');
@@ -48,18 +49,3 @@ const articleData = {'@context':'https://schema.org','@type':'Article',headline:
   </main>
   <footer><p>Un rincón de El estudio de Romi. <a href={sitePath('privacidad.html')}>Privacidad</a></p><a href={sitePath('ahora-me-dio-por.html#articulos')}>Volver a los artículos</a></footer>
 </BaseLayout>
-<style>
-  .reading-desk{padding:clamp(20px,5vw,64px) 16px;background:var(--cork)}
-  .article-paper{max-width:800px;margin:0 auto;padding:clamp(22px,5vw,64px);background:var(--cream);box-shadow:5px 7px 0 #5d3b2233,0 12px 28px #5d3b2233;border:1px solid #b5a182}
-  .article-back{display:inline-block;color:var(--deep);font-weight:700;margin-bottom:24px;text-underline-offset:4px}
-  .article-kicker{color:var(--brick);font-size:clamp(20px,3vw,26px);margin-bottom:12px}
-  h1{font:500 clamp(32px,5vw,52px)/1.12 var(--serif);letter-spacing:-1px;margin-bottom:18px;overflow-wrap:break-word}
-  .article-byline{font-size:14px;color:var(--muted);border-bottom:1px solid #b5a182;padding-bottom:24px;margin-bottom:28px}
-  .article-body{font-size:clamp(16px,2vw,18px);line-height:1.8;overflow-wrap:break-word}
-  .article-body p{margin-bottom:18px}
-  .article-body h2{font:500 clamp(25px,4vw,33px)/1.25 var(--serif);color:var(--deep);margin:36px 0 15px}
-  .article-sources{border-top:1px solid #b5a182;margin-top:30px}
-  .article-sources ul{padding-left:23px}
-  .article-sources a{color:var(--deep);text-underline-offset:3px}
-  .article-signature{font-size:27px;line-height:1.2;color:var(--brick);margin-top:32px}
-</style>
