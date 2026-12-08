@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
 });
 
-test('AUDIT-UI-001 · selector de idiomas es compacto, transparente y no tapa controles del menú', async ({ page }) => {
+test('AUDIT-UI-001 · selector inferior con banderas no tapa controles del menú', async ({ page }) => {
   await page.goto(sitePath(''));
   const switcher = page.locator('.language-switcher');
   await expect(switcher).toBeVisible();
@@ -15,19 +15,23 @@ test('AUDIT-UI-001 · selector de idiomas es compacto, transparente y no tapa co
     const cs = getComputedStyle(node);
     const box = node.getBoundingClientRect();
     return {
-      backgroundColor: cs.backgroundColor,
-      boxShadow: cs.boxShadow,
+      bottom: box.bottom,
+      top: box.top,
+      viewportHeight: window.innerHeight,
+      viewportWidth: window.innerWidth,
       width: box.width,
       height: box.height,
       direction: cs.flexDirection
     };
   });
 
-  expect(styles.backgroundColor).toBe('rgba(0, 0, 0, 0)');
-  expect(styles.boxShadow).toBe('none');
+  await expect(switcher.locator('.language-flag')).toHaveCount(3);
+  expect(styles.top).toBeGreaterThan(styles.viewportHeight / 2);
+  expect(styles.bottom).toBeLessThanOrEqual(styles.viewportHeight);
+  expect(styles.width).toBeLessThan(styles.viewportWidth);
   expect(styles.direction).toBe('row');
-  expect(styles.width).toBeLessThan(110);
-  expect(styles.height).toBeLessThanOrEqual(36);
+  expect(styles.width).toBeLessThanOrEqual(230);
+  expect(styles.height).toBeLessThanOrEqual(64);
 
   const languageRects = await switcher.locator('a').evaluateAll((nodes) =>
     nodes.map((node) => {
@@ -43,6 +47,8 @@ test('AUDIT-UI-001 · selector de idiomas es compacto, transparente y no tapa co
   );
 
   for (const a of languageRects) {
+    expect(a.width).toBeGreaterThanOrEqual(44);
+    expect(a.height).toBeGreaterThanOrEqual(44);
     for (const b of navRects) {
       const overlaps = !(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y);
       expect(overlaps).toBe(false);
