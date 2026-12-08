@@ -1,0 +1,69 @@
+---
+import { sitePath, siteUrl } from '../../utils/urls';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/ahoramediopor.css';
+import '../../styles/editorial-article.css';
+const title = "¿Qué pasa si alguien roba la clave con la que una empresa firma su software? | Romina Caubarrere";
+const description = "El incidente de HashiCorp y qué nos enseña sobre firmas digitales, protección de claves y seguridad de la cadena de suministro de software.";
+const canonical = siteUrl('ahora-me-dio-por/hashicorp-firmas-digitales.html');
+const articleData = {'@context':'https://schema.org','@type':'Article',headline:"¿Qué pasa si alguien roba la clave con la que una empresa firma su software?",description,datePublished:'2026-12-07',author:{'@type':'Person',name:'Romina Caubarrere'},mainEntityOfPage:canonical,inLanguage:'es-UY'};
+---
+<BaseLayout {title} {description} {canonical} ogType="article">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(articleData)}></script>
+  <a class="skip-link" href="#main-content">Ir al artículo</a>
+  <header class="topbar"><a class="back-studio" href={sitePath('ahora-me-dio-por.html#articulos')}>Ahora me dio por…</a><a class="brand-icon" href={sitePath('ahora-me-dio-por.html')} aria-label="Volver a Ahora me dio por"><img src={sitePath('ahoramediopor/assets/logo.png')} width="38" height="38" alt="" /></a></header>
+  <main id="main-content" class="reading-desk" tabindex="-1">
+    <article class="article-paper">
+      <a class="article-back" href={sitePath('ahora-me-dio-por.html#articulos')}>← Volver a los artículos</a>
+      <p class="hand article-kicker">Actualidad · Ciberseguridad</p>
+      <h1>¿Qué pasa si alguien roba la clave con la que una empresa firma su software?</h1>
+      <p class="article-byline">Por Romina Caubarrere · <time datetime="2026-12-07">7 de diciembre de 2026</time></p>
+      <div class="article-body">
+<p>Estaba leyendo en X cuando me encontré con una publicación de Aikido Security sobre un incidente de seguridad en HashiCorp. Justo estoy estudiando firmas digitales, así que me dio por investigar un poco más.</p>
+<p>El 5 de diciembre se detectó actividad potencialmente maliciosa en los sistemas de integración continua de HashiCorp. Según la investigación de Aikido, dos cuentas automatizadas de GitHub estuvieron involucradas en actividad sospechosa en 12 repositorios y se extrajeron credenciales de al menos seis de ellos.</p>
+<p>Lo que más me llamó la atención es que algunas de esas credenciales estarían relacionadas con los mecanismos que permiten firmar y distribuir nuevas versiones de software.</p>
+<p>Hoy, 7 de diciembre, HashiCorp publicó un comunicado oficial en el que informó que está investigando el incidente, rotando credenciales y restringiendo preventivamente la publicación de nuevas versiones.</p>
+<p>Por ahora, la empresa no encontró evidencia de que las versiones ya publicadas hayan sido comprometidas.</p>
+<p>Pero todo esto me llevó a preguntarme: ¿de qué sirve verificar una firma digital si alguien consiguió acceso a la clave con la que se genera?</p>
+<h2>Volvamos un poquito a la criptografía</h2>
+<p>Una de las cosas que estuve aprendiendo estos días es que las firmas digitales utilizan dos claves: una pública y una privada.</p>
+<p>Con la privada podemos generar una firma y con la pública podemos verificarla.</p>
+<p>Supongamos que desarrollo una aplicación y la firmo con mi clave privada. Si alguien modifica esa aplicación después de que yo la firmé, la firma original ya no va a ser válida para esa versión modificada.</p>
+<p>Hasta ahí, todo bien.</p>
+<p>Pero ¿qué pasa si alguien consigue mi clave privada?</p>
+<p>Esa persona podría modificar la aplicación y generar una nueva firma utilizando mi propia clave. Y quienes descarguen esa aplicación podrían verificar correctamente la firma, sin saber que no fui yo quien la generó, siempre que sigan confiando en esa clave.</p>
+<p>El atacante no necesitó romper el algoritmo ni resolver ningún problema matemático complejo. Simplemente consiguió acceso a la clave.</p>
+<p>No sabemos si esto llegó a ocurrir en el caso de HashiCorp, pero es uno de los escenarios que hace preocupante este incidente.</p>
+<h2>¿Por qué importa tanto en este caso?</h2>
+<p>HashiCorp es la empresa detrás de herramientas como Terraform, Vault y Packer.</p>
+<p>Terraform, por ejemplo, nos permite gestionar infraestructura mediante código. En lugar de configurar manualmente cada recurso que necesitamos en la nube, podemos definirlo y automatizar ese proceso.</p>
+<p>Ahora imaginemos cuántas empresas utilizan estas herramientas y cuántas tienen procesos automatizados para actualizar sus dependencias.</p>
+<p>¿Qué pasaría si descargaran una actualización que contiene código malicioso y que, además, tiene una firma válida?</p>
+<p>Investigando esto llegué a otro concepto que me gustaría profundizar: los ataques a la cadena de suministro de software.</p>
+<p>En lugar de atacar individualmente a cada empresa, un atacante puede intentar comprometer una herramienta de la que dependen muchas de ellas.</p>
+<h2>Algo que también me hizo pensar desde mi rol como Project Manager</h2>
+<p>En tecnología hablamos constantemente de automatizar procesos, reducir tiempos y hacer que nuestros equipos sean más eficientes.</p>
+<p>Pero ¿cuánto tiempo dedicamos a entender en qué estamos depositando nuestra confianza cuando automatizamos esos procesos?</p>
+<p>¿Sabemos qué dependencias utilizan nuestros proyectos? ¿Quién tiene permisos para publicar nuevas versiones? ¿Qué hacemos cuando una de las herramientas que usamos sufre un incidente de seguridad?</p>
+<p>De hecho, HashiCorp recomienda suspender temporalmente las actualizaciones automáticas, revisar los registros de actividad y mantener las versiones de los proveedores mediante el archivo de bloqueo de dependencias de Terraform.</p>
+<p>Son cuestiones técnicas, sí, pero también son cuestiones que me parece importante entender desde la gestión de proyectos.</p>
+<h2>Lo que me llevo de esto</h2>
+<p>Cuando empecé a estudiar criptografía, estaba bastante enfocada en entender la matemática detrás de los algoritmos.</p>
+<p>Y cada vez que me encuentro con una noticia de este estilo, empiezo a entender un poco más por qué no alcanza únicamente con eso.</p>
+<p>Podemos tener un algoritmo criptográfico muy seguro y, aun así, tener problemas si no protegemos correctamente las claves o los sistemas que las utilizan.</p>
+<p>Una firma digital puede ser matemáticamente válida y el software que estamos descargando puede ser malicioso.</p>
+<p>Las dos cosas pueden ser ciertas al mismo tiempo.</p>
+<p>Por ahora voy a seguir de cerca lo que publique HashiCorp y, seguramente, me dé por investigar un poco más sobre la seguridad de la cadena de suministro de software.</p>
+<section class="article-sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Fuentes</h2><ul>
+<li><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844">Comunicado oficial de HashiCorp: HCSEC-2026-64</a></li>
+<li><a href="https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk">Investigación de Aikido Security</a></li>
+<li><a href="https://developer.hashicorp.com/terraform/language/files/dependency-lock">Documentación oficial de Terraform</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/186-5/final">NIST: Digital Signature Standard</a></li>
+</ul></section>
+<p>Información al 7 de diciembre de 2026.</p>
+</div>
+      <p class="hand article-signature">Romi<br/>Ahora me dio por…</p>
+    </article>
+  </main>
+  <footer><p>Un rincón de El estudio de Romi. <a href={sitePath('privacidad.html')}>Privacidad</a></p><a href={sitePath('ahora-me-dio-por.html#articulos')}>Volver a los artículos</a></footer>
+</BaseLayout>
