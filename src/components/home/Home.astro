@@ -30,15 +30,15 @@ const projects = normalizePublishedProjectCopy(completeProjectsFor(projectsFor(l
 <LanguageSwitcher current={lang} />
 <main id="main-content" tabindex="-1">
   <Hero {lang} />
+  <CuriosityTeaser {lang} />
   <About {lang} />
-  <ProjectBookcase {lang} {projects} client:idle />
+  <ProjectBookcase {lang} {projects} client:load />
   <StudioTransition />
   <PortfolioCaseStudy {lang} />
   <WorkTeaser {lang} />
   <StudioTransition />
   <Talks {lang} />
   <Reads {lang} />
-  <CuriosityTeaser {lang} />
   <StudioTransition />
   <Contact {lang} />
 </main>
