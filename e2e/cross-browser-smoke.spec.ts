@@ -42,7 +42,7 @@ test('CROSS-BROWSER · un proyecto abre y cierra como diálogo', async ({ page }
   const island = trigger.locator('xpath=ancestor::astro-island');
   await expect(island).toHaveCount(1);
   await expect.poll(() => island.getAttribute('ssr')).toBeNull();
-  await trigger.click({ force: true });
+  await trigger.click();
   const modal = page.locator('#bookmodal');
   await expect(modal).toHaveAttribute('aria-hidden', 'false');
   await expect(modal).toBeVisible();
@@ -70,4 +70,47 @@ test('CROSS-BROWSER · el video del cuaderno avanza y se detiene al cerrar',asyn
  await expect.poll(()=>video.evaluate((element:HTMLVideoElement)=>element.currentTime),{timeout:20000}).toBeGreaterThan(0);
  await page.getByRole('button',{name:'Cerrar video',exact:true}).click();
  await expect(page.locator('#player video')).toHaveCount(0);
+});
+
+
+test('CROSS-BROWSER · la portada destaca el cuaderno y separa idiomas de navegación', async ({ page }) => {
+  for (const route of [sitePath(''), sitePath('en.html'), sitePath('pt.html')]) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    const highlight = page.locator('#ahora-me-dio-por');
+    await expect(highlight).toBeVisible();
+    await expect(highlight.locator('a')).toHaveAttribute('href', sitePath('ahora-me-dio-por.html'));
+    await expect(page.locator('.hero + #ahora-me-dio-por')).toHaveCount(1);
+    await expect(page.locator('.nowbook')).toHaveCount(0);
+    const languages = page.locator('.language-switcher');
+    await expect(languages.locator('.language-flag')).toHaveCount(3);
+    const bounds = await languages.boundingBox();
+    const viewport = page.viewportSize();
+    expect(bounds).not.toBeNull();
+    expect(viewport).not.toBeNull();
+    expect(bounds!.y).toBeGreaterThan(viewport!.height / 2);
+    const nav = page.locator('#primary-nav');
+    if (await nav.isVisible()) {
+      const n = await nav.boundingBox();
+      if (n) expect(n.y + n.height).toBeLessThan(bounds!.y);
+    }
+  }
+});
+
+test('CROSS-BROWSER · todos los lomos abren mediante clic real', async ({ page }) => {
+  await page.goto(sitePath(''), { waitUntil: 'domcontentloaded' });
+  const books = page.locator('#proyectos button.spine[data-project]');
+  const island = books.first().locator('xpath=ancestor::astro-island');
+  await expect.poll(() => island.getAttribute('ssr')).toBeNull();
+  const count = await books.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    const book = books.nth(i);
+    await book.scrollIntoViewIfNeeded();
+    await book.click();
+    await expect(page.locator('#bookmodal')).toBeVisible();
+    await expect(page.locator('#bookmodal')).toHaveAttribute('aria-hidden', 'false');
+    await expect(page.locator('#bookmodal .pgc.cover h3').first()).not.toBeEmpty();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#bookmodal')).toHaveAttribute('aria-hidden', 'true');
+  }
 });
