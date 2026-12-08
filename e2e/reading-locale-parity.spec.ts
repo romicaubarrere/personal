@@ -11,16 +11,16 @@ for (const lang of ['es', 'en', 'pt'] as const) {
   test(`reading locale round trip: ${lang}`, async ({ page }) => {
     const data = locales[lang];
     await page.goto(data.home);
-    const homeReading = page.locator('#lecturas .nowbook');
-    const time = homeReading.locator('time');
+    await expect(page.locator('#lecturas .nowbook')).toHaveCount(0);
+    const ledger = page.locator('#lecturas .reading-ledger-link');
+    await expect(ledger).toBeVisible();
+    await ledger.click();
+    await expect(page).toHaveURL(url => url.pathname === data.route);
+    const time = page.locator('.reading-now time');
     const iso = await time.getAttribute('datetime');
-    expect(iso).toBeTruthy();
+    expect(iso).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     const formatter = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-UY', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
     const expectedDate = formatter.format(new Date(iso + 'T12:00:00Z'));
-    await expect(time).toContainText(expectedDate);
-    await expect(homeReading.locator('img')).toHaveAttribute('alt', data.alt);
-    await homeReading.locator('.reading-ledger-link').click();
-    await expect(page).toHaveURL(url => url.pathname === data.route);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('#now-title')).toHaveText(data.heading);
     await expect(page.locator('.reading-section-head').first()).toContainText('Imperio de tormentas');
