@@ -79,11 +79,11 @@ test('las fuentes externas conservan conexiones anticipadas', async () => {
   assert.match(home, /family=Fraunces:[^"']+family=DM\+Sans:[^"']+family=Caveat:[^"']+display=swap/);
 });
 
-test('la isla React se hidrata cuando el navegador queda libre', async () => {
+test('la isla React interactiva se hidrata al cargar', async () => {
   const home = await readFile(join(distRoot, 'index.html'), 'utf8');
   const pageSource = await readFile(join(repositoryRoot, 'src', 'components', 'home', 'Home.astro'), 'utf8');
 
-  assert.match(pageSource, /<ProjectBookcase \{lang\} \{projects\} client:idle \/>/);
-  assert.doesNotMatch(pageSource, /client:load/);
-  assert.match(home, /client="idle"/);
+  assert.match(pageSource, /<ProjectBookcase \{lang\} \{projects\} client:load \/>/);
+  assert.doesNotMatch(pageSource, /client:idle/);
+  assert.match(home, /client="load"/);
 });

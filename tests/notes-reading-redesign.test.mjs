@@ -10,18 +10,19 @@ const reading = await readFile(join(root, 'dist', 'lecturas.html'), 'utf8');
 const display = await readFile(join(root, 'src', 'data', 'reading-display.ts'), 'utf8');
 
 test('WEB-138 prioriza escritura antes que lectura en home y página completa', () => {
-  assert.ok(home.indexOf('mis notas') < home.indexOf('Registro de lectura'));
+  assert.match(home, /Mis <em>notas<\/em>/);
+  assert.doesNotMatch(home, /class="nowbook reveal"/);
   assert.ok(reading.indexOf('mis notas') < reading.indexOf('Registro de lectura'));
-  assert.match(home, /Lo que <em>escribo<\/em> y lo que leo/);
+
   assert.match(reading, /Primero escribo\. Después, <em>leo<\/em>/);
 });
 
 test('WEB-138 conserva el último registro de lectura y muestra el avance confirmado', () => {
   assert.match(display, /title: 'Reina de sombras'/);
   assert.match(display, /author: 'Sarah J\. Maas'/);
-  assert.match(home, /Reina de sombras/);
+  assert.doesNotMatch(home, /Reina de sombras/);
   assert.match(reading, /Reina de sombras/);
-  for (const page of [home, reading]) {
+  for (const page of [reading]) {
     assert.match(page, /Imperio de tormentas/);
     assert.match(page, /Lectura actual por confirmar/);
   }

@@ -316,6 +316,7 @@ test('la navegación principal refleja el recorrido aprobado de la portada', () 
 
   const links = [...nav[1].matchAll(/href="(#[^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(links, [
+    '#ahora-me-dio-por',
     '#sobre',
     '#proyectos',
     '#forma-de-trabajo',
@@ -333,6 +334,7 @@ test('la navegación principal refleja el recorrido aprobado de la portada', () 
 test('las secciones de la portada siguen el orden aprobado', () => {
   const sectionOrder = [
     'top',
+    'ahora-me-dio-por',
     'sobre',
     'proyectos',
     'forma-de-trabajo',
@@ -373,7 +375,7 @@ test('WEB-050 concentra los intereses personales cerca del final', () => {
   const personalBlock = html.match(/<section class="reads" id="lecturas">([\s\S]*?)<\/section>/i);
   assert.ok(personalBlock, 'No se encontr\u00f3 el bloque personal de lecturas');
 
-  for (const interest of [/Fantasy \+ romantasy/i, /planta/i, /crochet/i, /cocin/i]) {
+  for (const interest of [/planta/i, /crochet/i, /cocin/i]) {
     assert.match(personalBlock[1], interest);
   }
 
@@ -384,13 +386,11 @@ test('WEB-050 concentra los intereses personales cerca del final', () => {
   assert.doesNotMatch(personalBlock[1], /borrador|tu romantasy|lo cambi\u00e1s cuando quieras/i);
 });
 
-test('WEB-141 publica Leyendo ahora desde el export personal estable', () => {
+test('WEB-141 conserva el export de lectura sin publicar el bloque actual en portada', () => {
   const personalBlock = html.match(/<section class="reads" id="lecturas">([\s\S]*?)<\/section>/i);
   assert.ok(personalBlock, 'No se encontró el bloque personal de lecturas');
-  assert.match(personalBlock[1], /registro de lectura/i);
-  assert.match(personalBlock[1], /La Guerra del Arte/);
-  assert.match(personalBlock[1], /Steven Pressfield, David Alpuche, Shawn Coyne/);
-  assert.match(personalBlock[1], /<time class="ba" datetime="2026-08-22">/);
+  assert.doesNotMatch(personalBlock[1], /class="nowbook|registro de lectura|La Guerra del Arte|Reina de sombras/i);
+  assert.match(personalBlock[1], /href="lecturas\.html"/);
   assert.match(readingData, /updatedAt: '2026-08-22'/);
   assert.match(readingDocs, /Fuente vigente: manual, regenerada automáticamente desde un export personal de StoryGraph/);
   assert.match(readingDocs, /No se usa scraping/);
@@ -678,7 +678,7 @@ test('WEB-053 no publica instrucciones ni contenido de muestra', () => {
   }
   assert.match(html, /class="portrait-photo"[^>]*src="\/personal\/images\/romi-portrait\.webp"[^>]*alt="Retrato profesional de Romina Caubarrere"/);
   assert.doesNotMatch(html, /class="portrait-initials"/);
-  assert.match(html, /Fantasy \+ romantasy/);
+  assert.doesNotMatch(html, /class="nowbook reveal"/);
   assert.doesNotMatch(html, /<small>Borrador<\/small>/);
 });
 

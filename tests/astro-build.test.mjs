@@ -109,8 +109,8 @@ test('la portada se compone desde módulos Astro con una única isla React', asy
 
   assert.match(home, /\.\/Hero\.astro/);
   assert.match(home, /islands\/ProjectBookcase/);
-  assert.match(home, /<ProjectBookcase \{lang\} \{projects\} client:idle \/>/);
-  assert.doesNotMatch(home, /client:load/);
+  assert.match(home, /<ProjectBookcase \{lang\} \{projects\} client:load \/>/);
+  assert.doesNotMatch(home, /client:idle/);
   assert.match(page, /layouts\/BaseLayout\.astro/);
   assert.equal((home.match(/client:/g) ?? []).length, 1);
   assert.doesNotMatch(page, /LegacyDocument/);
@@ -119,7 +119,7 @@ test('la portada se compone desde módulos Astro con una única isla React', asy
 
 test('las portadas ES, EN y PT comparten arquitectura, casos y contacto', async () => {
   const pages = await Promise.all(['index.html', 'en.html', 'pt.html'].map((name) => readFile(join(dist, name), 'utf8')));
-  const sectionOrder = ['top', 'sobre', 'proyectos', 'forma-de-trabajo', 'charlas', 'lecturas', 'contacto'];
+  const sectionOrder = ['top', 'ahora-me-dio-por', 'sobre', 'proyectos', 'forma-de-trabajo', 'charlas', 'lecturas', 'contacto'];
   for (const html of pages) {
     let last = -1;
     for (const id of sectionOrder) {
@@ -129,7 +129,7 @@ test('las portadas ES, EN y PT comparten arquitectura, casos y contacto', async 
     }
     assert.equal((html.match(/data-book="/g) ?? []).length, 6);
     assert.match(html, /data-analytics-event="contact_cv_download"/);
-    assert.match(html, /client="idle"/);
+    assert.match(html, /client="load"/);
   }
   assert.match(pages[1], /My project/);
   assert.match(pages[2], /Minha/);

@@ -25,21 +25,27 @@ const links = [
 <nav class="language-switcher" aria-label={current === 'es' ? 'Elegir idioma' : current === 'en' ? 'Choose language' : 'Escolher idioma'}>
   {links.map((link) => (
     <a href={link.href} lang={link.code} hreflang={link.code} aria-current={link.code === current ? 'page' : undefined} title={link.label}>
-      <span aria-hidden="true">{link.code.toUpperCase()}</span>
+      <svg class="language-flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+        {link.code === 'es' ? (
+          <g><rect width="60" height="40" fill="#fff"/><path d="M0 4.44h60v4.45H0z M0 13.33h60v4.45H0z M0 22.22h60v4.45H0z M0 31.11h60v4.45H0z" fill="#4076b8"/><rect width="24" height="22.22" fill="#fff"/><g transform="translate(12 11)" fill="#efb72e" stroke="#9e6c22" stroke-width=".5"><path d="M0-10L1.6-5.4 5-8.7 5.5-3.8 8.7-5 7 0 8.7 5 5.5 3.8 5 8.7 1.6 5.4 0 10 -1.6 5.4 -5 8.7 -5.5 3.8 -8.7 5 -7 0 -8.7-5 -5.5-3.8 -5-8.7 -1.6-5.4Z"/><circle r="4.5"/><path d="M-2-1h1M1-1h1M-1 2q1 1 2 0" fill="none"/></g></g>
+        ) : link.code === 'pt' ? (
+          <g><rect width="60" height="40" fill="#009739"/><path d="M30 5 54 20 30 35 6 20Z" fill="#ffdf00"/><circle cx="30" cy="20" r="10" fill="#002776"/><path d="M21 17q10-2 18 7" fill="none" stroke="#fff" stroke-width="2.5"/><g fill="#fff"><circle cx="26" cy="23" r=".7"/><circle cx="31" cy="25" r=".6"/><circle cx="35" cy="22" r=".6"/><circle cx="32" cy="16" r=".6"/></g></g>
+        ) : (
+          <g><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="9"/><path d="M0 0 30 20 60 40M60 0 30 20 0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></g>
+        )}
+      </svg>
+      <span class="language-code" aria-hidden="true">{link.code.toUpperCase()}</span>
       <span class="sr-only">{link.label}</span>
     </a>
   ))}
 </nav>
 
 <style>
-  .language-switcher{position:fixed;z-index:130;top:10px;right:auto;bottom:auto;left:10px;width:max-content;max-width:none;height:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:3px;margin:0;padding:0;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none;pointer-events:none}
-  .language-switcher a{pointer-events:auto;position:static;top:auto;display:grid;place-items:center;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;color:rgba(250,243,228,.52);font:800 9px/1 "DM Sans",sans-serif;letter-spacing:.05em;text-decoration:none;border:1px solid rgba(250,243,228,.16);border-radius:50%;background:rgba(22,19,16,.36);box-shadow:none;backdrop-filter:blur(3px);transition:opacity .16s ease,transform .16s ease,border-color .16s ease,color .16s ease}
-  .language-switcher a:hover,.language-switcher a:focus-visible{top:auto;color:#faf3e4;border-color:rgba(250,243,228,.7);outline:none;transform:translateY(1px)}
-  .language-switcher a[aria-current="page"]{color:#faf3e4;border-color:rgba(250,243,228,.48);background:rgba(34,67,44,.72)}
-  @media(max-width:760px){
-    .language-switcher{top:11px;right:auto;bottom:auto;left:10px;width:max-content;max-width:none;height:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:2px;margin:0;padding:0;overflow:visible;border-radius:0;pointer-events:none}
-    .language-switcher a{width:27px;height:27px;min-width:27px;min-height:27px;padding:0;font-size:8px;opacity:.66}
-    .language-switcher a:focus-visible,.language-switcher a:hover{opacity:1}
-  }
+  .language-switcher{position:fixed;z-index:80;top:auto;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));left:calc(12px + env(safe-area-inset-left));width:max-content;max-width:calc(100vw - 24px);height:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;margin:0;padding:5px;overflow:visible;background:#faf3e4;border:1px solid #d8c4a4;border-radius:9px;box-shadow:0 3px 12px #0004;transform:none;pointer-events:auto}
+  .language-switcher a{pointer-events:auto;position:static;top:auto;display:flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;width:auto;height:auto;padding:5px 7px;color:#5f5749;font:700 11px/1 "DM Sans",sans-serif;letter-spacing:.03em;text-decoration:none;border:1px solid transparent;border-radius:5px;background:transparent;box-shadow:none;transition:background .16s ease,border-color .16s ease}
+  .language-flag{width:24px;height:16px;display:block;flex-shrink:0;border-radius:2px;box-shadow:0 0 0 1px #0002}
+  .language-switcher a:hover,.language-switcher a:focus-visible{top:auto;color:#22432c;background:#e5d6ba;outline:2px solid #3f7d4e;outline-offset:1px}
+  .language-switcher a[aria-current="page"]{color:#22432c;border-color:#3f7d4e;background:#edf1e4}
+  @media(max-width:760px){.language-switcher{bottom:calc(8px + env(safe-area-inset-bottom));left:calc(8px + env(safe-area-inset-left));gap:2px;padding:3px}.language-switcher a{padding:5px;min-width:44px;min-height:44px}.language-code{font-size:10px}.language-flag{width:21px;height:14px}}
   @media(prefers-reduced-motion:reduce){.language-switcher a{transition:none}}
 </style>
