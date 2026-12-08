@@ -23,25 +23,6 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     }
   },
   {
-    id: 'infraestructura-5bit',
-    spineClass: 's5',
-    spineLabel: 'Infraestructura 5bit',
-    ariaLabel: 'Abrir proyecto: Infraestructura 5bit',
-    bands: 1,
-    tag: 'UTEC · infraestructura · 2023',
-    color: '#cf7f6a',
-    title: 'Proyecto de Infraestructura · 5bit',
-    subtitle: 'redes, servidores, resiliencia y una entrega que hubo que sostener',
-    summary: 'Proyecto integrador de tercer semestre: diseñamos la infraestructura de una universidad ficticia con múltiples sedes y una aplicación web Java Enterprise.',
-    sections: {
-      context: 'El Proyecto de Infraestructura del tercer semestre integraba infraestructura, programación y trabajo en equipo. El caso planteaba una institución educativa con seis sedes distribuidas por Uruguay y requería diseñar tanto la red como el entorno necesario para alojar una aplicación web.',
-      challenge: 'La solución debía contemplar topología física y lógica, conectividad entre sedes, servidores, seguridad, alta disponibilidad y el aplicativo web. Durante el proyecto el equipo pasó de cinco integrantes a tres, así que también tuvimos que reorganizar el trabajo sin soltar la entrega.',
-      role: 'Trabajé dentro del equipo 5bit en el modelado y documentación de una solución que combinaba infraestructura y software. El proyecto fue una de las experiencias que más me enseñó a entender dependencias técnicas y a reorganizar alcance y responsabilidades cuando cambia la capacidad real del equipo.',
-      decisions: 'La implementación documentada incluyó VLAN, bonding, VRRP, DHCP, NAT, firewall, VPN y modelado en GNS3. Para el aplicativo se utilizó Java Enterprise Edition con MVC y JSF.',
-      results: 'La entrega final reunió el diseño de datacenter y red, configuraciones reproducibles, diagramas, reglas de seguridad, demostraciones de conectividad y una aplicación para registro y gestión de personas y estudiantes.'
-    }
-  },
-  {
     id: 'monopoly-mobile',
     spineClass: 's3',
     spineLabel: 'Juego mobile',
@@ -145,18 +126,6 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
         results: 'The project reached the end of the first degree cycle as the final Technologist project. Its final documentation covers the operational database design, relationships, constraints, sequences, triggers and an ETL process into an analytical database.'
       }
     },
-    'infraestructura-5bit': {
-      spineLabel: '5bit Infrastructure', ariaLabel: 'Open project: 5bit Infrastructure', tag: 'UTEC · infrastructure · 2023',
-      title: 'Infrastructure Project · 5bit', subtitle: 'networks, servers, resilience and a delivery we had to sustain',
-      summary: 'Third-semester integrative project: we designed infrastructure for a fictional multi-campus university and a Java Enterprise web application.',
-      sections: {
-        context: 'The third-semester Infrastructure Project combined infrastructure, programming and teamwork. The scenario involved an educational institution with six campuses across Uruguay and required both a network design and the environment for a web application.',
-        challenge: 'The solution had to cover physical and logical topology, inter-campus connectivity, servers, security, high availability and the web application. During the project the team went from five people to three, so we also had to reorganize the work without dropping the delivery.',
-        role: 'I worked within team 5bit on modeling and documenting a solution that combined infrastructure and software. It taught me to understand technical dependencies and to reorganize scope and responsibilities when real team capacity changes.',
-        decisions: 'The documented implementation included VLANs, bonding, VRRP, DHCP, NAT, firewall, VPN and GNS3 modeling. The application used Java Enterprise Edition with MVC and JSF.',
-        results: 'The final delivery brought together datacenter and network design, reproducible configurations, diagrams, security rules, connectivity demonstrations and an application for registering and managing people and students.'
-      }
-    },
     'monopoly-mobile': {
       spineLabel: 'Mobile game', ariaLabel: 'Open project: multiplayer mobile board game', tag: 'Own product · mobile · 2026',
       title: 'Uruguayan mobile board game', subtitle: 'product, rules, UX and architecture moving in parallel',
@@ -216,18 +185,6 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
         role: 'Fiz parte da equipe de estudantes nas diferentes etapas. Meu nome aparece na documentação de requisitos e UML de 2022, no Plano de Desenvolvimento de Software de 2023 e na documentação técnica de banco de dados de 2024.',
         team: 'Projeto da UTEC, sede Minas, com uma equipe estudantil que mudou entre etapas. A documentação de 2024 registra Gianluca Battistin, Gonzalo Ruiz, Federico Martinez e eu.',
         results: 'O projeto chegou ao final do primeiro ciclo da graduação como Projeto Final de Tecnólogo. A documentação final cobre banco operacional, relacionamentos, restrições, sequências, triggers e o processo ETL para uma base analítica.'
-      }
-    },
-    'infraestructura-5bit': {
-      spineLabel: 'Infraestrutura 5bit', ariaLabel: 'Abrir projeto: Infraestrutura 5bit', tag: 'UTEC · infraestrutura · 2023', title: 'Projeto de Infraestrutura · 5bit',
-      subtitle: 'redes, servidores, resiliência e uma entrega que precisou ser sustentada',
-      summary: 'Projeto integrador do terceiro semestre: desenhamos a infraestrutura de uma universidade fictícia com vários campi e uma aplicação web Java Enterprise.',
-      sections: {
-        context: 'O Projeto de Infraestrutura do terceiro semestre integrava infraestrutura, programação e trabalho em equipe. O caso propunha uma instituição educacional com seis sedes no Uruguai e exigia desenhar a rede e o ambiente para uma aplicação web.',
-        challenge: 'A solução precisava contemplar topologia física e lógica, conectividade entre sedes, servidores, segurança, alta disponibilidade e a aplicação web. Durante o projeto a equipe passou de cinco integrantes para três, então também tivemos que reorganizar o trabalho sem abandonar a entrega.',
-        role: 'Trabalhei na equipe 5bit no modelado e documentação de uma solução que combinava infraestrutura e software. Foi uma experiência importante para entender dependências técnicas e reorganizar escopo e responsabilidades quando a capacidade real da equipe muda.',
-        decisions: 'A implementação documentada incluiu VLAN, bonding, VRRP, DHCP, NAT, firewall, VPN e modelado no GNS3. A aplicação utilizou Java Enterprise Edition com MVC e JSF.',
-        results: 'A entrega final reuniu desenho de datacenter e rede, configurações reproduzíveis, diagramas, regras de segurança, demonstrações de conectividade e uma aplicação para cadastro e gestão de pessoas e estudantes.'
       }
     },
     'monopoly-mobile': {

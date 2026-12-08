@@ -8,7 +8,6 @@ const editorial = await readFile(new URL('../src/data/project-editorial.ts', imp
 
 const expectedIds = [
   'javamoment',
-  'infraestructura-5bit',
   'monopoly-mobile',
   'portfolio',
   'neruda-digital',
@@ -24,7 +23,6 @@ test('WEB-135 suma solo casos nuevos con identidad explícita', () => {
 test('WEB-135 conserva la evidencia académica sin inventar un proyecto S1 separado', () => {
   assert.match(catalog, /JavaMoment aparece en mis entregas académicas desde 2022/);
   assert.match(catalog, /Proyecto Final de Tecnólogo/);
-  assert.match(catalog, /VLAN, bonding, VRRP, DHCP, NAT, firewall, VPN/);
   assert.doesNotMatch(catalog, /Proyecto S1|Proyecto de semestre 1/i);
 });
 
