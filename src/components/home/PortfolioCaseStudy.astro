@@ -8,14 +8,14 @@ const { lang = 'es' } = Astro.props;
 const copy = HOME_COPY[lang];
 ---
 
-<section class="shelfsec" aria-labelledby="living-project-title">
+<section class="shelfsec portfolio-case-study" aria-labelledby="living-project-title">
   <div class="hd reveal">
     <h2 id="living-project-title">{copy.livingTitle[0]}<em>{copy.livingTitle[1]}</em></h2>
     <p>{copy.livingSubtitle}</p>
   </div>
 
-  <div class="bookshelf">
-    <article class="memo paper reveal">
+  <div class="bookshelf case-study-layout">
+    <article class="memo paper reveal case-study-paper">
       <span class="pin gold" aria-hidden="true"></span>
       <p class="big">{copy.livingBig}</p>
       <p set:html={copy.livingBody[0]}></p>
@@ -28,9 +28,23 @@ const copy = HOME_COPY[lang];
       </div>
     </article>
 
-    <div class="factnote reveal">
+    <div class="factnote reveal case-study-history">
       <b>{copy.historyNote}</b><br />
       <small>{copy.historyDetail}</small>
     </div>
   </div>
 </section>
+
+<style>
+.portfolio-case-study{padding-block:clamp(50px,7vw,90px)}
+.case-study-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0, .38fr);gap:24px;align-items:start}
+.case-study-paper{position:relative;padding:clamp(24px,4vw,42px);color:var(--ink);background:var(--cream);border-radius:4px;box-shadow:4px 9px 0 #0003;line-height:1.65}
+.case-study-paper>.pin{top:-9px;left:28px}
+.case-study-paper p{margin:0 0 14px}
+.case-study-paper p.big{font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.7rem);color:var(--green-dark);font-weight:600}
+.case-study-paper .tags{justify-content:flex-start;margin-top:24px;flex-wrap:wrap;gap:10px}
+.case-study-history{background:var(--paper);color:var(--ink);padding:22px 24px;line-height:1.6;box-shadow:3px 6px 0 #0003;transform:rotate(1deg)}
+.case-study-history small{color:var(--ink-soft)}
+@media(max-width:760px){.case-study-layout{grid-template-columns:1fr;padding-inline:20px;gap:20px}.case-study-paper .tags{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.case-study-history{transform:none}}
+</style>
