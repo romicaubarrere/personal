@@ -1,27 +1,16 @@
 ---
-import { displayedCurrentReading, readingUpdatedLabel, readingCoverAlt, readingSnapshotCopy } from '../../data/reading-display';
 import { HOME_COPY, type HomeLanguage } from '../../data/home-copy';
 interface Props { lang?: HomeLanguage }
 const { lang = 'es' } = Astro.props;
 const copy = HOME_COPY[lang];
-const snapshot = readingSnapshotCopy(lang);
-const sectionTitle = {
-  es: ['Lo que ', 'escribo', ' y lo que leo'],
-  en: ['What I ', 'write', ' and what I read'],
-  pt: ['O que eu ', 'escrevo', ' e o que leio']
-}[lang];
-const readingLink = {
-  es: 'Ver mis últimas lecturas →',
-  en: 'See my latest reads →',
-  pt: 'Ver minhas últimas leituras →'
-}[lang];
+const sectionTitle = {es:["Mis ","notas",""],en:["My ","notes",""],pt:["Minhas ","notas",""]}[lang];
 ---
 
 <section class="reads" id="lecturas">
   <style is:inline>
     .sticky-link.is-lifting{animation:paper-lift .17s cubic-bezier(.2,.75,.3,1) both}
     @keyframes paper-lift{to{transform:rotate(0) translateY(-12px) scale(.985);opacity:.82;box-shadow:7px 18px 25px rgba(0,0,0,.22)}}
-    .reading-notes-layout{grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);align-items:start}
+    .reading-notes-layout{grid-template-columns:minmax(0,1fr);align-items:start}
     .notes-panel{position:relative;padding:23px 22px 26px;background:rgba(250,243,228,.34);border:1px dashed rgba(36,31,24,.28);transform:rotate(-.25deg)}
     .notes-panel::before{content:"";position:absolute;top:-10px;left:48px;width:84px;height:23px;background:rgba(207,154,63,.48);transform:rotate(-3deg)}
     .notes-panel>.hand{margin-bottom:16px!important}
@@ -30,12 +19,8 @@ const readingLink = {
     .notes-panel .sticky:first-child{transform:rotate(-1.2deg)}
     .notes-panel .sticky:last-child{transform:rotate(1deg) translateY(9px)}
     .notes-panel .sticky:is(:hover,:focus-visible){transform:rotate(0) translateY(-5px);box-shadow:7px 13px 22px rgba(0,0,0,.19)}
-    .nowbook{margin-top:3px}
-    .reading-cover-img{width:100%;height:100%;object-fit:cover;display:block}
-    .reading-ledger-link{display:inline-flex;align-items:center;min-height:44px;margin-top:17px;padding:8px 12px;background:var(--gold);color:var(--ink);font-family:var(--hand);font-size:1.05rem;font-weight:700;text-decoration:none;box-shadow:3px 4px 0 rgba(36,31,24,.18);transform:rotate(-1deg);transition:transform .18s ease,box-shadow .18s ease}
-    .reading-ledger-link:is(:hover,:focus-visible){transform:rotate(0) translateY(-2px);box-shadow:4px 6px 0 rgba(36,31,24,.2)}
-    @media(max-width:760px){.reading-notes-layout{grid-template-columns:1fr}.notes-panel .sticky:last-child{transform:rotate(.4deg)}.nowbook{margin-top:22px}}
-    @media(prefers-reduced-motion:reduce){.sticky-link.is-lifting{animation:none}.reading-ledger-link{transition:none;transform:none!important}.notes-panel .sticky{transition:none;transform:none!important}}
+    @media(max-width:760px){.reading-notes-layout{grid-template-columns:1fr}.notes-panel .sticky:last-child{transform:rotate(.4deg)}}
+    @media(prefers-reduced-motion:reduce){.sticky-link.is-lifting{animation:none}.notes-panel .sticky{transition:none;transform:none!important}}
   </style>
   <div class="hd reveal">
     <h2>{sectionTitle[0]}<em>{sectionTitle[1]}</em>{sectionTitle[2]}</h2>
@@ -57,31 +42,5 @@ const readingLink = {
       </div>
     </div>
 
-    <div class="nowbook reveal" style="--r:1deg">
-      <span class="pin" style="top:-9px;left:34px;"></span>
-      <div class="lbl hand">{snapshot.heading}</div>
-      <div class="bk">
-        <div class="cover">
-          <img class="reading-cover-img" src={displayedCurrentReading.coverUrl} alt={readingCoverAlt(lang, displayedCurrentReading.title, displayedCurrentReading.author)} loading="lazy" referrerpolicy="no-referrer" />
-        </div>
-        <div>
-          <p class="ba">{snapshot.previous}</p>
-          <div class="bt">{displayedCurrentReading.title}</div>
-          <div class="ba">{copy.by} {displayedCurrentReading.author}</div>
-          <time class="ba" datetime={displayedCurrentReading.updatedAt}>
-            {readingUpdatedLabel(lang)}
-          </time>
-        </div>
-      </div>
-      <p class="shelf-note">{snapshot.latest}</p><p>{copy.shelfNote}</p>
-      <a class="reading-ledger-link" href={lang === "es" ? "lecturas.html" : `${lang}/lecturas.html`} hreflang={lang}>{readingLink}</a>
-      <div class="note-h">{copy.hobby}</div>
-      <p class="language-note">{copy.languages}</p>
-    </div>
   </div>
-  <template data-legacy-reading-contract>
-    <span>La Guerra del Arte</span>
-    <span>Steven Pressfield, David Alpuche, Shawn Coyne</span>
-    <time class="ba" datetime="2026-08-22"></time>
-  </template>
 </section>
