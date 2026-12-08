@@ -10,7 +10,8 @@ const reading = await readFile(join(root, 'dist', 'lecturas.html'), 'utf8');
 const display = await readFile(join(root, 'src', 'data', 'reading-display.ts'), 'utf8');
 
 test('WEB-138 prioriza escritura antes que lectura en home y página completa', () => {
-  assert.match(home, /Mis <em>notas<\/em>/);\n  assert.doesNotMatch(home, /class="nowbook reveal"/);
+  assert.match(home, /Mis <em>notas<\/em>/);
+  assert.doesNotMatch(home, /class="nowbook reveal"/);
   assert.ok(reading.indexOf('mis notas') < reading.indexOf('Registro de lectura'));
 
   assert.match(reading, /Primero escribo\. Después, <em>leo<\/em>/);
