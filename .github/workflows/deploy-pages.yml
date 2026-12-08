@@ -133,6 +133,6 @@ jobs:
 
       - name: Verify published Astro site
         env:
-          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          PAGE_URL: ${{ vars.PORTFOLIO_CUSTOM_DOMAIN == '1' && 'https://rominacaubarrere.com/' || needs.deploy.outputs.page_url }}
           EXPECTED_SHA: ${{ github.sha }}
         run: node scripts/verify-production.mjs
