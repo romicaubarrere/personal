@@ -52,7 +52,7 @@ test('Pages verifica la publicación real después del deploy', () => {
     workflow,
     /verify:[\s\S]*?uses: actions\/checkout@[0-9a-f]{40} # v7[\s\S]*?run: node scripts\/verify-production\.mjs/
   );
-  assert.match(workflow, /PAGE_URL: \$\{\{ needs\.deploy\.outputs\.page_url \}\}/);
+  assert.match(workflow, /PAGE_URL: \$\{\{ vars\.PORTFOLIO_CUSTOM_DOMAIN == '1' && 'https:\/\/rominacaubarrere\.com\/' \|\| needs\.deploy\.outputs\.page_url \}\}/);
   assert.match(workflow, /PUBLIC_BUILD_SHA: \$\{\{ github\.sha \}\}/);
   assert.match(workflow, /EXPECTED_SHA: \$\{\{ github\.sha \}\}/);
   assert.match(workflow, /run: node scripts\/verify-production\.mjs/);
