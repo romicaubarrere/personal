@@ -10,3 +10,9 @@
 #player-status{font-size:14px;line-height:1.5;margin:0}
 #player-retry{font-size:14px;min-height:44px;border:1px solid var(--deep);background:var(--cream);color:var(--deep);padding:6px 14px;margin-top:8px}
 .dialog-links{flex-wrap:wrap}
+
+
+/* Preserve the notebook character without requiring readers to decipher cursive. */
+.hand:not(.signature):not(.sign-off){font-family:var(--sans);font-style:normal;line-height:1.4}
+.welcome,.page-subtitle,.try-it,.pencil-note,.desk-edge,.heading-paper .hand,.articles-kicker,.article-date,.salutation{font-weight:600}
+.page-subtitle,.try-it,.pencil-note,.desk-edge,.heading-paper .hand,.articles-kicker,.article-date,.salutation{font-size:clamp(.95rem,1.6vw,1.15rem)}
