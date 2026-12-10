@@ -46,7 +46,7 @@ const heroMessage = {
     <div class="stage">
       <div class="titlewrap">
         <span class="kick hand">{copy.hello}</span>
-        <h1 class="bigname">Romina<span class="l2">Caubarrere</span></h1>
+        <h1 class="bigname">Romi <span class="l2">Caubarrere</span></h1>
         <div class="rolebar">{copy.role}</div>
         <p class="hero-copy">{heroMessage}</p>
         <div class="special-date-badge" id="specialDateBadge" role="status" aria-live="polite" hidden></div>
@@ -59,7 +59,16 @@ const heroMessage = {
       <div class="photo-tack">
         <span class="tape rose" style="top:-14px;left:50%;transform:translateX(-50%) rotate(3deg);"></span>
         <div class="polaroid">
-          <img class="portrait-photo" src={sitePath('images/romi-portrait.webp')} width="360" height="360" alt={portraitAlt} decoding="async" fetchpriority="high" />
+          <div class="portrait-setting" style="position:relative;overflow:hidden;background:radial-gradient(ellipse at 44% 24%,#f7edd9,#e5d6ba 60%,#c8a678);isolation:isolate">
+            <svg class="portrait-filter-defs" style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="portrait-warm-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  12 -8 0 0 1.6" />
+                </filter>
+              </defs>
+            </svg>
+            <img class="portrait-photo" style="filter:url(#portrait-warm-background)" src={sitePath('images/romi-portrait.webp')} width="360" height="360" alt={portraitAlt} decoding="async" fetchpriority="high" />
+          </div>
           <span class="cap">Romi</span>
         </div>
       </div>
@@ -74,6 +83,7 @@ const heroMessage = {
   </header>
 
 <style is:global>
+
   .hero-actions .hero-link{position:relative;isolation:isolate;overflow:visible;border:0;border-radius:7px;background:rgba(22,19,16,.72);box-shadow:0 5px 0 rgba(0,0,0,.25),inset 0 0 0 1px rgba(250,243,228,.22);transform:rotate(.45deg)}
   .hero-actions .hero-link.primary{background:var(--cream);color:var(--ink);transform:rotate(-.7deg);box-shadow:0 5px 0 rgba(0,0,0,.28),inset 0 0 0 1px rgba(36,31,24,.12)}
   .hero-actions .hero-link::before{content:"";position:absolute;inset:4px;border:1.5px dashed currentColor;border-radius:4px;opacity:.48;pointer-events:none}
