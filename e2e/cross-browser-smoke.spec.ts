@@ -114,3 +114,29 @@ test('CROSS-BROWSER · todos los lomos abren mediante clic real', async ({ page 
     await expect(page.locator('#bookmodal')).toHaveAttribute('aria-hidden', 'true');
   }
 });
+
+
+test('CROSS-BROWSER · libro móvil muestra una página legible y avanza sin duplicar contenido', async ({ page }) => {
+  for (const route of [sitePath(''), sitePath('en.html'), sitePath('pt.html')]) {
+    await page.goto(route);
+    const trigger = page.locator('.spine[data-book="habitar"]');
+    await expect.poll(() => trigger.locator('xpath=ancestor::astro-island').getAttribute('ssr')).toBeNull();
+    await trigger.click();
+    const modal = page.locator('#bookmodal');
+    await expect(modal).toBeVisible();
+    const mobile = (page.viewportSize()?.width ?? 1000) <= 720;
+    await expect(modal.locator('.pg-left')).toBeVisible();
+    if (mobile) {
+      await expect(modal.locator('.pg-right')).toBeHidden();
+      const width = (await modal.locator('.pg-left').boundingBox())?.width ?? 0;
+      expect(width).toBeGreaterThan((page.viewportSize()?.width ?? 0) * .65);
+    } else {
+      await expect(modal.locator('.pg-right')).toBeVisible();
+    }
+    await modal.locator('.bm-nav.next').click();
+    await expect(modal.locator('.bm-foot span')).toHaveText(/^2\s*\//);
+    if (mobile) await expect(modal.locator('.pg-left .pbody')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(modal).toBeHidden();
+  }
+});
