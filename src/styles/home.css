@@ -661,3 +661,12 @@
   .reveal.in{opacity:1;transform:translateY(0) rotate(var(--r,0deg));}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation:none!important;transition-duration:.001ms!important;}.reveal{opacity:1;transform:none;}}
   :where(a,button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--cream);outline-offset:2px;box-shadow:0 0 0 5px var(--ink);}
+
+
+/* Readable studio labels: keep handwriting for signatures and decorative details. */
+.hand:not(.signature):not(.cap):not(.sign-off){font-family:var(--sans);font-style:normal}
+.strengths-kicker,.about-note .about-kicker,.job-period,.job-type,.folder-cover .years,.folder-note .scribble,.folder-marks span,.shelfsec .hd p,.shelfhint,.offers-foot p,.flyer .yr,.flyer .perf,.patches .hd p,.nowbook .lbl,.nowbook .note-h,.sticky,.contact .sub,footer,.pgc .kbig,.bm-foot{font-family:var(--sans);font-style:normal;line-height:1.45}
+.job-period,.job-type,.folder-marks span,.flyer .perf,.shelfhint,.bm-foot{font-size:.95rem}
+.strengths-kicker,.about-note .about-kicker,.folder-note .scribble,.shelfsec .hd p,.offers-foot p,.patches .hd p,.nowbook .note-h,.contact .sub,footer{font-size:1.05rem}
+.sticky{font-size:1rem}
+.pgc .kbig{font-size:1.25rem;font-weight:600}
