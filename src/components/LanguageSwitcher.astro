@@ -46,6 +46,6 @@ const links = [
   .language-flag{width:24px;height:16px;display:block;flex-shrink:0;border-radius:2px;box-shadow:0 0 0 1px #0002}
   .language-switcher a:hover,.language-switcher a:focus-visible{top:auto;color:#22432c;background:#e5d6ba;outline:2px solid #3f7d4e;outline-offset:1px}
   .language-switcher a[aria-current="page"]{color:#22432c;border-color:#3f7d4e;background:#edf1e4}
-  @media(max-width:760px){.language-switcher{bottom:calc(8px + env(safe-area-inset-bottom));left:calc(8px + env(safe-area-inset-left));gap:2px;padding:3px}.language-switcher a{padding:5px;min-width:44px;min-height:44px}.language-code{font-size:10px}.language-flag{width:21px;height:14px}}
+  @media(max-width:760px){:global(html){scroll-padding-bottom:72px}:global(body){padding-bottom:calc(60px + env(safe-area-inset-bottom))}.language-switcher{bottom:calc(8px + env(safe-area-inset-bottom));left:calc(8px + env(safe-area-inset-left));gap:2px;padding:3px}.language-switcher a{padding:5px;min-width:44px;min-height:44px}.language-code{display:none}.language-flag{width:25px;height:17px}}
   @media(prefers-reduced-motion:reduce){.language-switcher a{transition:none}}
 </style>
