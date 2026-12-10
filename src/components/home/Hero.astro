@@ -87,7 +87,8 @@ const heroMessage = {
   .hero .portrait-setting{position:relative;overflow:hidden;background:radial-gradient(ellipse at 44% 24%,#f7edd9 0%,#e5d6ba 60%,#c8a678 100%);isolation:isolate}
   .hero .portrait-filter-defs{position:absolute;pointer-events:none}
   .hero .portrait-setting .portrait-photo{filter:url(#portrait-warm-background)}
-  .hero .bigname{font-weight:500;line-height:.96;letter-spacing:-.04em}
+  .hero .bigname{font-weight:500;line-height:.96;letter-spacing:-.04em;font-size:clamp(2.65rem,8vw,7.25rem);overflow-wrap:anywhere}
+  @media(max-width:520px){.hero .bigname{font-size:clamp(2.5rem,10vw,3.65rem)}}
   .hero .bigname .l2{font-style:normal;margin-left:0}
   .hero .kick{font-family:var(--sans);font-size:clamp(18px,2.5vw,24px);font-weight:600;transform:none;margin:0 0 12px}
   .hero .hero-copy{font-family:var(--sans);line-height:1.55}
