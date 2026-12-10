@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const approvedIds = ['fisica','pmi','habitar','javamoment','monopoly-mobile','portfolio','bajamegas','neruda-digital'].sort();
@@ -10,3 +12,18 @@ for (const route of ['index.html','en.html','pt.html']) {
     assert.deepEqual([...new Set(ids)].sort(), approvedIds);
   });
 }
+
+/* Carry forward the withdrawal regression from superseded PR #224. */
+const withdrawn = /veo[\s_-]*casas|\b5[\s_-]*bit\b/i;
+async function scanPublicOutput(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) await scanPublicOutput(path);
+    else if (/\.(html|js|mjs|json|xml|txt|css)$/i.test(entry.name)) {
+      assert.doesNotMatch(await readFile(path, 'utf8'), withdrawn, path);
+    }
+  }
+}
+test('withdrawn cases are absent from generated public pages and bundles', async () => {
+  await scanPublicOutput(fileURLToPath(new URL('../dist/', import.meta.url)));
+});
