@@ -56,7 +56,23 @@ const structuredData = {
     .bookmodal .leaf{left:var(--book-page-width);width:var(--book-page-width);height:var(--book-page-height);filter:drop-shadow(-7px 5px 6px rgba(46,28,14,.24))}.bookmodal .bm-nav{border:1px solid rgba(65,44,25,.18);background:#fbf3e5;box-shadow:0 7px 18px rgba(0,0,0,.34),inset 0 0 0 3px rgba(255,255,255,.26)}.bookmodal .bm-nav.prev{left:-45px}.bookmodal .bm-nav.next{right:-45px}.bookmodal .bm-close{top:-60px;right:-8px}.bookmodal .bm-foot{bottom:-50px;text-shadow:0 2px 9px rgba(0,0,0,.55)}.bookmodal .bm-close-mobile{display:none!important}
     @media(max-width:720px){.bookmodal{padding:calc(76px + env(safe-area-inset-top)) 10px calc(66px + env(safe-area-inset-bottom));overflow:hidden}.bookmodal .bookframe{--book-page-width:44vw;--book-page-height:min(61dvh,430px);width:92vw;max-width:690px;padding:12px 10px 17px;border-radius:14px}.bookmodal .bookframe::before{top:12px;bottom:17px;width:16px}.bookmodal .bk{width:88vw;max-width:660px;margin:auto;touch-action:pan-y}.bookmodal .pg{display:block;width:44vw;max-width:330px;height:var(--book-page-height);min-height:0}.bookmodal .pg-left{display:block}.bookmodal .pgc{padding:28px clamp(13px,3.4vw,24px) 22px;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.bookmodal .pgc::-webkit-scrollbar{display:none}.bookmodal .pgc .kbig{font-size:clamp(18px,5vw,24px)}.bookmodal .pgc .pbody{font-size:clamp(11.5px,3.1vw,15px);line-height:1.58}.bookmodal .pgc.cover .emblem{width:42px;height:42px;font-size:19px;margin-bottom:11px}.bookmodal .pgc.cover .ctag{font-size:8px;letter-spacing:.08em}.bookmodal .pgc.cover h3{font-size:clamp(1.15rem,5.2vw,1.7rem)}.bookmodal .pgc.cover .kbig{font-size:clamp(16px,4.5vw,22px)}.bookmodal .leaf{display:block!important;left:44vw;width:44vw;max-width:330px;height:var(--book-page-height)}.bookmodal .bm-nav{width:44px;height:44px;font-size:24px}.bookmodal .bm-nav.prev{left:-13px}.bookmodal .bm-nav.next{right:-13px}.bookmodal .bm-close{display:none}.bookmodal .bm-close-mobile{display:block!important;position:absolute;top:-56px;right:0;bottom:auto;left:auto;width:46px;height:46px;min-width:46px;padding:0;border:0;border-radius:50%;background:#fbf3e5;color:transparent;font-size:0;box-shadow:0 7px 18px rgba(0,0,0,.38);z-index:9;cursor:pointer}.bookmodal .bm-close-mobile::before{content:"×";display:grid;place-items:center;position:absolute;inset:0;color:var(--ink);font-family:var(--sans);font-size:25px;font-weight:500;line-height:1}.bookmodal .bm-foot{bottom:-43px;font-size:15px}}
     @media(max-width:430px){.bookmodal .bookframe{width:95vw;padding-inline:7px}.bookmodal .bk{width:90vw}.bookmodal .pg{width:45vw}.bookmodal .leaf{left:45vw;width:45vw}.bookmodal .pgc{padding-inline:12px}.bookmodal .pgc .pbody{font-size:11.5px;line-height:1.52}.bookmodal .bm-nav.prev{left:-10px}.bookmodal .bm-nav.next{right:-10px}}
-  </style>
+  
+  /* One readable page on phones, matching React's single-page navigation. */
+  @media(max-width:720px){
+    .bookmodal .bookframe{width:min(86vw,420px);padding:12px 10px 17px;--book-page-width:100%;--book-page-height:min(62dvh,480px);background:linear-gradient(90deg,#314a37,#203527 12%,#203527 88%,#314a37)}
+    .bookmodal .bookframe::before{display:none}
+    .bookmodal .bk{width:100%;max-width:none}
+    .bookmodal .pg-left{display:block;width:100%;max-width:none;border-radius:8px;clip-path:none;box-shadow:inset 0 0 26px -18px #49321d,3px 4px 0 #d8c29f}
+    .bookmodal .pg-right{display:none}
+    .bookmodal .pgc{padding:24px 22px;overflow-y:auto;overscroll-behavior:contain}
+    .bookmodal .pgc .pbody{font-size:1rem;line-height:1.58}
+    .bookmodal .pgc .kbig{font-size:24px}
+    .bookmodal .leaf{left:0;width:100%;max-width:none;pointer-events:none;transform-origin:left center}
+    .bookmodal .leaf.turn-next,.bookmodal .leaf.turn-prev{animation:mobile-paper-turn .28s ease-out both}
+    .bookmodal .bm-close-mobile{translate:none}
+  }
+  @keyframes mobile-paper-turn{from{opacity:1;transform:rotateY(-12deg)}to{opacity:0;transform:rotateY(-85deg)}}
+</style>
 
   <Home lang="es" />
 </BaseLayout>
