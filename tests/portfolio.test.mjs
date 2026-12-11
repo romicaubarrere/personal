@@ -676,7 +676,7 @@ test('WEB-053 no publica instrucciones ni contenido de muestra', () => {
     assert.doesNotMatch(source, /tu foto ac[aá]|tu proyecto|tu romantasy|lo cambi[aá]s cuando quieras/i);
     assert.doesNotMatch(source, /Cont[aá] qu[eé]|Qu[eé] hiciste vos|Sumamos el resto|Otro proyecto, otra historia/i);
   }
-  assert.match(html, /class="portrait-photo"[^>]*src="\/personal\/images\/romi-portrait\.webp"[^>]*alt="Retrato profesional de Romina Caubarrere"/);
+  assert.match(html, /class="portrait-photo"[^>]*src="\/personal\/images\/romi-portrait-approved\.webp"[^>]*alt="Retrato profesional de Romina Caubarrere"/);
   assert.doesNotMatch(html, /class="portrait-initials"/);
   assert.doesNotMatch(html, /class="nowbook reveal"/);
   assert.doesNotMatch(html, /<small>Borrador<\/small>/);
