@@ -329,3 +329,7 @@ Se amplía la formación complementaria en ES/EN/PT con dos constancias de parti
 ### Diciembre de 2026 · presencia institucional y prensa
 
 Se incorpora una sección de publicaciones externas en Comunidad, en tres idiomas, con cuatro fuentes públicas atribuidas: UTEC, Montevideo Portal, Women Techmakers Uruguay y Chicas en Tecnología. Las dos coberturas de 2024 describen el mismo hito, no dos titulaciones. No se cuentan como nuevas charlas o premios. Mujeres que inspiran: carpeta fotográfica localizada, publicación y permisos aún sin verificar; no se reproducen fotografías privadas.
+
+### Diciembre de 2026 · reconciliación de experiencia profesional
+
+Se corrige el fin del rol UKG a diciembre de 2025 en los tres idiomas y se registra la mentoría PMI como ciclo completado, no empleo. Se preserva el alcance público aprobado del trabajo actual. Los tres binarios del CV se recuperaron en Base64; ambos PDF comparten hash. La inspección y actualización sincronizada de los binarios continúa abierta.

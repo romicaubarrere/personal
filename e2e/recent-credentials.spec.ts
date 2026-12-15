@@ -17,3 +17,11 @@ for (const lang of ['es','en','pt'] as const) {
    await expect(section).toContainText(/(Programa de Mentorías PMI|PMI Mentoring Program|Programa de Mentoria PMI)/);
  });
 }
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`UKG end date and mentoring status · ${lang}`, async ({page}) => {
+    await page.goto(sitePath('')+(lang==='es'?'':lang+'/')+'formacion.html');
+    await expect(page.locator('body')).toContainText(/octubre 2024 · diciembre 2025|Oct 2024 · Dec 2025|out 2024 · dez 2025/);
+    await expect(page.locator('body')).toContainText(/Ciclo completado|Cycle completed|Ciclo concluído/i);
+  });
+}
