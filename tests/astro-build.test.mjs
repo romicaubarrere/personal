@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(repositoryRoot, 'dist');
+const manifest = JSON.parse(await readFile(join(repositoryRoot, 'package.json'), 'utf8'));
 const readme = await readFile(join(repositoryRoot, 'README.md'), 'utf8');
 const deployWorkflow = await readFile(
   join(repositoryRoot, '.github', 'workflows', 'deploy-pages.yml'),
@@ -31,7 +32,7 @@ test('Astro genera todas las rutas públicas con su extensión histórica', asyn
 });
 
 test('la documentación explica el flujo Astro vigente', () => {
-  assert.match(readme, /Node\.js 22\.19\.0 y npm 11\.9\.0/);
+  assert.ok(readme.includes(`Node.js ${manifest.engines.node} y npm ${manifest.engines.npm}`));
   assert.match(readme, /npm ci/);
   assert.match(readme, /npm run dev/);
   assert.match(readme, /npm run build/);
