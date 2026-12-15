@@ -305,3 +305,7 @@ Se incorpora el caso de una herramienta personal de desarrollo profesional en fa
 ### Diciembre de 2026 · Bajamegas como colección
 
 El caso único se transforma en cuatro libros contiguos: multimedia (identificador histórico conservado), PDF y documentos, libros digitales y OCR, audio e IA. Se reutiliza el estante y se documentan límites del procesamiento local sin presentar módulos como productos independientes. Validación de CI y producción pendiente.
+
+### Diciembre de 2026 · Juego mobile y regresión de catálogo
+
+Se amplía el libro existente en los tres idiomas con límites de autoridad, persistencia en emuladores, identidad, UX, analítica y gates de calidad. Se corrige el desplazamiento al encabezado en checkpoints y se dimensiona el presupuesto de la prueba de todos los lomos según el catálogo, sin eliminar verificaciones. CI y producción pendientes.

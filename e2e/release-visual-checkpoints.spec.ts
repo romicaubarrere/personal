@@ -32,6 +32,7 @@ for (const lang of ['es', 'en', 'pt'] as const) {
     await shelf.scrollIntoViewIfNeeded();
     await expect(shelf.locator('.spine')).toHaveCount(13);
     const shelfHeading = shelf.locator('.hd');
+    await shelfHeading.scrollIntoViewIfNeeded();
     await expect(shelfHeading).toHaveCSS('opacity', '1');
     await capture('library');
     const book = shelf.locator('button.spine[data-book="habitar"]');
