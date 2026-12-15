@@ -76,7 +76,11 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
 
+      - name: Install isolated accessibility tooling
+        run: npm install --prefix /tmp/portfolio-axe --ignore-scripts --save-exact axe-core@4.10.3
       - name: Test Chromium Firefox and WebKit
+        env:
+          PORTFOLIO_AXE_PATH: /tmp/portfolio-axe/node_modules/axe-core/axe.min.js
         run: npm run test:e2e
 
       - name: Upload visual QA checkpoints
