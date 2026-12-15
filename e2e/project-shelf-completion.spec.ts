@@ -5,12 +5,12 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
 });
 
-test('WEB-135 · el estante publica ocho proyectos verificables', async ({ page }) => {
+test('WEB-135 · el estante publica trece libros verificables', async ({ page }) => {
   await page.goto(sitePath(''));
   const books = page.locator('#proyectos .spine');
   const summaries = page.locator('#proyectos .project-summary');
-  await expect(books).toHaveCount(8);
-  await expect(summaries).toHaveCount(8);
+  await expect(books).toHaveCount(13);
+  await expect(summaries).toHaveCount(13);
   await expect(page.getByRole('button', { name: 'Abrir proyecto: JavaMoment' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: juego mobile multijugador' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: El estudio de Romi' })).toBeVisible();
@@ -51,5 +51,36 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('Bajamegas');
     await expect(page.locator('#proyectos .spine[data-project="bajamegas"]')).toHaveCount(1);
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Social Hub private case · ${lang}`, async ({page}) => {
+    await page.goto((lang==='es'?sitePath(''):sitePath('')+lang+'.html')+'#project=social-hub&page=0');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog')).toContainText('Social Hub');
+    await expect(page.locator('#proyectos .spine[data-project="social-hub"]')).toHaveCount(1);
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Performance Hub case · ${lang}`, async ({page}) => {
+    await page.goto((lang==='es'?sitePath(''):sitePath('')+lang+'.html')+'#project=performance-hub&page=0');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog')).toContainText('Performance Hub');
+    await expect(page.locator('#proyectos .spine[data-project="performance-hub"]')).toHaveCount(1);
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Bajamegas collection · ${lang}`, async ({page}) => {
+    const home = lang==='es'?sitePath(''):sitePath('')+lang+'.html';
+    await page.goto(home);
+    for (const id of ['bajamegas','bajamegas-pdf','bajamegas-ocr','bajamegas-audio']) {
+      await expect(page.locator(`#proyectos .spine[data-project="${id}"]`)).toHaveCount(1);
+      await page.goto(home+`#project=${id}&page=0`);
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expect(page.getByRole('dialog')).toContainText('Bajamegas');
+    }
   });
 }

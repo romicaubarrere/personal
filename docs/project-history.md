@@ -293,3 +293,19 @@ Agregar un nuevo bloque cuando ocurra un cambio que altere de forma significativ
 ## 5 de diciembre de 2026 · Bajamegas
 
 Caso de producto propio en ES/EN/PT, sustentado en README y TESTING.md del repositorio público. Se amplía el estante a diez proyectos, manteniendo su índice compacto. Se ajustan las pruebas de conteo y de acceso directo al caso. No se afirma que el despliegue de Bajamegas esté verificado. El merge y la publicación del portfolio quedan sujetos a CI y verificación de producción.
+
+### Diciembre de 2026 · nuevos casos de productos propios
+
+Se prepara la incorporación de Social Hub como caso de producto en ES/EN/PT, reutilizando el estante existente y su contrato de proyectos públicos. La narrativa diferencia dirección de producto, desarrollo asistido por IA y validación, sin presentar la simulación como publicación real ni divulgar enlaces de entornos privados. La aceptación requiere CI y verificación del sitio desplegado.
+
+### Diciembre de 2026 · Performance Hub
+
+Se incorpora el caso de una herramienta personal de desarrollo profesional en fase inicial, separando la arquitectura propuesta de las funciones de medición implementadas y las validaciones pendientes. Se mantiene el acceso por contacto para futuras demos con datos ficticios y no se publica información laboral.
+
+### Diciembre de 2026 · Bajamegas como colección
+
+El caso único se transforma en cuatro libros contiguos: multimedia (identificador histórico conservado), PDF y documentos, libros digitales y OCR, audio e IA. Se reutiliza el estante y se documentan límites del procesamiento local sin presentar módulos como productos independientes. Validación de CI y producción pendiente.
+
+### Diciembre de 2026 · Juego mobile y regresión de catálogo
+
+Se amplía el libro existente en los tres idiomas con límites de autoridad, persistencia en emuladores, identidad, UX, analítica y gates de calidad. Se corrige el desplazamiento al encabezado en checkpoints y se dimensiona el presupuesto de la prueba de todos los lomos según el catálogo, sin eliminar verificaciones. CI y producción pendientes.
