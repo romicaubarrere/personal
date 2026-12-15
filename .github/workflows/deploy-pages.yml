@@ -125,10 +125,10 @@ jobs:
         run: |
           mkdir -p dependency-candidate
           git rev-parse HEAD > dependency-candidate/source-commit.txt
-          npm audit fix --package-lock-only --ignore-scripts > dependency-candidate/remediation.log 2>&1 || true
+          npm audit fix --package-lock-only --ignore-scripts --engine-strict > dependency-candidate/remediation.log 2>&1 || true
+          npm ci --ignore-scripts --engine-strict
           cp package.json package-lock.json dependency-candidate/
           git diff -- package.json package-lock.json > dependency-candidate/changes.diff
-          npm ci --ignore-scripts
           npm audit --json > dependency-candidate/audit-after.json || true
           npm audit --omit=dev --json > dependency-candidate/audit-production-after.json || true
           node -e 'for(const f of ["audit-after.json","audit-production-after.json"]){const a=require("./dependency-candidate/"+f);if(a.error||!a.metadata)throw Error("invalid audit");console.log(f,JSON.stringify(a.metadata.vulnerabilities));}'
