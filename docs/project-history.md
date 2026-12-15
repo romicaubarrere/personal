@@ -293,3 +293,7 @@ Agregar un nuevo bloque cuando ocurra un cambio que altere de forma significativ
 ## 5 de diciembre de 2026 · Bajamegas
 
 Caso de producto propio en ES/EN/PT, sustentado en README y TESTING.md del repositorio público. Se amplía el estante a diez proyectos, manteniendo su índice compacto. Se ajustan las pruebas de conteo y de acceso directo al caso. No se afirma que el despliegue de Bajamegas esté verificado. El merge y la publicación del portfolio quedan sujetos a CI y verificación de producción.
+
+### Diciembre de 2026 · nuevos casos de productos propios
+
+Se prepara la incorporación de Social Hub como caso de producto en ES/EN/PT, reutilizando el estante existente y su contrato de proyectos públicos. La narrativa diferencia dirección de producto, desarrollo asistido por IA y validación, sin presentar la simulación como publicación real ni divulgar enlaces de entornos privados. La aceptación requiere CI y verificación del sitio desplegado.

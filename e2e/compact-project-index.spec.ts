@@ -8,8 +8,8 @@ for (const lang of ['es','en','pt'] as const) {
     const shelf = page.locator('#proyectos');
     const index = shelf.locator('.project-summary-index');
     const toggle = index.locator('summary');
-    await expect(shelf.locator('.spine')).toHaveCount(8);
-    await expect(index.locator('.project-summary')).toHaveCount(8);
+    await expect(shelf.locator('.spine')).toHaveCount(9);
+    await expect(index.locator('.project-summary')).toHaveCount(9);
     await expect(toggle).toBeVisible();
     await expect(index).not.toHaveAttribute('open','');
     await expect(index.locator('.project-brief').first()).toBeHidden();

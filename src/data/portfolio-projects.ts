@@ -4,6 +4,26 @@ type Language = 'es' | 'en' | 'pt';
 
 const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   {
+  id: 'social-hub',
+  "spineClass": "s1",
+  "spineLabel": "Social Hub",
+  "ariaLabel": "Abrir proyecto: Social Hub",
+  "bands": 2,
+  "tag": "Producto propio · SaaS · en desarrollo",
+  "color": "#3c7549",
+  "title": "Social Hub",
+  "subtitle": "gestionar contenidos sin perder el control",
+  "summary": "Plataforma propia de gestión editorial y redes sociales, con calendario, biblioteca multimedia, flujos de aprobación, simulación de publicación y analítica. En desarrollo, con acceso privado.",
+  "sections": {
+    "context": "Empecé Social Hub para reducir la dependencia de herramientas comerciales de gestión de redes y cubrir mis necesidades editoriales con una solución propia. El objetivo no era solo programar publicaciones, sino tener trazabilidad desde el borrador hasta la revisión y el análisis de resultados.",
+    "challenge": "Separar la planificación de la ejecución real, evitar duplicados y escrituras obsoletas, proteger los datos por marca y conservar un historial verificable sin asumir que una simulación equivale a una publicación.",
+    "role": "Defino la visión, el alcance, el roadmap, los criterios de aceptación y las prioridades de seguridad y calidad. Coordino el desarrollo asistido por agentes de IA, reviso evidencias, decisiones técnicas y regresiones, y valido los incrementos del producto.",
+    "decisions": "Arquitectura con Node.js, PostgreSQL y Supabase para autenticación, persistencia y políticas de acceso por fila (RLS); entorno de revisión protegido. Versionado de borradores, aprobaciones vinculadas a versiones, control de concurrencia y reconciliación de simulaciones. Preflight multimedia y analítica con distinción entre ceros y datos faltantes.",
+    "results": "La documentación registra validaciones funcionales en un entorno autenticado, pruebas aisladas de PostgreSQL y regresiones de Chromium. El producto sigue en desarrollo: la publicación real permanece deshabilitada y no se presenta como sustituto completo de Metricool.",
+    "learnings": "Una automatización segura necesita criterios de salida explícitos y evidencia reproducible. Las pruebas con datos sintéticos y la separación entre simulación y ejecución real permiten iterar sin arriesgar cuentas ni publicaciones. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">Contactame para solicitar una demo privada.</a>"
+  }
+},
+  {
     id: 'javamoment',
     spineClass: 's1',
     spineLabel: 'JavaMoment',
@@ -102,6 +122,20 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
 
 const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook>>> = {
   en: {
+    'social-hub': {
+  "ariaLabel": "Open project: Social Hub",
+  "tag": "Own product · SaaS · in development",
+  "subtitle": "manage content without losing control",
+  "summary": "My own editorial and social media management platform with a calendar, media library, approval workflows, publishing simulation and analytics. In development, with private access.",
+  "sections": {
+    "context": "I started Social Hub to reduce dependence on commercial social media tools and address my editorial needs with my own solution. The goal was not just scheduling, but traceability from drafts through review and analysis.",
+    "challenge": "Separate planning from actual execution, prevent duplicates and stale writes, protect each brand's data and retain a verifiable history without treating a simulation as a publication.",
+    "role": "I define the vision, scope, roadmap, acceptance criteria and security and quality priorities. I coordinate AI-agent-assisted development, review evidence, technical decisions and regression results, and validate product increments.",
+    "decisions": "Architecture with Node.js, PostgreSQL and Supabase for authentication, persistence and row-level security (RLS); a protected review environment. Draft versioning, version-bound approvals, concurrency control and simulation reconciliation. Media preflight and analytics that distinguish zeros from missing data.",
+    "results": "Documentation records functional validation in an authenticated environment, isolated PostgreSQL tests and Chromium regression testing. The product remains in development: real publishing is disabled and it is not presented as a complete Metricool replacement.",
+    "learnings": "Safe automation needs explicit exit criteria and reproducible evidence. Synthetic test data and separating simulation from real execution allow iteration without risking accounts or publications. <br><br><a href=\"https://rominacaubarrere.com/en.html#contacto\">Contact me to request a private demo.</a>"
+  }
+},
     bajamegas: {
   ariaLabel: "Open project: Bajamegas",
   tag: "Own product · web · 2026",
@@ -163,6 +197,20 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     }
   },
   pt: {
+    'social-hub': {
+  "ariaLabel": "Abrir projeto: Social Hub",
+  "tag": "Produto próprio · SaaS · em desenvolvimento",
+  "subtitle": "gerenciar conteúdo sem perder o controle",
+  "summary": "Plataforma própria de gestão editorial e redes sociais com calendário, biblioteca de mídia, fluxos de aprovação, simulação de publicação e análise de métricas. Em desenvolvimento, com acesso privado.",
+  "sections": {
+    "context": "Comecei o Social Hub para reduzir a dependência de ferramentas comerciais de redes sociais e atender às minhas necessidades editoriais com uma solução própria. O objetivo não era apenas agendar publicações, mas ter rastreabilidade do rascunho até a revisão e análise.",
+    "challenge": "Separar planejamento de execução real, evitar duplicidades e gravações desatualizadas, proteger os dados por marca e conservar um histórico verificável sem confundir simulação com publicação.",
+    "role": "Defino a visão, o escopo, o roadmap, os critérios de aceitação e as prioridades de segurança e qualidade. Coordeno o desenvolvimento assistido por agentes de IA, reviso evidências, decisões técnicas e regressões e valido os incrementos do produto.",
+    "decisions": "Arquitetura com Node.js, PostgreSQL e Supabase para autenticação, persistência e segurança em nível de linha (RLS); ambiente de revisão protegido. Versionamento de rascunhos, aprovações vinculadas à versão, controle de concorrência e reconciliação de simulações. Pré-validação de mídia e análise que distingue zeros de dados ausentes.",
+    "results": "A documentação registra validações funcionais em ambiente autenticado, testes isolados de PostgreSQL e regressões em Chromium. O produto segue em desenvolvimento: a publicação real permanece desativada e não é apresentado como substituto completo do Metricool.",
+    "learnings": "Automação segura precisa de critérios de saída explícitos e evidências reproduzíveis. Testes com dados sintéticos e a separação entre simulação e execução real permitem iterar sem colocar contas ou publicações em risco. <br><br><a href=\"https://rominacaubarrere.com/pt.html#contacto\">Entre em contato para solicitar uma demonstração privada.</a>"
+  }
+},
     bajamegas: {
   ariaLabel: "Abrir projeto: Bajamegas",
   tag: "Produto próprio · web · 2026",
