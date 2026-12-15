@@ -100,3 +100,16 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(card.locator('.contribution')).toBeVisible();
   });
 }
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Public press evidence · ${lang}`, async ({page}) => {
+    await page.goto(sitePath('')+(lang==='es'?'':lang+'/')+'comunidad-charlas.html');
+    const press = page.locator('#prensa');
+    await expect(press.locator('article')).toHaveCount(4);
+    for (const domain of ['utec.edu.uy','montevideo.com.uy','wtm.uy','chicasentecnologia.org']) {
+      const link=press.locator(`a[href*="${domain}"]`);
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute('rel','noopener noreferrer');
+    }
+  });
+}

@@ -325,3 +325,7 @@ Se agregan seis SVG locales, dos arquitecturas en tres idiomas, con texto altern
 ### Diciembre de 2026 · formación y evidencia accesible
 
 Se amplía la formación complementaria en ES/EN/PT con dos constancias de participación contrastadas, sin confundir asistencia con certificación profesional. La prueba de diagramas exige carga real de SVG del mismo origen, dimensiones y tipo MIME. Se mantienen los controles pendientes de LinkedIn, capturas sanitizadas y documentación original de habITar.
+
+### Diciembre de 2026 · presencia institucional y prensa
+
+Se incorpora una sección de publicaciones externas en Comunidad, en tres idiomas, con cuatro fuentes públicas atribuidas: UTEC, Montevideo Portal, Women Techmakers Uruguay y Chicas en Tecnología. Las dos coberturas de 2024 describen el mismo hito, no dos titulaciones. No se cuentan como nuevas charlas o premios. Mujeres que inspiran: carpeta fotográfica localizada, publicación y permisos aún sin verificar; no se reproducen fotografías privadas.

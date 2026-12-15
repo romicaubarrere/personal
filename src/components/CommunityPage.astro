@@ -13,6 +13,90 @@ import '../styles/formation.css';
 
 interface Props { lang: HomeLanguage }
 const { lang } = Astro.props;
+const press = {
+  "es": {
+    "heading": "En otras voces",
+    "intro": "Publicaciones externas que documentan parte de mi recorrido. No son nuevas charlas ni premios.",
+    "read": "Leer publicación",
+    "items": [
+      [
+        "UTEC · 2024",
+        "Primera generación titulada en Minas",
+        "Testimonio institucional sobre la titulación intermedia en Tecnologías de la Información."
+      ],
+      [
+        "Montevideo Portal · 2024",
+        "Primeros egresados de UTEC Minas",
+        "Cobertura periodística del mismo hito académico y del recorrido desde Jóvenes a Programar."
+      ],
+      [
+        "Women Techmakers Uruguay",
+        "Perfil de embajadora",
+        "Presentación y testimonio en el sitio de la comunidad."
+      ],
+      [
+        "Chicas en Tecnología",
+        "Comunidad CET",
+        "Presencia en la página institucional de la comunidad latinoamericana."
+      ]
+    ]
+  },
+  "en": {
+    "heading": "In other voices",
+    "intro": "External publications documenting part of my journey. These are not additional talks or awards.",
+    "read": "Read publication",
+    "items": [
+      [
+        "UTEC · 2024",
+        "First graduates in Minas",
+        "Institutional testimony about the intermediate Information Technology qualification."
+      ],
+      [
+        "Montevideo Portal · 2024",
+        "First UTEC Minas graduates",
+        "News coverage of the same academic milestone and the journey from Jóvenes a Programar."
+      ],
+      [
+        "Women Techmakers Uruguay",
+        "Ambassador profile",
+        "Profile and testimony on the community website."
+      ],
+      [
+        "Chicas en Tecnología",
+        "CET community",
+        "Featured on the institutional Latin American community page."
+      ]
+    ]
+  },
+  "pt": {
+    "heading": "Em outras vozes",
+    "intro": "Publicações externas que documentam parte da minha trajetória. Não são novas palestras nem prêmios.",
+    "read": "Ler publicação",
+    "items": [
+      [
+        "UTEC · 2024",
+        "Primeira turma titulada em Minas",
+        "Depoimento institucional sobre a titulação intermediária em Tecnologia da Informação."
+      ],
+      [
+        "Montevideo Portal · 2024",
+        "Primeiros egressos da UTEC Minas",
+        "Cobertura jornalística do mesmo marco acadêmico e da trajetória desde Jóvenes a Programar."
+      ],
+      [
+        "Women Techmakers Uruguay",
+        "Perfil de embaixadora",
+        "Perfil e depoimento no site da comunidade."
+      ],
+      [
+        "Chicas en Tecnología",
+        "Comunidade CET",
+        "Presença na página institucional da comunidade latino-americana."
+      ]
+    ]
+  }
+}[lang];
+const pressUrls = ["https://utec.edu.uy/es/noticia/utec-este-entrega-titulos-por-primera-vez-a-estudiantes-de-su-sede-en-minas/","https://www.montevideo.com.uy/Noticias/-Soy-el-primer-universitario-de-mi-familia--se-recibieron-primeros-alumnos-de-UTEC-Minas-uc907011","https://www.wtm.uy/","https://chicasentecnologia.org/es_ar/comunidad/"];
 const localized = lang === 'es' ? null : communityTranslations[lang];
 const copy = localized ?? {"title":"Comunidad y charlas","description":"Comunidades, charlas y organización de encuentros de Romina Caubarrere: Women Techmakers, Chicas en Tecnología, PMI y participaciones como oradora y panelista.","skip":"Saltar al contenido principal","back":"Volver al estudio","backShort":"Estudio","backLabel":"Volver a la muestra de comunidad y charlas del estudio","navLabel":"Secciones de comunidad y charlas","nav":["Comunidades","Charlas","Organización"],"contact":"Contacto","folder":"comunidad","kicker":"comunidad, escenario y trabajo detrás","heading":"Primero la comunidad. Después, ","emphasis":"tomar la palabra.","intro":"Gran parte de lo que aprendí sobre liderazgo, tecnología y producto también pasó fuera de una oficina: construyendo comunidades, hablando frente a otras personas y organizando espacios para que esas conversaciones sucedan.","journey":"recorrido en comunidad","spaces":"espacios","talks":"charlas y paneles","events":"eventos organizados","summary":"Oratoria, liderazgo, alianzas y organización de encuentros se cruzan en el mismo recorrido.","communitiesKicker":"los espacios donde participé y aporté","communitiesHeading":"Mis ","communitiesEm":"comunidades","communitiesIntro":"Cada tarjeta se abre para mostrar qué rol tuve y qué aporté en ese espacio.","stageKicker":"paneles, charlas y presentaciones","stageHeading":"Cuando me toca ","stageEm":"tomar el micrófono","stageIntro":"El rol cambia según el espacio: a veces presento un proyecto propio, otras converso en un panel o comparto una experiencia. Abrí cada tarjeta para ver el detalle.","orgKicker":"el trabajo que hace posible el encuentro","orgHeading":"Organizar también es ","orgEm":"construir comunidad","orgIntro":"Una línea de tiempo de los encuentros que ayudé a llevar a la práctica.","open":"abrir +","close":"cerrar −","detail":"ver detalle +","view":"Ver evento","newTab":" (abre en una nueva pestaña)","footer":"comunidad, escenario y proyectos que siguen abriendo conversaciones","portfolio":"Volver al portfolio","privacy":"Privacidad","evidence":"Contrasté el registro de Advocu con mi actividad de LinkedIn. Las cifras de asistencia están registradas en Advocu; las fechas, lugares y responsabilidades individuales sin confirmar siguen explícitamente pendientes."};
 const title = copy.title + ' · Romina Caubarrere';
@@ -154,6 +238,11 @@ const talks = [graduationFor(lang), campusPartyFor(lang), pmiCongressFor(lang), 
       </section>
 
       
+      <section class="org-section" id="prensa" aria-labelledby="press-heading">
+        <div class="org-inner"><div class="section-title"><h2 id="press-heading">{press.heading}</h2><p>{press.intro}</p></div>
+          <div class="org-timeline">{press.items.map((item,i) => <article class="org-event"><span class="state">{item[0]}</span><h3>{item[1]}</h3><p>{item[2]}</p><p><a href={pressUrls[i]} target="_blank" rel="noopener noreferrer">{press.read} · {item[0]}<span class="sr-only">{copy.newTab}</span></a></p></article>)}</div>
+        </div>
+      </section>
     </main>
     <PersistentContact {lang} />
 
