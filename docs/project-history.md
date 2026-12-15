@@ -333,3 +333,7 @@ Se incorpora una sección de publicaciones externas en Comunidad, en tres idioma
 ### Diciembre de 2026 · reconciliación de experiencia profesional
 
 Se corrige el fin del rol UKG a diciembre de 2025 en los tres idiomas y se registra la mentoría PMI como ciclo completado, no empleo. Se preserva el alcance público aprobado del trabajo actual. Los tres binarios del CV se recuperaron en Base64; ambos PDF comparten hash. La inspección y actualización sincronizada de los binarios continúa abierta.
+
+### Diciembre de 2026 · PF-QA, regresiones de formación y prensa
+
+CI 49617901356 detectó cuatro fallos de contratos de catálogo: dos conteos de formación (6 frente a 8) y dos conteos de eventos (5 frente a 9 por reutilización de clase visual). Se conserva la estética, se distingue semánticamente prensa de eventos y se verifica la paridad de cuatro secciones. Se añade al smoke de producción la comprobación HTTP, MIME, título y descripción de los seis SVG locales. No se relajan presupuestos de performance ni controles de seguridad. Pendiente CI del nuevo commit y producción; pruebas manuales y controles documentales siguen abiertos.

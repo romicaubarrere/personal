@@ -12,9 +12,9 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(page.locator('html')).toHaveAttribute('lang',lang);
     await expect(page.locator('.community-note')).toHaveCount(7);
     await expect(page.locator('.talk-card')).toHaveCount(14);
-    await expect(page.locator('.org-event')).toHaveCount(5);
+    await expect(page.locator('#organizacion .org-event')).toHaveCount(5);
     const sections = await page.locator('main > section').evaluateAll(nodes => nodes.map(n => n.id));
-    expect(sections).toEqual(['comunidades','registro-charlas','organizacion']);
+    expect(sections).toEqual(['comunidades','registro-charlas','organizacion','prensa']);
     const card = page.locator('.community-note').first();
     await card.locator('summary').focus();
     await page.keyboard.press('Enter');

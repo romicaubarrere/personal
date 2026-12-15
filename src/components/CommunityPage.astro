@@ -240,7 +240,7 @@ const talks = [graduationFor(lang), campusPartyFor(lang), pmiCongressFor(lang), 
       
       <section class="org-section" id="prensa" aria-labelledby="press-heading">
         <div class="org-inner"><div class="section-title"><h2 id="press-heading">{press.heading}</h2><p>{press.intro}</p></div>
-          <div class="org-timeline">{press.items.map((item,i) => <article class="org-event"><span class="state">{item[0]}</span><h3>{item[1]}</h3><p>{item[2]}</p><p><a href={pressUrls[i]} target="_blank" rel="noopener noreferrer">{press.read} · {item[0]}<span class="sr-only">{copy.newTab}</span></a></p></article>)}</div>
+          <div class="org-timeline">{press.items.map((item,i) => <article class="org-event press-entry"><span class="state">{item[0]}</span><h3>{item[1]}</h3><p>{item[2]}</p><p><a href={pressUrls[i]} target="_blank" rel="noopener noreferrer">{press.read} · {item[0]}<span class="sr-only">{copy.newTab}</span></a></p></article>)}</div>
         </div>
       </section>
     </main>
