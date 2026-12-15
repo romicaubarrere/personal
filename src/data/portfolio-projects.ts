@@ -96,8 +96,8 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
       context: 'Empecé este portfolio una semana después de recibirme como Licenciada en Tecnologías de la Información. No quería solamente publicar una web: quería usarla para practicar un ciclo de producto completo y dejar visible cómo evolucionó.',
       challenge: 'El desafío fue sostener una identidad propia mientras el sitio crecía, migrar la implementación a Astro sin perder comportamiento, mantener accesibilidad y responsive, y evitar que nuevas iteraciones introdujeran estética o copy genéricos.',
       role: 'Hago producto, dirección de diseño, gestión, QA y testing, DevOps, contenido y priorización. Cada problema que encuentro vuelve al backlog y cada cambio importante deja evidencia en Git o en la documentación.',
-      decisions: 'La web usa Astro, una única isla React donde realmente aporta valor, GitHub Pages y un pipeline que compila, ejecuta pruebas de contrato y Playwright antes de integrar cambios. La historia del proyecto queda documentada en el propio repositorio.<br><br><a href="https://github.com/romicaubarrere/personal" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>',
-      results: 'El portfolio funciona como producto vivo y como caso de estudio: sus decisiones, tickets, pruebas, CI y evolución visual son parte de lo que muestra, no solamente infraestructura invisible.'
+      decisions: 'La web usa Astro, una única isla React donde realmente aporta valor, GitHub Pages y un pipeline que compila, ejecuta pruebas de contrato y Playwright antes de integrar cambios. La historia del proyecto queda documentada en el propio repositorio.<br><br><a href="https://github.com/romicaubarrere/personal" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a><br><br><strong>Producto y diseño.</strong> Convertí observaciones en tickets con alcance y criterios verificables. El lenguaje visual de estudio, libros, crochet y objetos cotidianos se conserva mediante componentes reutilizables. La migración a Astro mantiene contenido estático y reserva React para interacciones complejas. El flujo de entrega usa ramas, PR, CI y GitHub Pages; las pruebas protegen foco, teclado, movimiento reducido, rutas y presupuestos técnicos.',
+      results: 'El portfolio funciona como producto vivo y como caso de estudio: sus decisiones, tickets, pruebas, CI y evolución visual son parte de lo que muestra, no solamente infraestructura invisible.<br><br><strong>Evidencia fechada.</strong> El historial del 23/08/2026 registra 23 rutas, 144 pruebas Node y CSS reducido de 88.029 a 86.408 bytes sin aumentar el presupuesto. No son cifras actuales de tráfico. El SEO incluye canonical, hreflang, sitemap y verificación de SHA en producción. El catálogo creció a 13 libros en ES/EN/PT con CI verde en el PR 241. La medición distingue eventos de navegación de resultados de negocio.'
     }
   },
 {
@@ -325,8 +325,8 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
         context: 'I started this portfolio one week after graduating in Information Technology. I did not only want to publish a website: I wanted to use it to practice a complete product cycle and keep its evolution visible.',
         challenge: 'The challenge has been preserving a distinct identity as the site grows, migrating the implementation to Astro without losing behavior, maintaining accessibility and responsive layouts, and preventing new iterations from introducing generic visuals or copy.',
         role: 'I handle product, design direction, management, QA and testing, DevOps, content and prioritization. Every problem I find returns to the backlog and every important change leaves evidence in Git or documentation.',
-        decisions: 'The site uses Astro, one React island where it actually adds value, GitHub Pages and a pipeline that builds, runs contract tests and Playwright before changes are integrated. The project history lives in the repository itself.<br><br><a href="https://github.com/romicaubarrere/personal" target="_blank" rel="noopener noreferrer">View repository ↗</a>',
-        results: 'The portfolio works as a living product and a case study: its decisions, tickets, tests, CI and visual evolution are part of what it shows, not just invisible infrastructure.'
+        decisions: 'The site uses Astro, one React island where it actually adds value, GitHub Pages and a pipeline that builds, runs contract tests and Playwright before changes are integrated. The project history lives in the repository itself.<br><br><a href="https://github.com/romicaubarrere/personal" target="_blank" rel="noopener noreferrer">View repository ↗</a><br><br><strong>Product and design.</strong> I turn observations into tickets with scope and verifiable acceptance criteria. The studio visual language, books, crochet and everyday objects are preserved through reusable components. The Astro migration retains static content and reserves React for complex interactions. Delivery uses branches, PRs, CI and GitHub Pages; tests protect focus, keyboard interaction, reduced motion, routes and technical budgets.',
+        results: 'The portfolio works as a living product and a case study: its decisions, tickets, tests, CI and visual evolution are part of what it shows, not just invisible infrastructure.<br><br><strong>Dated evidence.</strong> The August 23, 2026 history records 23 routes, 144 Node tests and CSS reduced from 88,029 to 86,408 bytes without raising the budget. These are not current traffic figures. SEO includes canonical URLs, hreflang, sitemap and production SHA verification. The catalog grew to 13 books in ES/EN/PT with green CI in PR 241. Measurement distinguishes navigation events from business outcomes.'
       }
     },
     'neruda-digital': {
@@ -465,8 +465,8 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
         context: 'Comecei este portfólio uma semana depois de me formar em Tecnologia da Informação. Não queria apenas publicar um site: queria usá-lo para praticar um ciclo de produto completo e deixar sua evolução visível.',
         challenge: 'O desafio é manter uma identidade própria enquanto o site cresce, migrar a implementação para Astro sem perder comportamento, manter acessibilidade e responsividade e evitar que novas iterações introduzam visual ou texto genérico.',
         role: 'Faço produto, direção de design, gestão, QA e testes, DevOps, conteúdo e priorização. Cada problema volta ao backlog e cada mudança importante deixa evidência no Git ou na documentação.',
-        decisions: 'O site usa Astro, uma única ilha React onde realmente agrega valor, GitHub Pages e um pipeline que compila, executa testes de contrato e Playwright antes de integrar mudanças. A história do projeto fica no próprio repositório.<br><br><a href="https://github.com/romicaubarrere/personal" target="_blank" rel="noopener noreferrer">Ver repositório ↗</a>',
-        results: 'O portfólio funciona como produto vivo e como estudo de caso: decisões, tickets, testes, CI e evolução visual também fazem parte do que ele mostra.'
+        decisions: 'O site usa Astro, uma única ilha React onde realmente agrega valor, GitHub Pages e um pipeline que compila, executa testes de contrato e Playwright antes de integrar mudanças. A história do projeto fica no próprio repositório.<br><br><a href="https://github.com/romicaubarrere/personal" target="_blank" rel="noopener noreferrer">Ver repositório ↗</a><br><br><strong>Produto e design.</strong> Transformo observações em tickets com escopo e critérios verificáveis. A linguagem visual de estúdio, livros, crochê e objetos cotidianos é preservada por componentes reutilizáveis. A migração para Astro mantém conteúdo estático e reserva React para interações complexas. A entrega usa branches, PRs, CI e GitHub Pages; testes protegem foco, teclado, movimento reduzido, rotas e orçamentos técnicos.',
+        results: 'O portfólio funciona como produto vivo e como estudo de caso: decisões, tickets, testes, CI e evolução visual também fazem parte do que ele mostra.<br><br><strong>Evidência datada.</strong> O histórico de 23/08/2026 registra 23 rotas, 144 testes Node e CSS reduzido de 88.029 para 86.408 bytes sem aumentar o orçamento. Não são números atuais de tráfego. SEO inclui canonical, hreflang, sitemap e verificação de SHA em produção. O catálogo cresceu para 13 livros em ES/EN/PT com CI verde no PR 241. A medição distingue eventos de navegação de resultados de negócio.'
       }
     },
     'neruda-digital': {
@@ -517,6 +517,21 @@ const FISICA_ENRICHMENT: Record<Language, Partial<ProjectBook>> = {
   }
 };
 
+const PROJECT_EVIDENCE: Record<Language, Record<string, string>> = {
+  "es": {
+    "social-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/social-es.svg\" alt=\"Arquitectura de Social Hub. Calendario y borradores. Aprobación y preflight. Simulación de publicación. PostgreSQL · RLS. Publicación real deshabilitada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitectura de Social Hub · Publicación real deshabilitada</figcaption></figure>",
+    "performance-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/performance-es.svg\" alt=\"Arquitectura propuesta de Performance Hub. Next.js · interfaz inicial. Dominio · medición. Adaptadores previstos. PostgreSQL · Supabase previstos. Solo base inicial implementada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitectura propuesta de Performance Hub · Solo base inicial implementada</figcaption></figure>"
+  },
+  "en": {
+    "social-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/social-en.svg\" alt=\"Social Hub architecture. Calendar and drafts. Approval and preflight. Publishing simulation. PostgreSQL · RLS. Real publishing disabled\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Social Hub architecture · Real publishing disabled</figcaption></figure>",
+    "performance-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/performance-en.svg\" alt=\"Proposed Performance Hub architecture. Next.js · initial UI. Domain · measurement. Planned adapters. Planned PostgreSQL · Supabase. Only initial foundation implemented\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Proposed Performance Hub architecture · Only initial foundation implemented</figcaption></figure>"
+  },
+  "pt": {
+    "social-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/social-pt.svg\" alt=\"Arquitetura do Social Hub. Calendário e rascunhos. Aprovação e preflight. Simulação de publicação. PostgreSQL · RLS. Publicação real desativada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitetura do Social Hub · Publicação real desativada</figcaption></figure>",
+    "performance-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/performance-pt.svg\" alt=\"Arquitetura proposta do Performance Hub. Next.js · interface inicial. Domínio · medição. Adaptadores previstos. PostgreSQL · Supabase previstos. Apenas base inicial implementada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitetura proposta do Performance Hub · Apenas base inicial implementada</figcaption></figure>"
+  }
+};
+
 export function completeProjectsFor(baseProjects: ProjectBook[], lang: Language): ProjectBook[] {
   const enrichedBase = baseProjects.map((project) => {
     if (project.id !== 'fisica') return project;
@@ -527,5 +542,8 @@ export function completeProjectsFor(baseProjects: ProjectBook[], lang: Language)
     ? ADDITIONAL_PROJECTS_ES
     : ADDITIONAL_PROJECTS_ES.map((project) => ({ ...project, ...EXTRA_TRANSLATIONS[lang][project.id] }));
 
-  return [...enrichedBase, ...additions];
+  return [...enrichedBase, ...additions].map(project => {
+    const evidence = PROJECT_EVIDENCE[lang][project.id];
+    return evidence ? { ...project, sections: { ...project.sections, decisions: (project.sections.decisions ?? '') + evidence } } : project;
+  });
 }

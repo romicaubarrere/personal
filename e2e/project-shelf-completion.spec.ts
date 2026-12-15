@@ -84,3 +84,14 @@ for (const lang of ['es','en','pt'] as const) {
     }
   });
 }
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Private architecture evidence · ${lang}`, async ({page}) => {
+    const home = lang==='es'?sitePath(''):sitePath('')+lang+'.html';
+    for (const id of ['social-hub','performance-hub']) {
+      await page.goto(home+`#project=${id}&page=4`);
+      const image = page.locator('#bookmodal img[src*="project-evidence"]');
+      await expect(image.first()).toHaveAttribute('alt', /.+/);
+    }
+  });
+}
