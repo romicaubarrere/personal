@@ -5,12 +5,12 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
 });
 
-test('WEB-135 · el estante publica nueve proyectos verificables', async ({ page }) => {
+test('WEB-135 · el estante publica diez proyectos verificables', async ({ page }) => {
   await page.goto(sitePath(''));
   const books = page.locator('#proyectos .spine');
   const summaries = page.locator('#proyectos .project-summary');
-  await expect(books).toHaveCount(9);
-  await expect(summaries).toHaveCount(9);
+  await expect(books).toHaveCount(10);
+  await expect(summaries).toHaveCount(10);
   await expect(page.getByRole('button', { name: 'Abrir proyecto: JavaMoment' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: juego mobile multijugador' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir proyecto: El estudio de Romi' })).toBeVisible();
@@ -60,5 +60,14 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect(page.getByRole('dialog')).toContainText('Social Hub');
     await expect(page.locator('#proyectos .spine[data-project="social-hub"]')).toHaveCount(1);
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Performance Hub case · ${lang}`, async ({page}) => {
+    await page.goto((lang==='es'?sitePath(''):sitePath('')+lang+'.html')+'#project=performance-hub&page=0');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog')).toContainText('Performance Hub');
+    await expect(page.locator('#proyectos .spine[data-project="performance-hub"]')).toHaveCount(1);
   });
 }

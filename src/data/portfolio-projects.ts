@@ -4,6 +4,26 @@ type Language = 'es' | 'en' | 'pt';
 
 const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   {
+  id: 'performance-hub',
+  "spineClass": "s4",
+  "spineLabel": "Performance Hub",
+  "ariaLabel": "Abrir proyecto: Performance Hub",
+  "bands": 2,
+  "tag": "Producto propio · fase inicial",
+  "color": "#55603f",
+  "title": "Performance Hub",
+  "subtitle": "mi desarrollo profesional, con evidencia",
+  "summary": "Sistema personal en construcción para organizar objetivos, evaluaciones y evidencias de desarrollo profesional, con privacidad desde el diseño.",
+  "sections": {
+    "context": "Quiero que preparar una revisión profesional sea un ejercicio de reflexión sobre evidencia concreta, y no de reconstruir meses de trabajo de memoria.",
+    "challenge": "Distinguir objetivos, resultados y feedback; conservar la procedencia de cada evidencia y evitar que datos faltantes se interpreten como cero. El alcance inicial es personal, no un sistema de evaluación de otras personas.",
+    "role": "Defino el producto, el alcance, las reglas de medición, las prioridades de seguridad y el roadmap. Coordino el desarrollo asistido por IA y reviso documentación y pruebas.",
+    "decisions": "La arquitectura propuesta es un monolito modular con Next.js y TypeScript, PostgreSQL, Supabase Auth y almacenamiento privado. El dominio se separa de los adaptadores; se prevén autorización por propietario, importaciones transaccionales y exportación portable. Estas integraciones aún no están implementadas.",
+    "results": "La base técnica inicial incluye documentación de requisitos, arquitectura, seguridad, pruebas y roadmap, un scaffold y funciones puras de medición. El registro E02 documenta 12 pruebas unitarias aprobadas. El build completo, la autenticación, la persistencia y la validación en navegador siguen pendientes.",
+    "learnings": "Prefiero diseñar primero las reglas de privacidad y las métricas verificables. Una eventual demo utilizará exclusivamente datos ficticios. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">Contactame para consultar por una demo privada cuando esté disponible.</a>"
+  }
+},
+  {
   id: 'social-hub',
   "spineClass": "s1",
   "spineLabel": "Social Hub",
@@ -122,6 +142,20 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
 
 const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook>>> = {
   en: {
+    'performance-hub': {
+  "ariaLabel": "Open project: Performance Hub",
+  "tag": "Own product · early stage",
+  "subtitle": "my professional development, backed by evidence",
+  "summary": "A personal system in development to organize goals, evaluations and professional development evidence, with privacy by design.",
+  "sections": {
+    "context": "I want professional reviews to be a reflection on concrete evidence rather than an exercise in reconstructing months of work from memory.",
+    "challenge": "Distinguish goals, outcomes and feedback; retain evidence provenance and avoid treating missing data as zero. The initial scope is personal, not a system for evaluating other people.",
+    "role": "I define the product, scope, measurement rules, security priorities and roadmap. I coordinate AI-assisted development and review documentation and tests.",
+    "decisions": "The proposed architecture is a modular monolith with Next.js and TypeScript, PostgreSQL, Supabase Auth and private storage. Domain logic is separated from adapters; owner authorization, transactional imports and portable exports are planned. These integrations are not yet implemented.",
+    "results": "The initial technical foundation includes requirements, architecture, security, test and roadmap documentation, a scaffold and pure measurement functions. The E02 record documents 12 passing unit tests. Full build, authentication, persistence and browser validation remain pending.",
+    "learnings": "I prefer to design privacy rules and verifiable metrics first. Any future demo will use synthetic data only. <br><br><a href=\"https://rominacaubarrere.com/en.html#contacto\">Contact me about a private demo when available.</a>"
+  }
+},
     'social-hub': {
   "ariaLabel": "Open project: Social Hub",
   "tag": "Own product · SaaS · in development",
@@ -197,6 +231,20 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     }
   },
   pt: {
+    'performance-hub': {
+  "ariaLabel": "Abrir projeto: Performance Hub",
+  "tag": "Produto próprio · fase inicial",
+  "subtitle": "meu desenvolvimento profissional, com evidências",
+  "summary": "Sistema pessoal em desenvolvimento para organizar objetivos, avaliações e evidências de desenvolvimento profissional, com privacidade desde o design.",
+  "sections": {
+    "context": "Quero que preparar uma avaliação profissional seja um exercício de reflexão sobre evidências concretas, e não de reconstruir meses de trabalho de memória.",
+    "challenge": "Distinguir objetivos, resultados e feedback; manter a origem das evidências e evitar tratar dados ausentes como zero. O escopo inicial é pessoal, não um sistema de avaliação de outras pessoas.",
+    "role": "Defino o produto, o escopo, as regras de medição, as prioridades de segurança e o roadmap. Coordeno o desenvolvimento assistido por IA e reviso documentação e testes.",
+    "decisions": "A arquitetura proposta é um monólito modular com Next.js e TypeScript, PostgreSQL, Supabase Auth e armazenamento privado. O domínio é separado dos adaptadores; autorização por proprietário, importações transacionais e exportação portátil estão previstas. Essas integrações ainda não foram implementadas.",
+    "results": "A base técnica inicial inclui documentação de requisitos, arquitetura, segurança, testes e roadmap, um scaffold e funções puras de medição. O registro E02 documenta 12 testes unitários aprovados. Build completo, autenticação, persistência e validação no navegador permanecem pendentes.",
+    "learnings": "Prefiro definir primeiro as regras de privacidade e as métricas verificáveis. Uma futura demonstração usará apenas dados fictícios. <br><br><a href=\"https://rominacaubarrere.com/pt.html#contacto\">Entre em contato sobre uma demonstração privada quando estiver disponível.</a>"
+  }
+},
     'social-hub': {
   "ariaLabel": "Abrir projeto: Social Hub",
   "tag": "Produto próprio · SaaS · em desenvolvimento",

@@ -297,3 +297,7 @@ Caso de producto propio en ES/EN/PT, sustentado en README y TESTING.md del repos
 ### Diciembre de 2026 · nuevos casos de productos propios
 
 Se prepara la incorporación de Social Hub como caso de producto en ES/EN/PT, reutilizando el estante existente y su contrato de proyectos públicos. La narrativa diferencia dirección de producto, desarrollo asistido por IA y validación, sin presentar la simulación como publicación real ni divulgar enlaces de entornos privados. La aceptación requiere CI y verificación del sitio desplegado.
+
+### Diciembre de 2026 · Performance Hub
+
+Se incorpora el caso de una herramienta personal de desarrollo profesional en fase inicial, separando la arquitectura propuesta de las funciones de medición implementadas y las validaciones pendientes. Se mantiene el acceso por contacto para futuras demos con datos ficticios y no se publica información laboral.
