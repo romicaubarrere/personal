@@ -129,6 +129,7 @@ jobs:
           cp package.json package-lock.json dependency-candidate/
           git diff -- package.json package-lock.json > dependency-candidate/changes.diff
           npm ci --ignore-scripts --engine-strict
+          node -e 'const fs=require("fs");const b=fs.readFileSync("package-lock.json").toString("base64");for(let i=0;i<b.length;i+=3000)console.log("LOCKFILE_CHUNK:"+i+":"+b.slice(i,i+3000));'
           npm audit --json > dependency-candidate/audit-after.json || true
           npm audit --omit=dev --json > dependency-candidate/audit-production-after.json || true
           node -e 'for(const f of ["audit-after.json","audit-production-after.json"]){const a=require("./dependency-candidate/"+f);if(a.error||!a.metadata)throw Error("invalid audit");console.log(f,JSON.stringify(a.metadata.vulnerabilities));}'
