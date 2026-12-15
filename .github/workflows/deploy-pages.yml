@@ -109,6 +109,36 @@ jobs:
         with:
           path: dist
 
+  dependency-candidate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 22.19.0
+      - run: npm install --global --ignore-scripts npm@11.9.0
+      - name: Generate compatible candidate without force
+        run: |
+          mkdir -p dependency-candidate
+          git rev-parse HEAD > dependency-candidate/source-commit.txt
+          npm audit fix --package-lock-only --ignore-scripts > dependency-candidate/remediation.log 2>&1 || true
+          cp package.json package-lock.json dependency-candidate/
+          git diff -- package.json package-lock.json > dependency-candidate/changes.diff
+          npm ci --ignore-scripts
+          npm audit --json > dependency-candidate/audit-after.json || true
+          npm audit --omit=dev --json > dependency-candidate/audit-production-after.json || true
+          node -e 'for(const f of ["audit-after.json","audit-production-after.json"]){const a=require("./dependency-candidate/"+f);if(a.error||!a.metadata)throw Error("invalid audit");console.log(f,JSON.stringify(a.metadata.vulnerabilities));}'
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: compatible-dependency-candidate
+          path: dependency-candidate/
+          retention-days: 3
+
   validate-summary:
     name: Validate build
     needs: validate
