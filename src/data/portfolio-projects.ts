@@ -517,6 +517,21 @@ const FISICA_ENRICHMENT: Record<Language, Partial<ProjectBook>> = {
   }
 };
 
+const PROJECT_EVIDENCE: Record<Language, Record<string, string>> = {
+  "es": {
+    "social-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/social-es.svg\" alt=\"Arquitectura de Social Hub. Calendario y borradores. Aprobación y preflight. Simulación de publicación. PostgreSQL · RLS. Publicación real deshabilitada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitectura de Social Hub · Publicación real deshabilitada</figcaption></figure>",
+    "performance-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/performance-es.svg\" alt=\"Arquitectura propuesta de Performance Hub. Next.js · interfaz inicial. Dominio · medición. Adaptadores previstos. PostgreSQL · Supabase previstos. Solo base inicial implementada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitectura propuesta de Performance Hub · Solo base inicial implementada</figcaption></figure>"
+  },
+  "en": {
+    "social-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/social-en.svg\" alt=\"Social Hub architecture. Calendar and drafts. Approval and preflight. Publishing simulation. PostgreSQL · RLS. Real publishing disabled\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Social Hub architecture · Real publishing disabled</figcaption></figure>",
+    "performance-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/performance-en.svg\" alt=\"Proposed Performance Hub architecture. Next.js · initial UI. Domain · measurement. Planned adapters. Planned PostgreSQL · Supabase. Only initial foundation implemented\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Proposed Performance Hub architecture · Only initial foundation implemented</figcaption></figure>"
+  },
+  "pt": {
+    "social-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/social-pt.svg\" alt=\"Arquitetura do Social Hub. Calendário e rascunhos. Aprovação e preflight. Simulação de publicação. PostgreSQL · RLS. Publicação real desativada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitetura do Social Hub · Publicação real desativada</figcaption></figure>",
+    "performance-hub": "<br><br><figure style=\"margin:0\"><img src=\"images/project-evidence/performance-pt.svg\" alt=\"Arquitetura proposta do Performance Hub. Next.js · interface inicial. Domínio · medição. Adaptadores previstos. PostgreSQL · Supabase previstos. Apenas base inicial implementada\" width=\"320\" height=\"220\" style=\"max-width:100%;height:auto\" loading=\"lazy\"><figcaption>Arquitetura proposta do Performance Hub · Apenas base inicial implementada</figcaption></figure>"
+  }
+};
+
 export function completeProjectsFor(baseProjects: ProjectBook[], lang: Language): ProjectBook[] {
   const enrichedBase = baseProjects.map((project) => {
     if (project.id !== 'fisica') return project;
@@ -527,5 +542,8 @@ export function completeProjectsFor(baseProjects: ProjectBook[], lang: Language)
     ? ADDITIONAL_PROJECTS_ES
     : ADDITIONAL_PROJECTS_ES.map((project) => ({ ...project, ...EXTRA_TRANSLATIONS[lang][project.id] }));
 
-  return [...enrichedBase, ...additions];
+  return [...enrichedBase, ...additions].map(project => {
+    const evidence = PROJECT_EVIDENCE[lang][project.id];
+    return evidence ? { ...project, sections: { ...project.sections, decisions: (project.sections.decisions ?? '') + evidence } } : project;
+  });
 }

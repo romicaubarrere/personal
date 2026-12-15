@@ -317,3 +317,7 @@ Se amplía el libro existente ES/EN/PT a partir del código de dos etapas del pr
 ### Diciembre de 2026 · ampliación del caso del portfolio
 
 Se incorpora al libro existente una síntesis de diseño, gestión, arquitectura, QA, SEO, automatización y métricas históricas fechadas. El PR #241 integró el catálogo ampliado con CI verde; la verificación de producción queda separada del merge. No se presentan métricas de tráfico no contrastadas.
+
+### Diciembre de 2026 · diagramas de evidencia
+
+Se agregan seis SVG locales, dos arquitecturas en tres idiomas, con texto alternativo y distinción explícita entre implementación y propuesta. No se publican capturas privadas no revisadas ni se duplican CTA. Se corrige una coincidencia textual del contrato editorial de habITar sin ocultar riesgos abiertos.
