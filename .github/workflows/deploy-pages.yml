@@ -42,6 +42,22 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      - name: Audit dependency tree
+        if: matrix.mode == 'legacy'
+        run: |
+          mkdir -p security-evidence
+          npm audit --json > security-evidence/npm-audit.json || audit_status=$?
+          npm audit --omit=dev --json > security-evidence/npm-audit-production.json || production_status=$?
+          node -e 'for(const f of ["npm-audit.json","npm-audit-production.json"]){const a=require("./security-evidence/"+f);if(a.error||!a.metadata)throw Error(JSON.stringify(a.error||"missing audit metadata"));console.log(f,JSON.stringify(a.metadata.vulnerabilities));for(const [n,v] of Object.entries(a.vulnerabilities||{}))console.log(n,v.severity,v.range,JSON.stringify(v.fixAvailable));}'
+      - name: Upload dependency audit
+        if: always() && matrix.mode == 'legacy'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: dependency-audit
+          path: security-evidence/
+          retention-days: 3
+          if-no-files-found: ignore
+
       - name: Build Astro site
         env:
           PUBLIC_BUILD_SHA: ${{ github.sha }}
