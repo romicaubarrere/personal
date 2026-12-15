@@ -309,3 +309,7 @@ El caso único se transforma en cuatro libros contiguos: multimedia (identificad
 ### Diciembre de 2026 · Juego mobile y regresión de catálogo
 
 Se amplía el libro existente en los tres idiomas con límites de autoridad, persistencia en emuladores, identidad, UX, analítica y gates de calidad. Se corrige el desplazamiento al encabezado en checkpoints y se dimensiona el presupuesto de la prueba de todos los lomos según el catálogo, sin eliminar verificaciones. CI y producción pendientes.
+
+### Diciembre de 2026 · habITar: arquitectura y privacidad
+
+Se amplía el libro existente ES/EN/PT a partir del código de dos etapas del proyecto y una revisión académica de privacidad. Se distingue la migración tecnológica de la infraestructura final no verificada y las medidas declaradas de una certificación. Se conservan las cifras históricas ya publicadas, sin agregar métricas no contrastadas ni divulgar documentos privados. Validación de CI y producción pendiente.
