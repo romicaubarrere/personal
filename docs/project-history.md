@@ -313,3 +313,7 @@ Se amplía el libro existente en los tres idiomas con límites de autoridad, per
 ### Diciembre de 2026 · habITar: arquitectura y privacidad
 
 Se amplía el libro existente ES/EN/PT a partir del código de dos etapas del proyecto y una revisión académica de privacidad. Se distingue la migración tecnológica de la infraestructura final no verificada y las medidas declaradas de una certificación. Se conservan las cifras históricas ya publicadas, sin agregar métricas no contrastadas ni divulgar documentos privados. Validación de CI y producción pendiente.
+
+### Diciembre de 2026 · ampliación del caso del portfolio
+
+Se incorpora al libro existente una síntesis de diseño, gestión, arquitectura, QA, SEO, automatización y métricas históricas fechadas. El PR #241 integró el catálogo ampliado con CI verde; la verificación de producción queda separada del merge. No se presentan métricas de tráfico no contrastadas.
