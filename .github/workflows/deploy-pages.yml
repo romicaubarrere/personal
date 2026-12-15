@@ -40,7 +40,7 @@ jobs:
         run: npm install --global --ignore-scripts npm@11.9.0 && test "$(npm --version)" = "11.9.0"
 
       - name: Install dependencies
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --engine-strict
 
       - name: Audit dependency tree
         if: matrix.mode == 'legacy'
@@ -57,6 +57,12 @@ jobs:
           path: security-evidence/
           retention-days: 3
           if-no-files-found: ignore
+
+      - name: Enforce zero known dependency vulnerabilities
+        if: matrix.mode == 'legacy'
+        run: |
+          npm audit --audit-level=low
+          npm audit --omit=dev --audit-level=low
 
       - name: Build Astro site
         env:
@@ -108,48 +114,6 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
-
-  dependency-candidate:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
-        with:
-          node-version: 22.24.0
-      - run: npm install --global --ignore-scripts npm@11.9.0
-      - name: Generate compatible candidate without force
-        run: |
-          mkdir -p dependency-candidate
-          git rev-parse HEAD > dependency-candidate/source-commit.txt
-          npm audit fix --package-lock-only --ignore-scripts --engine-strict > dependency-candidate/remediation.log 2>&1 || true
-          npm pkg set 'overrides.@astrojs/react.devalue=5.9.4' 'overrides.svgo.css-select=7.0.0' 'overrides.svgo.css-what=8.1.0'
-          npm install --package-lock-only --ignore-scripts --engine-strict
-          npm ls devalue css-select css-what svgo --package-lock-only > dependency-candidate/dependency-tree.txt 2>&1 || true
-          node -e 'const fs=require("fs");const b=fs.readFileSync("package.json").toString("base64");console.log("MANIFEST_BASE64:"+b);console.log("LOCKFILE_SHA256:"+require("crypto").createHash("sha256").update(fs.readFileSync("package-lock.json")).digest("hex"));'
-          for package in devalue @astrojs/react astro svgo css-select css-what; do
-            echo "Registry metadata for $package"
-            npm view "$package" version engines dependencies --json
-          done > dependency-candidate/registry-versions.jsonl
-          npm view devalue@5 version --json > dependency-candidate/devalue-5-versions.json
-          npm view svgo@4 version --json > dependency-candidate/svgo-4-versions.json
-          npm view css-select@6 version --json > dependency-candidate/css-select-6-versions.json
-          cp package.json package-lock.json dependency-candidate/
-          git diff -- package.json package-lock.json > dependency-candidate/changes.diff
-          npm ci --ignore-scripts --engine-strict
-          node -e 'const fs=require("fs");const b=fs.readFileSync("package-lock.json").toString("base64");for(let i=0;i<b.length;i+=3000)console.log("LOCKFILE_CHUNK:"+i+":"+b.slice(i,i+3000));'
-          npm audit --json > dependency-candidate/audit-after.json || true
-          npm audit --omit=dev --json > dependency-candidate/audit-production-after.json || true
-          node -e 'for(const f of ["audit-after.json","audit-production-after.json"]){const a=require("./dependency-candidate/"+f);if(a.error||!a.metadata)throw Error("invalid audit");console.log(f,JSON.stringify(a.metadata.vulnerabilities));}'
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        if: always()
-        with:
-          name: compatible-dependency-candidate
-          path: dependency-candidate/
-          retention-days: 3
 
   validate-summary:
     name: Validate build

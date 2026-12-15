@@ -25,5 +25,14 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1"
+  },
+  "overrides": {
+    "@astrojs/react": {
+      "devalue": "5.9.4"
+    },
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   }
 }
