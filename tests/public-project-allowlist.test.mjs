@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-const approvedIds = ['fisica','pmi','habitar','javamoment','monopoly-mobile','portfolio','bajamegas','neruda-digital','social-hub','performance-hub'].sort();
+const approvedIds = ['fisica','pmi','habitar','javamoment','monopoly-mobile','portfolio','bajamegas','bajamegas-pdf','bajamegas-ocr','bajamegas-audio','neruda-digital','social-hub','performance-hub'].sort();
 for (const route of ['index.html','en.html','pt.html']) {
   test(`Only approved public project cases in ${route}`, async () => {
     const source = await readFile(new URL('../dist/' + route, import.meta.url), 'utf8');

@@ -102,21 +102,82 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   },
 {
   id: 'bajamegas',
-  spineClass: "s5",
-  spineLabel: "Bajamegas",
-  ariaLabel: "Abrir proyecto: Bajamegas",
-  bands: 1,
-  tag: "Producto propio · web · 2026",
-  color: "#657249",
-  title: "Bajamegas",
-  subtitle: "archivos que se adaptan a lo que necesito",
-  summary: "Una caja de herramientas gratuita para comprimir videos, convertir documentos y preparar libros digitales, sin enviar los archivos a un servidor.",
-  sections: {
-    context: "Bajamegas nació para resolver tareas cotidianas con archivos sin depender de una suscripción ni de subir documentos a servicios externos.",
-    challenge: "Reunir herramientas útiles sin complicar la navegación, y procesar archivos grandes dentro de los límites de un navegador.",
-    role: "Es un proyecto propio de producto, diseño y desarrollo. Priorizo privacidad, utilidad y una interfaz que permita encontrar cada herramienta rápidamente.",
-    decisions: "Procesamiento local, sitio estático, OCR y transcripción en el navegador. Las bibliotecas y modelos externos requieren conexión. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>",
-    results: "El repositorio incluye compresión de video, conversión entre seis formatos, herramientas PDF y transcripción. Las pruebas documentan la conversión de un PDF de 1.201 páginas a un único EPUB y el reconocimiento de texto escaneado. La conversión prioriza texto y títulos, no la reproducción exacta del diseño."
+  "spineClass": "s5",
+  "bands": 1,
+  "color": "#657249",
+  "spineLabel": "Bajamegas",
+  "ariaLabel": "Abrir proyecto: Bajamegas · Multimedia",
+  "tag": "Colección Bajamegas · módulo",
+  "title": "Bajamegas · Multimedia",
+  "subtitle": "Compresión de video sin subir archivos",
+  "summary": "Bajamegas nació para resolver tareas cotidianas sin suscripciones ni cargas a servidores. Hoy es una suite de cuatro módulos.",
+  "sections": {
+    "context": "Bajamegas nació para resolver tareas cotidianas sin suscripciones ni cargas a servidores. Hoy es una suite de cuatro módulos.",
+    "challenge": "Resolver tareas intensivas dentro de los límites del navegador; las bibliotecas y modelos externos requieren conexión.",
+    "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
+    "decisions": "Compresión por tamaño objetivo aproximado y resolución. MP4 H.264/AAC si el navegador lo admite, WebM como alternativa. El procesamiento es local y requiere mantener la pestaña visible.",
+    "results": "Las pruebas documentadas cubren presupuesto de tamaño, orientación, resolución y entradas inválidas.",
+    "learnings": "Colección Bajamegas · módulo Multimedia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+  }
+},
+{
+  id: 'bajamegas-pdf',
+  "spineClass": "s2",
+  "bands": 1,
+  "color": "#8f4230",
+  "spineLabel": "PDF y documentos",
+  "ariaLabel": "Abrir proyecto: Bajamegas · PDF y documentos",
+  "tag": "Colección Bajamegas · módulo",
+  "title": "Bajamegas · PDF y documentos",
+  "subtitle": "Convertir y editar documentos localmente",
+  "summary": "Convertir PDF, EPUB sin DRM, MD, DOCX, TXT y HTML; unir, dividir, rotar, extraer, reordenar y comprimir PDF, además de convertir imágenes.",
+  "sections": {
+    "context": "Convertir PDF, EPUB sin DRM, MD, DOCX, TXT y HTML; unir, dividir, rotar, extraer, reordenar y comprimir PDF, además de convertir imágenes.",
+    "challenge": "Resolver tareas intensivas dentro de los límites del navegador; las bibliotecas y modelos externos requieren conexión.",
+    "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
+    "decisions": "PDF.js, PDF-lib, JSZip y pdfmake; PDF hasta 200 MiB para conversión. La conversión textual no conserva tablas, imágenes ni diseño exacto; rasterizar puede perder accesibilidad y firmas digitales.",
+    "results": "Las herramientas permiten organizar páginas y exportar documentos sin enviar los originales a servidores.",
+    "learnings": "Colección Bajamegas · módulo PDF y documentos. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+  }
+},
+{
+  id: 'bajamegas-ocr',
+  "spineClass": "s3",
+  "bands": 1,
+  "color": "#cf9a3f",
+  "spineLabel": "Libros y OCR",
+  "ariaLabel": "Abrir proyecto: Bajamegas · Libros y OCR",
+  "tag": "Colección Bajamegas · módulo",
+  "title": "Bajamegas · Libros y OCR",
+  "subtitle": "Preparar lecturas digitales",
+  "summary": "Convertir libros a EPUB para Kindle y consultar la guía Kobo; recuperar texto de escaneos.",
+  "sections": {
+    "context": "Convertir libros a EPUB para Kindle y consultar la guía Kobo; recuperar texto de escaneos.",
+    "challenge": "Resolver tareas intensivas dentro de los límites del navegador; las bibliotecas y modelos externos requieren conexión.",
+    "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
+    "decisions": "PDF.js y Tesseract.js en un worker reutilizado; procesamiento secuencial en tandas de 500 páginas, rotación, orden de lectura, progreso y cancelación.",
+    "results": "Se documentó la conversión de 1.201 páginas a un único EPUB. El OCR en español o inglés es aproximado; no sustituye una revisión editorial.",
+    "learnings": "Colección Bajamegas · módulo Libros y OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+  }
+},
+{
+  id: 'bajamegas-audio',
+  "spineClass": "s1",
+  "bands": 1,
+  "color": "#3c7549",
+  "spineLabel": "Audio e IA",
+  "ariaLabel": "Abrir proyecto: Bajamegas · Audio e IA",
+  "tag": "Colección Bajamegas · módulo",
+  "title": "Bajamegas · Audio e IA",
+  "subtitle": "Transcribir en el navegador",
+  "summary": "Transcribir audio o la pista de audio de un video sin enviar contenido a un servidor.",
+  "sections": {
+    "context": "Transcribir audio o la pista de audio de un video sin enviar contenido a un servidor.",
+    "challenge": "Resolver tareas intensivas dentro de los límites del navegador; las bibliotecas y modelos externos requieren conexión.",
+    "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
+    "decisions": "Whisper tiny multilingüe cuantizado, Transformers.js, Web Worker y WASM. Hasta 100 MB y 30 minutos; modelo descargado de Hugging Face.",
+    "results": "Edición de texto y segmentos, cancelación, exportación TXT/SRT/VTT. No identifica hablantes y los tiempos son aproximados.",
+    "learnings": "Colección Bajamegas · módulo Audio e IA. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
   }
 },
   {
@@ -170,17 +231,68 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "learnings": "Safe automation needs explicit exit criteria and reproducible evidence. Synthetic test data and separating simulation from real execution allow iteration without risking accounts or publications. <br><br><a href=\"https://rominacaubarrere.com/en.html#contacto\">Contact me to request a private demo.</a>"
   }
 },
-    bajamegas: {
-  ariaLabel: "Open project: Bajamegas",
-  tag: "Own product · web · 2026",
-  subtitle: "files that adapt to what I need",
-  summary: "A free toolkit to compress videos, convert documents and prepare digital books without uploading files to a server.",
-  sections: {
-    context: "Bajamegas began with everyday file tasks that should not require subscriptions or uploads to external services.",
-    challenge: "Bring useful tools together while keeping navigation simple and handling large files within browser limits.",
-    role: "My own product, design and development project, with privacy, usefulness and discoverability as priorities.",
-    decisions: "Local processing, static website, browser-based OCR and transcription. External libraries and models require an internet connection. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>",
-    results: "The repository includes video compression, conversion across six formats, PDF tools and transcription. Documented tests cover a 1,201-page PDF converted to a single EPUB and scanned text recognition. Conversion prioritizes text and headings rather than exact layout."
+    'bajamegas': {
+  "spineLabel": "Bajamegas",
+  "ariaLabel": "Open project: Bajamegas · Multimedia",
+  "tag": "Bajamegas collection · module",
+  "title": "Bajamegas · Multimedia",
+  "subtitle": "Compress video without uploading files",
+  "summary": "Bajamegas began with everyday file tasks without subscriptions or server uploads. It has evolved into a four-module toolkit.",
+  "sections": {
+    "context": "Bajamegas began with everyday file tasks without subscriptions or server uploads. It has evolved into a four-module toolkit.",
+    "challenge": "Handle intensive tasks within browser limits; external libraries and models require a connection.",
+    "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
+    "decisions": "Approximate target-size and resolution controls. MP4 H.264/AAC where supported, WebM otherwise. Local processing requires keeping the tab visible.",
+    "results": "Documented tests cover size budgets, orientation, resolution and invalid inputs.",
+    "learnings": "Bajamegas collection · module Multimedia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+  }
+},
+    'bajamegas-pdf': {
+  "spineLabel": "PDF and documents",
+  "ariaLabel": "Open project: Bajamegas · PDF and documents",
+  "tag": "Bajamegas collection · module",
+  "title": "Bajamegas · PDF and documents",
+  "subtitle": "Convert and edit documents locally",
+  "summary": "Convert PDF, DRM-free EPUB, MD, DOCX, TXT and HTML; merge, split, rotate, extract, reorder and compress PDFs, and convert images.",
+  "sections": {
+    "context": "Convert PDF, DRM-free EPUB, MD, DOCX, TXT and HTML; merge, split, rotate, extract, reorder and compress PDFs, and convert images.",
+    "challenge": "Handle intensive tasks within browser limits; external libraries and models require a connection.",
+    "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
+    "decisions": "PDF.js, PDF-lib, JSZip and pdfmake; PDF conversion supports up to 200 MiB. Text conversion does not preserve tables, images or exact layout; rasterization can lose accessibility and signatures.",
+    "results": "Tools organize pages and export documents without uploading originals.",
+    "learnings": "Bajamegas collection · module PDF and documents. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+  }
+},
+    'bajamegas-ocr': {
+  "spineLabel": "Books and OCR",
+  "ariaLabel": "Open project: Bajamegas · Books and OCR",
+  "tag": "Bajamegas collection · module",
+  "title": "Bajamegas · Books and OCR",
+  "subtitle": "Prepare digital reading material",
+  "summary": "Convert books to EPUB for Kindle, consult the Kobo guide and recover scanned text.",
+  "sections": {
+    "context": "Convert books to EPUB for Kindle, consult the Kobo guide and recover scanned text.",
+    "challenge": "Handle intensive tasks within browser limits; external libraries and models require a connection.",
+    "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
+    "decisions": "PDF.js and Tesseract.js with a reused worker; sequential batches of 500 pages, rotation, reading order, progress and cancellation.",
+    "results": "A 1,201-page PDF conversion to one EPUB is documented. Spanish or English OCR is approximate and does not replace editorial review.",
+    "learnings": "Bajamegas collection · module Books and OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+  }
+},
+    'bajamegas-audio': {
+  "spineLabel": "Audio and AI",
+  "ariaLabel": "Open project: Bajamegas · Audio and AI",
+  "tag": "Bajamegas collection · module",
+  "title": "Bajamegas · Audio and AI",
+  "subtitle": "Transcribe in the browser",
+  "summary": "Transcribe audio or a video's audio track without uploading content.",
+  "sections": {
+    "context": "Transcribe audio or a video's audio track without uploading content.",
+    "challenge": "Handle intensive tasks within browser limits; external libraries and models require a connection.",
+    "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
+    "decisions": "Quantized multilingual Whisper tiny, Transformers.js, Web Worker and WASM. Up to 100 MB and 30 minutes; model downloaded from Hugging Face.",
+    "results": "Text and segment editing, cancellation and TXT/SRT/VTT exports. No speaker identification; timestamps are approximate.",
+    "learnings": "Bajamegas collection · module Audio and AI. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
   }
 },
     javamoment: {
@@ -259,17 +371,68 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "learnings": "Automação segura precisa de critérios de saída explícitos e evidências reproduzíveis. Testes com dados sintéticos e a separação entre simulação e execução real permitem iterar sem colocar contas ou publicações em risco. <br><br><a href=\"https://rominacaubarrere.com/pt.html#contacto\">Entre em contato para solicitar uma demonstração privada.</a>"
   }
 },
-    bajamegas: {
-  ariaLabel: "Abrir projeto: Bajamegas",
-  tag: "Produto próprio · web · 2026",
-  subtitle: "arquivos que se adaptam ao que preciso",
-  summary: "Uma caixa de ferramentas gratuita para comprimir vídeos, converter documentos e preparar livros digitais sem enviar arquivos a um servidor.",
-  sections: {
-    context: "Bajamegas nasceu para resolver tarefas cotidianas com arquivos sem depender de assinaturas ou envios a serviços externos.",
-    challenge: "Reunir ferramentas úteis com navegação simples e processar arquivos grandes dentro dos limites do navegador.",
-    role: "Projeto próprio de produto, design e desenvolvimento. Priorizo privacidade, utilidade e facilidade de encontrar cada ferramenta.",
-    decisions: "Processamento local, site estático, OCR e transcrição no navegador. Bibliotecas e modelos externos exigem conexão. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>",
-    results: "O repositório inclui compressão de vídeo, conversão entre seis formatos, ferramentas PDF e transcrição. Os testes documentam um PDF de 1.201 páginas convertido em um único EPUB e o reconhecimento de texto digitalizado. A conversão prioriza texto e títulos, não o layout exato."
+    'bajamegas': {
+  "spineLabel": "Bajamegas",
+  "ariaLabel": "Abrir proyecto: Bajamegas · Multimídia",
+  "tag": "Coleção Bajamegas · módulo",
+  "title": "Bajamegas · Multimídia",
+  "subtitle": "Comprimir vídeos sem enviar arquivos",
+  "summary": "Bajamegas nasceu para tarefas cotidianas sem assinaturas ou uploads. Evoluiu para uma suíte de quatro módulos.",
+  "sections": {
+    "context": "Bajamegas nasceu para tarefas cotidianas sem assinaturas ou uploads. Evoluiu para uma suíte de quatro módulos.",
+    "challenge": "Resolver tarefas intensivas dentro dos limites do navegador; bibliotecas e modelos externos exigem conexão.",
+    "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
+    "decisions": "Controle de tamanho aproximado e resolução. MP4 H.264/AAC quando suportado, WebM como alternativa. Processamento local com a aba visível.",
+    "results": "Testes documentados cobrem orçamento de tamanho, orientação, resolução e entradas inválidas.",
+    "learnings": "Coleção Bajamegas · módulo Multimídia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+  }
+},
+    'bajamegas-pdf': {
+  "spineLabel": "PDF e documentos",
+  "ariaLabel": "Abrir proyecto: Bajamegas · PDF e documentos",
+  "tag": "Coleção Bajamegas · módulo",
+  "title": "Bajamegas · PDF e documentos",
+  "subtitle": "Converter e editar documentos localmente",
+  "summary": "Converter PDF, EPUB sem DRM, MD, DOCX, TXT e HTML; unir, dividir, girar, extrair, reordenar e comprimir PDF, além de converter imagens.",
+  "sections": {
+    "context": "Converter PDF, EPUB sem DRM, MD, DOCX, TXT e HTML; unir, dividir, girar, extrair, reordenar e comprimir PDF, além de converter imagens.",
+    "challenge": "Resolver tarefas intensivas dentro dos limites do navegador; bibliotecas e modelos externos exigem conexão.",
+    "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
+    "decisions": "PDF.js, PDF-lib, JSZip e pdfmake; PDF até 200 MiB para conversão. Conversão textual não preserva tabelas, imagens ou layout exato; rasterização pode perder acessibilidade e assinaturas.",
+    "results": "As ferramentas organizam páginas e exportam documentos sem enviar os originais.",
+    "learnings": "Coleção Bajamegas · módulo PDF e documentos. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+  }
+},
+    'bajamegas-ocr': {
+  "spineLabel": "Livros e OCR",
+  "ariaLabel": "Abrir proyecto: Bajamegas · Livros e OCR",
+  "tag": "Coleção Bajamegas · módulo",
+  "title": "Bajamegas · Livros e OCR",
+  "subtitle": "Preparar leituras digitais",
+  "summary": "Converter livros para EPUB para Kindle, consultar o guia Kobo e recuperar texto digitalizado.",
+  "sections": {
+    "context": "Converter livros para EPUB para Kindle, consultar o guia Kobo e recuperar texto digitalizado.",
+    "challenge": "Resolver tarefas intensivas dentro dos limites do navegador; bibliotecas e modelos externos exigem conexão.",
+    "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
+    "decisions": "PDF.js e Tesseract.js com worker reutilizado; lotes sequenciais de 500 páginas, rotação, ordem de leitura, progresso e cancelamento.",
+    "results": "Conversão documentada de 1.201 páginas em um EPUB. OCR em espanhol ou inglês é aproximado e não substitui revisão editorial.",
+    "learnings": "Coleção Bajamegas · módulo Livros e OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+  }
+},
+    'bajamegas-audio': {
+  "spineLabel": "Áudio e IA",
+  "ariaLabel": "Abrir proyecto: Bajamegas · Áudio e IA",
+  "tag": "Coleção Bajamegas · módulo",
+  "title": "Bajamegas · Áudio e IA",
+  "subtitle": "Transcrever no navegador",
+  "summary": "Transcrever áudio ou a faixa de áudio de um vídeo sem enviar conteúdo.",
+  "sections": {
+    "context": "Transcrever áudio ou a faixa de áudio de um vídeo sem enviar conteúdo.",
+    "challenge": "Resolver tarefas intensivas dentro dos limites do navegador; bibliotecas e modelos externos exigem conexão.",
+    "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
+    "decisions": "Whisper tiny multilíngue quantizado, Transformers.js, Web Worker e WASM. Até 100 MB e 30 minutos; modelo baixado do Hugging Face.",
+    "results": "Edição de texto e segmentos, cancelamento e exportação TXT/SRT/VTT. Não identifica falantes e os tempos são aproximados.",
+    "learnings": "Coleção Bajamegas · módulo Áudio e IA. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
   }
 },
     javamoment: {

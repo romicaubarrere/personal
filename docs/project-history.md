@@ -301,3 +301,7 @@ Se prepara la incorporación de Social Hub como caso de producto en ES/EN/PT, re
 ### Diciembre de 2026 · Performance Hub
 
 Se incorpora el caso de una herramienta personal de desarrollo profesional en fase inicial, separando la arquitectura propuesta de las funciones de medición implementadas y las validaciones pendientes. Se mantiene el acceso por contacto para futuras demos con datos ficticios y no se publica información laboral.
+
+### Diciembre de 2026 · Bajamegas como colección
+
+El caso único se transforma en cuatro libros contiguos: multimedia (identificador histórico conservado), PDF y documentos, libros digitales y OCR, audio e IA. Se reutiliza el estante y se documentan límites del procesamiento local sin presentar módulos como productos independientes. Validación de CI y producción pendiente.
