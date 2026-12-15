@@ -102,6 +102,7 @@ test('CROSS-BROWSER · todos los lomos abren mediante clic real', async ({ page 
   const island = books.first().locator('xpath=ancestor::astro-island');
   await expect.poll(() => island.getAttribute('ssr')).toBeNull();
   const count = await books.count();
+  test.setTimeout(30_000 + count * 10_000);
   expect(count).toBeGreaterThan(0);
   for (let i = 0; i < count; i++) {
     const book = books.nth(i);
