@@ -126,6 +126,13 @@ jobs:
           mkdir -p dependency-candidate
           git rev-parse HEAD > dependency-candidate/source-commit.txt
           npm audit fix --package-lock-only --ignore-scripts --engine-strict > dependency-candidate/remediation.log 2>&1 || true
+          for package in devalue @astrojs/react astro svgo css-select css-what; do
+            echo "Registry metadata for $package"
+            npm view "$package" version engines dependencies --json
+          done > dependency-candidate/registry-versions.jsonl
+          npm view devalue@5 version --json > dependency-candidate/devalue-5-versions.json
+          npm view svgo@4 version --json > dependency-candidate/svgo-4-versions.json
+          npm view css-select@6 version --json > dependency-candidate/css-select-6-versions.json
           cp package.json package-lock.json dependency-candidate/
           git diff -- package.json package-lock.json > dependency-candidate/changes.diff
           npm ci --ignore-scripts --engine-strict
