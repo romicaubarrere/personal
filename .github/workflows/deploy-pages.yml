@@ -126,6 +126,10 @@ jobs:
           mkdir -p dependency-candidate
           git rev-parse HEAD > dependency-candidate/source-commit.txt
           npm audit fix --package-lock-only --ignore-scripts --engine-strict > dependency-candidate/remediation.log 2>&1 || true
+          npm pkg set 'overrides.@astrojs/react.devalue=5.9.4' 'overrides.svgo.css-select=7.0.0' 'overrides.svgo.css-what=8.1.0'
+          npm install --package-lock-only --ignore-scripts --engine-strict
+          npm ls devalue css-select css-what svgo --package-lock-only > dependency-candidate/dependency-tree.txt 2>&1 || true
+          node -e 'const fs=require("fs");const b=fs.readFileSync("package.json").toString("base64");console.log("MANIFEST_BASE64:"+b);console.log("LOCKFILE_SHA256:"+require("crypto").createHash("sha256").update(fs.readFileSync("package-lock.json")).digest("hex"));'
           for package in devalue @astrojs/react astro svgo css-select css-what; do
             echo "Registry metadata for $package"
             npm view "$package" version engines dependencies --json
