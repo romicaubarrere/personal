@@ -5,7 +5,7 @@
 
 ## Entorno reproducible
 
-El proyecto fija Node.js `22.19.0` y npm `11.9.0` en `package.json`, `.nvmrc` y
+El proyecto fija Node.js `22.24.0` y npm `11.9.0` en `package.json`, `.nvmrc` y
 los workflows de entrega. CI activa explícitamente esa versión de npm antes de
 instalar dependencias.
 
@@ -40,3 +40,7 @@ pipeline completo valide el cambio. WEB-131 automatiza la propuesta de esas
 actualizaciones; no automatiza su integración. La frecuencia, agrupación y
 política de revisión están en
 [`dependency-updates.md`](dependency-updates.md).
+
+## Remediación de seguridad
+
+Node 22.24.0 LTS se fija en la rama de revisión. Los candidatos de actualización deben superar `npm ci --ignore-scripts --engine-strict` y auditorías antes y después; no se utiliza `--force`. La compatibilidad del árbol existente se mantiene separada hasta aceptar el nuevo lockfile.
