@@ -337,3 +337,7 @@ Se corrige el fin del rol UKG a diciembre de 2025 en los tres idiomas y se regis
 ### Diciembre de 2026 · PF-QA, regresiones de formación y prensa
 
 CI 49617901356 detectó cuatro fallos de contratos de catálogo: dos conteos de formación (6 frente a 8) y dos conteos de eventos (5 frente a 9 por reutilización de clase visual). Se conserva la estética, se distingue semánticamente prensa de eventos y se verifica la paridad de cuatro secciones. Se añade al smoke de producción la comprobación HTTP, MIME, título y descripción de los seis SVG locales. No se relajan presupuestos de performance ni controles de seguridad. Pendiente CI del nuevo commit y producción; pruebas manuales y controles documentales siguen abiertos.
+
+### Diciembre de 2026 · estabilización PF-CRED
+
+CI 49618278853 pasó los contratos compilados pero falló en el selector E2E de credenciales EN/PT: el componente localizado utiliza article.project-sheet y ES utiliza article.extra-note. Se corrige el selector por idioma, conservando comprobación de unicidad, tipo de asistencia, horas y estado. No se elimina cobertura ni se cambian datos. Pendiente nuevo CI y producción.
