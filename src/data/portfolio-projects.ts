@@ -32,13 +32,13 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     color: '#cf9a3f',
     title: 'Juego mobile de tablero uruguayo',
     subtitle: 'producto, reglas, UX y arquitectura avanzando en paralelo',
-    summary: 'Proyecto personal en desarrollo: un juego mobile multijugador construido con Flutter/Dart y una arquitectura que separa dominio, contratos y backend.',
+    summary: 'Proyecto personal en pausa: un juego mobile multijugador construido con Flutter/Dart y una arquitectura que separa dominio, contratos y backend.',
     sections: {
       context: 'Después de terminar la carrera empecé a construir un juego mobile de tablero con identidad uruguaya. Lo estoy tratando como un producto completo: research, alcance, reglas, UX/UI, arquitectura, QA, riesgos, métricas y documentación.',
       challenge: 'Un juego de reglas conocidas parece simple hasta que hay que convertir cada excepción en un contrato determinista, resolver multiplayer, reconexión, persistencia y mantener la experiencia entendible en una pantalla chica.',
       role: 'Es un proyecto propio. Llevo producto y coordinación cross-stream y trabajo también sobre diseño, QA governance, documentación y DevOps, mientras separo explícitamente ownership de Engine, UX y Backend para evitar mezclar decisiones.',
       decisions: 'El repositorio usa un cliente Flutter, un dominio de gameplay puro en Dart, contratos canónicos separados y un boundary de backend independiente del transporte. El nombre de desarrollo no está codificado en los paquetes para conservar la posibilidad de rebranding antes de una distribución externa.<br><br><a href="https://github.com/romicaubarrere/monopoly-mobile" target="_blank" rel="noopener noreferrer">Ver repositorio público ↗</a>',
-      results: 'El proyecto está en desarrollo activo. Ya tiene workspace técnico, gates de Foundation y una separación explícita entre cliente, reglas de dominio, contratos y composición del backend; no lo presento como un producto terminado.'
+      results: 'El proyecto está en pausa, con intención de retomarlo. Ya tiene workspace técnico, gates de Foundation y una separación explícita entre cliente, reglas de dominio, contratos y composición del backend; no lo presento como un producto terminado.'
     }
   },
   {
@@ -63,16 +63,16 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
 {
   id: 'bajamegas',
   spineClass: "s5",
-  spineLabel: "Bajamegas",
-  ariaLabel: "Abrir proyecto: Bajamegas",
+  spineLabel: "Cajito",
+  ariaLabel: "Abrir proyecto: Cajito",
   bands: 1,
   tag: "Producto propio · web · 2026",
   color: "#657249",
-  title: "Bajamegas",
+  title: "Cajito",
   subtitle: "archivos que se adaptan a lo que necesito",
-  summary: "Una caja de herramientas gratuita para comprimir videos, convertir documentos y preparar libros digitales, sin enviar los archivos a un servidor.",
+  summary: "Una caja de herramientas gratuita para comprimir videos, convertir documentos y preparar libros digitales, con procesamiento local y servicios externos identificados por separado.",
   sections: {
-    context: "Bajamegas nació para resolver tareas cotidianas con archivos sin depender de una suscripción ni de subir documentos a servicios externos.",
+    context: "Cajito (antes Bajamegas) nació para resolver tareas cotidianas con archivos sin depender de una suscripción ni de subir documentos a servicios externos.",
     challenge: "Reunir herramientas útiles sin complicar la navegación, y procesar archivos grandes dentro de los límites de un navegador.",
     role: "Es un proyecto propio de producto, diseño y desarrollo. Priorizo privacidad, utilidad y una interfaz que permita encontrar cada herramienta rápidamente.",
     decisions: "Procesamiento local, sitio estático, OCR y transcripción en el navegador. Las bibliotecas y modelos externos requieren conexión. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>",
@@ -103,12 +103,12 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
 const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook>>> = {
   en: {
     bajamegas: {
-  ariaLabel: "Open project: Bajamegas",
+  ariaLabel: "Open project: Cajito",
   tag: "Own product · web · 2026",
   subtitle: "files that adapt to what I need",
-  summary: "A free toolkit to compress videos, convert documents and prepare digital books without uploading files to a server.",
+  summary: "A free toolkit to compress videos, convert documents and prepare digital books with local processing and separately identified external services.",
   sections: {
-    context: "Bajamegas began with everyday file tasks that should not require subscriptions or uploads to external services.",
+    context: "Cajito (formerly Bajamegas) began with everyday file tasks that should not require subscriptions or uploads to external services.",
     challenge: "Bring useful tools together while keeping navigation simple and handling large files within browser limits.",
     role: "My own product, design and development project, with privacy, usefulness and discoverability as priorities.",
     decisions: "Local processing, static website, browser-based OCR and transcription. External libraries and models require an internet connection. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>",
@@ -129,13 +129,13 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     'monopoly-mobile': {
       spineLabel: 'Mobile game', ariaLabel: 'Open project: multiplayer mobile board game', tag: 'Own product · mobile · 2026',
       title: 'Uruguayan mobile board game', subtitle: 'product, rules, UX and architecture moving in parallel',
-      summary: 'Personal project in active development: a multiplayer mobile game built with Flutter/Dart and an architecture separating domain, canonical contracts and backend.',
+      summary: 'Personal project on hold: a multiplayer mobile game built with Flutter/Dart and an architecture separating domain, canonical contracts and backend.',
       sections: {
         context: 'After finishing my degree I started building a mobile board game with a Uruguayan identity. I am treating it as a complete product: research, scope, rules, UX/UI, architecture, QA, risks, metrics and documentation.',
         challenge: 'A familiar ruleset looks simple until every exception must become a deterministic contract, multiplayer and reconnection need to work, state must persist and the experience still has to make sense on a small screen.',
         role: 'It is my own project. I own product and cross-stream coordination and also work on design, QA governance, documentation and DevOps, while keeping explicit ownership boundaries for Engine, UX and Backend.',
         decisions: 'The repository uses a Flutter client, a pure-Dart gameplay domain, separate canonical contracts and a transport-neutral backend boundary. The development product name is not encoded in package identifiers so rebranding remains possible before external distribution.<br><br><a href="https://github.com/romicaubarrere/monopoly-mobile" target="_blank" rel="noopener noreferrer">View public repository ↗</a>',
-        results: 'The project is under active development. It already has a technical workspace, Foundation gates and explicit separation between client, domain rules, contracts and backend composition; I do not present it as a finished product.'
+        results: 'The project is on hold, with plans to resume. It already has a technical workspace, Foundation gates and explicit separation between client, domain rules, contracts and backend composition; I do not present it as a finished product.'
       }
     },
     portfolio: {
@@ -164,12 +164,12 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
   },
   pt: {
     bajamegas: {
-  ariaLabel: "Abrir projeto: Bajamegas",
+  ariaLabel: "Abrir projeto: Cajito",
   tag: "Produto próprio · web · 2026",
   subtitle: "arquivos que se adaptam ao que preciso",
   summary: "Uma caixa de ferramentas gratuita para comprimir vídeos, converter documentos e preparar livros digitais sem enviar arquivos a um servidor.",
   sections: {
-    context: "Bajamegas nasceu para resolver tarefas cotidianas com arquivos sem depender de assinaturas ou envios a serviços externos.",
+    context: "Cajito (antes Bajamegas) nasceu para resolver tarefas cotidianas com arquivos sem depender de assinaturas ou envios a serviços externos.",
     challenge: "Reunir ferramentas úteis com navegação simples e processar arquivos grandes dentro dos limites do navegador.",
     role: "Projeto próprio de produto, design e desenvolvimento. Priorizo privacidade, utilidade e facilidade de encontrar cada ferramenta.",
     decisions: "Processamento local, site estático, OCR e transcrição no navegador. Bibliotecas e modelos externos exigem conexão. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>",
@@ -190,13 +190,13 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     'monopoly-mobile': {
       spineLabel: 'Jogo mobile', ariaLabel: 'Abrir projeto: jogo mobile multiplayer', tag: 'Produto próprio · mobile · 2026', title: 'Jogo mobile de tabuleiro uruguaio',
       subtitle: 'produto, regras, UX e arquitetura avançando em paralelo',
-      summary: 'Projeto pessoal em desenvolvimento: um jogo mobile multiplayer em Flutter/Dart com arquitetura que separa domínio, contratos canônicos e backend.',
+      summary: 'Projeto pessoal em pausa: um jogo mobile multiplayer em Flutter/Dart com arquitetura que separa domínio, contratos canônicos e backend.',
       sections: {
         context: 'Depois de terminar a graduação comecei a construir um jogo mobile de tabuleiro com identidade uruguaia. Estou tratando o trabalho como produto completo: pesquisa, escopo, regras, UX/UI, arquitetura, QA, riscos, métricas e documentação.',
         challenge: 'Um conjunto de regras conhecido parece simples até que cada exceção precisa virar um contrato determinístico, multiplayer e reconexão precisam funcionar, o estado precisa persistir e a experiência ainda deve ser clara em uma tela pequena.',
         role: 'É um projeto próprio. Sou responsável por produto e coordenação cross-stream e também trabalho em design, governança de QA, documentação e DevOps, mantendo ownership explícito de Engine, UX e Backend.',
         decisions: 'O repositório usa cliente Flutter, domínio de gameplay puro em Dart, contratos canônicos separados e um boundary de backend independente de transporte. O nome de desenvolvimento não está nos identificadores dos pacotes para manter a possibilidade de rebranding.<br><br><a href="https://github.com/romicaubarrere/monopoly-mobile" target="_blank" rel="noopener noreferrer">Ver repositório público ↗</a>',
-        results: 'O projeto está em desenvolvimento ativo. Já conta com workspace técnico, gates de Foundation e separação explícita entre cliente, regras de domínio, contratos e composição do backend; não o apresento como produto finalizado.'
+        results: 'O projeto está em pausa, com intenção de retomá-lo. Já conta com workspace técnico, gates de Foundation e separação explícita entre cliente, regras de domínio, contratos e composição do backend; não o apresento como produto finalizado.'
       }
     },
     portfolio: {
