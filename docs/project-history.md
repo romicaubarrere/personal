@@ -321,3 +321,7 @@ Se incorpora al libro existente una síntesis de diseño, gestión, arquitectura
 ### Diciembre de 2026 · diagramas de evidencia
 
 Se agregan seis SVG locales, dos arquitecturas en tres idiomas, con texto alternativo y distinción explícita entre implementación y propuesta. No se publican capturas privadas no revisadas ni se duplican CTA. Se corrige una coincidencia textual del contrato editorial de habITar sin ocultar riesgos abiertos.
+
+### Diciembre de 2026 · formación y evidencia accesible
+
+Se amplía la formación complementaria en ES/EN/PT con dos constancias de participación contrastadas, sin confundir asistencia con certificación profesional. La prueba de diagramas exige carga real de SVG del mismo origen, dimensiones y tipo MIME. Se mantienen los controles pendientes de LinkedIn, capturas sanitizadas y documentación original de habITar.
