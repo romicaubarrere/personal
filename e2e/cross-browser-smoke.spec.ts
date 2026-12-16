@@ -87,7 +87,16 @@ test('CROSS-BROWSER · la portada destaca el cuaderno y separa idiomas de navega
     const viewport = page.viewportSize();
     expect(bounds).not.toBeNull();
     expect(viewport).not.toBeNull();
-    expect(bounds!.y).toBeGreaterThan(viewport!.height / 2);
+    const position = await languages.evaluate(el => getComputedStyle(el).position);
+    if (position === "fixed") expect(bounds!.y).toBeGreaterThan(viewport!.height / 2);
+    else {
+      expect(position).toBe("relative");
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport!.width);
+      const hero = await page.locator(".hero").boundingBox();
+      expect(hero).not.toBeNull();
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(hero!.y + 1);
+    }
     const nav = page.locator('#primary-nav');
     if (await nav.isVisible()) {
       const n = await nav.boundingBox();
