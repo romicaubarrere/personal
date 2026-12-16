@@ -3,12 +3,12 @@ import { test, expect } from '@playwright/test';
 for (const lang of ['es','en','pt'] as const) {
  test(`Verified credential statuses · ${lang}`, async ({page}) => {
    await page.goto(sitePath('') + (lang === 'es' ? '' : lang + '/') + 'formacion.html');
-   const section=page.locator(lang==='es'?'#complementaria':'#additional');
+   const section=page.locator('#complementaria');
    await expect(section).toContainText('Product HUB');
-   const attendance = section.locator(lang==='es'?'article.extra-note':'article.project-sheet').filter({hasText:'IT Builders Live 2026'});
+   const attendance = section.locator('article.extra-note').filter({hasText:'IT Builders Live 2026'});
    await expect(attendance).toHaveCount(1);
    await expect(attendance).toContainText(/Asistencia verificada|Verified attendance|Presença verificada/);
-   const seminar = section.locator(lang==='es'?'article.extra-note':'article.project-sheet').filter({hasText:/Ciencia, tecnología y género|Science, technology and gender|Ciência, tecnologia e gênero/});
+   const seminar = section.locator('article.extra-note').filter({hasText:/Ciencia, tecnología y género|Science, technology and gender|Ciência, tecnologia e gênero/});
    await expect(seminar).toHaveCount(1);
    await expect(seminar).toContainText(/14 horas|14-hour/);
    await expect(section).toContainText('Santander Open Academy');
@@ -21,7 +21,7 @@ for (const lang of ['es','en','pt'] as const) {
 for (const lang of ['es','en','pt'] as const) {
   test(`UKG end date and mentoring status · ${lang}`, async ({page}) => {
     await page.goto(sitePath('')+(lang==='es'?'':lang+'/')+'formacion.html');
-    await expect(page.locator('body')).toContainText(/octubre 2024 · diciembre 2025|Oct 2024 · Dec 2025|out 2024 · dez 2025/);
+    await expect(page.locator('body')).toContainText(/octubre 2024 · diciembre 2025|October 2024 · December 2025|outubro 2024 · dezembro 2025/);
     await expect(page.locator('body')).toContainText(/Ciclo completado|Cycle completed|Ciclo concluído/i);
   });
 }
