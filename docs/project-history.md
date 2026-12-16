@@ -355,3 +355,7 @@ Reconciliación con main b936b19: se conservan los cambios del PR #220, incluyen
 ### Diciembre de 2026 · regresión Landing
 
 CI 49791191254 detectó presupuesto CSS, ruta antigua y dos contratos de posición inferior. Se localiza el estilo de la indicación en Hero, se compacta la regla móvil del selector, se conserva el límite de 110 KiB, se actualiza la ruta exacta y se mantienen los controles de visibilidad, tamaño y no superposición en Chromium/WebKit. Se reconcilia con main 45fbf11 (Formación publicada). Pendiente medición CI y producción.
+
+### Diciembre de 2026 · selector compartido y presupuesto CSS
+
+En #240 se elimina el posicionamiento flotante del selector de Formación y Cómo trabajo, asignándole espacio en el flujo antes del encabezado. Se simplifica el CSS compartido de 1728 a 1415 caracteres fuente (no equivale a tamaño compilado) y se usa alcance global para evitar expansión de selectores scoped. Se añade diagnóstico de bytes por bundle en la prueba existente, manteniendo 112640 bytes como límite. Regresión ES/EN/PT a 320/390/1280 px. CI 49830453580: transition y custom-domain verdes; legacy falla por CSS. Pendiente nueva medición compilada y producción.

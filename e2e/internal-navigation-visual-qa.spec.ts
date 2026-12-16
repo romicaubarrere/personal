@@ -27,3 +27,24 @@ for (const lang of ['es','en','pt'] as const) {
     });
   }
 }
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`language switcher occupies its own space · ${lang}`, async ({page})=>{
+    for(const width of [320,390,1280]) {
+      await page.setViewportSize({width,height:844});
+      for(const route of ['como-trabajo.html','formacion.html']) {
+        await page.goto(sitePath('')+(lang==='es'?'':lang+'/')+route);
+        const selector=page.locator('.language-switcher');
+        await expect(selector).toHaveCSS('position','relative');
+        const a=await selector.boundingBox();
+        const b=await page.locator(route==='formacion.html'?'.academic-hero':'.work-page-hero').boundingBox();
+        expect(a&&b).toBeTruthy();
+        expect(a!.y+a!.height).toBeLessThanOrEqual(b!.y);
+        await expect(selector.locator('a')).toHaveCount(3);
+        for(const link of await selector.locator('a').all()){
+          const box=await link.boundingBox();expect(box!.width).toBeGreaterThanOrEqual(44);expect(box!.height).toBeGreaterThanOrEqual(44);
+        }
+      }
+    }
+  });
+}
