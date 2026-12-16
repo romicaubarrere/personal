@@ -663,3 +663,14 @@
   :where(a,button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--cream);outline-offset:2px;box-shadow:0 0 0 5px var(--ink);}
 
 
+
+/* Mobile reading: preserve paper texture and keep navigation outside text. */
+@media(max-width:720px){
+  .bookframe{width:min(calc(100vw - 56px),390px);}
+  .pgc{padding:22px 26px;}
+  .pgc .pbody{font-size:clamp(16px,4.3vw,18px);line-height:1.65;overflow-wrap:anywhere;}
+  .pgc .kbig{font-size:17px;line-height:1.45;}
+  .pgc .pfoot{flex-shrink:0;}
+  .bm-nav.prev{left:-24px;}
+  .bm-nav.next{right:-24px;}
+}
