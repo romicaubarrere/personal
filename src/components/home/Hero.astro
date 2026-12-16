@@ -70,7 +70,7 @@ const heroMessage = {
       </div>
     </div>
 
-    <div class="scrollhint">{copy.scroll}<span>&darr;</span></div>
+    <div class="scrollhint" style="--hint-ink:#30251b;--hint-paper:#faf3e4">{copy.scroll}<span>&darr;</span></div>
   </header>
 
 <style is:global>
@@ -83,6 +83,7 @@ const heroMessage = {
   .hero-actions .hero-link.primary:is(:hover,:focus-visible){box-shadow:0 8px 0 rgba(0,0,0,.26),inset 0 0 0 1px rgba(36,31,24,.12)}
   .hero-actions .hero-link:is(:hover,:focus-visible)::after{width:31px;transform:rotate(6deg) translateX(2px)}
   .hero-actions .hero-link:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  @media(max-width:900px){.scrollhint{position:relative;left:auto;bottom:auto;transform:none;opacity:1;color:var(--hint-ink);background:var(--hint-paper);border-radius:7px;width:max-content;margin:24px auto 0;padding:8px 14px}.scrollhint span{animation:none}}
   @media(max-width:520px){.hero-actions{gap:10px}.hero-actions .hero-link{min-width:132px}}
   @media(prefers-reduced-motion:reduce){.hero-actions .hero-link,.hero-actions .hero-link::after{transition:none}.hero-actions .hero-link:is(:hover,:focus-visible),.hero-actions .hero-link.primary:is(:hover,:focus-visible){transform:none}.hero-actions .hero-link:is(:hover,:focus-visible)::after{width:20px;transform:rotate(18deg)}}
 </style>

@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, (route) => route.abort());
 });
 
-test('AUDIT-UI-001 · selector inferior con banderas no tapa controles del menú', async ({ page }) => {
+test('AUDIT-UI-001 · selector con banderas no tapa controles del menú', async ({ page }) => {
   await page.goto(sitePath(''));
   const switcher = page.locator('.language-switcher');
   await expect(switcher).toBeVisible();
@@ -26,7 +26,9 @@ test('AUDIT-UI-001 · selector inferior con banderas no tapa controles del menú
   });
 
   await expect(switcher.locator('.language-flag')).toHaveCount(3);
-  expect(styles.top).toBeGreaterThan(styles.viewportHeight / 2);
+  if (styles.viewportWidth <= 760) expect(styles.top).toBeLessThan(64);
+  else expect(styles.top).toBeGreaterThan(styles.viewportHeight / 2);
+  expect(styles.top).toBeGreaterThanOrEqual(0);
   expect(styles.bottom).toBeLessThanOrEqual(styles.viewportHeight);
   expect(styles.width).toBeLessThan(styles.viewportWidth);
   expect(styles.direction).toBe('row');

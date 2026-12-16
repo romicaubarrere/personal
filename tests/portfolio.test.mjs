@@ -400,7 +400,7 @@ test('WEB-141 conserva el export de lectura sin publicar el bloque actual en por
 test('la experiencia profesional es cronológica, verificable y separa la mentoría', () => {
   const section = formationHtml.match(/<section\b[^>]*class="experience"[^>]*id="experiencia"[^>]*>([\s\S]*?)<\/section>/i);
   assert.ok(section, 'No se encontró la sección Experiencia');
-  assert.match(section[1], /<ol class="experience-list" aria-label="Experiencia laboral en orden cronol&oacute;gico inverso">/);
+  assert.match(section[1], /<ol class="experience-list" aria-label="Experiencia laboral en orden cronol(?:ó|&oacute;)gico inverso">/);
 
   const jobs = section[1].match(/<article class="job-card reveal"/g) ?? [];
   assert.equal(jobs.length, 4);
@@ -676,7 +676,7 @@ test('WEB-053 no publica instrucciones ni contenido de muestra', () => {
     assert.doesNotMatch(source, /tu foto ac[aá]|tu proyecto|tu romantasy|lo cambi[aá]s cuando quieras/i);
     assert.doesNotMatch(source, /Cont[aá] qu[eé]|Qu[eé] hiciste vos|Sumamos el resto|Otro proyecto, otra historia/i);
   }
-  assert.match(html, /class="portrait-photo"[^>]*src="\/personal\/images\/romi-portrait\.webp"[^>]*alt="Retrato profesional de Romina Caubarrere"/);
+  assert.match(html, /class="portrait-photo"[^>]*src="\/personal\/images\/romi-portrait-approved\.webp"[^>]*alt="Retrato profesional de Romina Caubarrere"/);
   assert.doesNotMatch(html, /class="portrait-initials"/);
   assert.doesNotMatch(html, /class="nowbook reveal"/);
   assert.doesNotMatch(html, /<small>Borrador<\/small>/);

@@ -346,6 +346,12 @@ CI 49618278853 pasó los contratos compilados pero falló en el selector E2E de 
 
 Se recupera el componente compartido de cocina y las traducciones del PR original. Se adaptan canonical, alternates, regreso al estudio y pruebas al base dinámico de Astro en las tres variantes. Se conserva el historial actual y se sustituye la comprobación de navegación simplificada por la regresión específica de cocina. Pendiente CI y producción.
 
-### Diciembre de 2026 · Landing móvil
+### Diciembre de 2026 · paridad de Formación
 
-PR #240 conserva el blob de retrato aprobado d8228378 y se reconcilia con main b936b19. En móvil el selector de idiomas de portada pasa a la zona superior, sin posición fija sobre el retrato; la indicación de desplazamiento se coloca en flujo normal con fondo crema opaco y tinta oscura. Se añaden pruebas de no superposición con retrato, menú y nota, colores y opacidad en ES/EN/PT a 320/390/760 px. Pendiente CI y revisión de producción.
+El PR #222 comparte la carpeta académica y Experience en ES/EN/PT, preservando las cinco fichas recientes por idioma, las fechas UKG y el ciclo PMI completado. CI 49691400584: transition y custom-domain success; legacy falla en el contrato de aria-label por representación literal UTF-8 de la vocal acentuada. Se admite tanto la entidad HTML como su equivalente Unicode, sin cambiar el nombre accesible ni reducir el contrato. Producción del PR #220 confirmada en b936b193a38bcce222b1aab00390a3704150aa1e mediante run 49782632236. Pendiente nuevo CI de #222.
+
+Reconciliación con main b936b19: se conservan los cambios del PR #220, incluyendo sus pruebas y registro histórico; únicamente se superponen los archivos de Formación y su contrato de accesibilidad.
+
+### Diciembre de 2026 · regresión Landing
+
+CI 49791191254 detectó presupuesto CSS, ruta antigua y dos contratos de posición inferior. Se localiza el estilo de la indicación en Hero, se compacta la regla móvil del selector, se conserva el límite de 110 KiB, se actualiza la ruta exacta y se mantienen los controles de visibilidad, tamaño y no superposición en Chromium/WebKit. Se reconcilia con main 45fbf11 (Formación publicada). Pendiente medición CI y producción.
