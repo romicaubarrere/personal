@@ -1,14 +1,15 @@
 ---
+import { siteUrl } from '../utils/urls';
 import Home from '../components/home/Home.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/home.css';
 
-const canonical = 'https://romicaubarrere.github.io/personal/pt.html';
+const canonical = siteUrl('pt.html');
 const alternates = [
-  { lang: 'es', href: 'https://romicaubarrere.github.io/personal/' },
-  { lang: 'en', href: 'https://romicaubarrere.github.io/personal/en.html' },
+  { lang: 'es', href: siteUrl('') },
+  { lang: 'en', href: siteUrl('en.html') },
   { lang: 'pt', href: canonical },
-  { lang: 'x-default', href: 'https://romicaubarrere.github.io/personal/' }
+  { lang: 'x-default', href: siteUrl('') }
 ];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const title = 'Portfólio em português | Romina Caubarrere';

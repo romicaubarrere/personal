@@ -4,7 +4,7 @@
 
 El portfolio se publica como GitHub Project Pages en `https://romicaubarrere.github.io/personal/`.
 
-`public/robots.txt` se despliega por lo tanto en `https://romicaubarrere.github.io/personal/robots.txt`. Ese archivo puede documentar el sitemap del portfolio, pero no controla el crawling del host completo: el `robots.txt` efectivo para `romicaubarrere.github.io` debe existir en `https://romicaubarrere.github.io/robots.txt`.
+`src/pages/robots.txt.ts` genera el archivo que se despliega por lo tanto en `https://romicaubarrere.github.io/personal/robots.txt`. Ese archivo puede documentar el sitemap del portfolio, pero no controla el crawling del host completo: el `robots.txt` efectivo para `romicaubarrere.github.io` debe existir en `https://romicaubarrere.github.io/robots.txt`.
 
 ## Diagnóstico WEB-140
 
@@ -30,3 +30,12 @@ No se crea un workaround que pretenda que `/personal/robots.txt` sustituye al ro
 ## Resolución futura
 
 Si en el futuro se crea y administra `romicaubarrere/romicaubarrere.github.io`, el robots raíz deberá publicarse allí. En ese momento este documento y el smoke test deben actualizarse para exigir la presencia del sitemap del portfolio en el robots efectivo del host.
+
+## Dominio propio WEB-072
+
+Con `PORTFOLIO_CUSTOM_DOMAIN=1`, el sitio se publica en la raíz de
+`https://rominacaubarrere.com`: el robots efectivo se genera en `/robots.txt` y
+anuncia `https://rominacaubarrere.com/sitemap.xml`. El diagnóstico anterior se
+refiere exclusivamente al modo Project Pages. Las 26 páginas canónicas se
+conservan; los alias `/personal/` quedan fuera del sitemap y llevan `noindex`.
+La activación y la comprobación del cambio están en [custom-domain.md](custom-domain.md).

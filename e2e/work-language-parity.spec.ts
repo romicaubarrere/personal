@@ -1,9 +1,10 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 for(const lang of ['es','en','pt'] as const){
   test(`shared kitchen and work interactions · ${lang}`,async({page})=>{
     await page.emulateMedia({reducedMotion:'reduce'});
-    const prefix=lang==='es'?'/personal/':`/personal/${lang}/`;
+    const prefix=sitePath(lang==='es'?'':`${lang}/`);
     await page.goto(prefix+'como-trabajo.html');
     await expect(page.locator('html')).toHaveAttribute('lang',lang);
     await expect(page.locator('.work-page-kitchen')).toBeVisible();

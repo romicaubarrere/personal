@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../utils/urls';
 import { feedbackEndpoint } from '../data/feedback-config.mjs';
 const feedbackEnabled = Boolean(feedbackEndpoint(import.meta.env.PUBLIC_FEEDBACK_FORM_ENDPOINT));
 interface Props { lang: 'es' | 'en' | 'pt' }
@@ -54,7 +55,7 @@ const feedbackPrivacy = {
   en: ['Suggestion box', 'If you use the suggestion box, Formspree processes the message and forwards it to my email so I can review your feedback. No name or email is requested; avoid including personal or sensitive data. This content is not sent to Umami.', 'Formspree privacy policy'],
   pt: ['Caixa de sugestões', 'Se você usar a caixa de sugestões, o Formspree processa a mensagem e a encaminha ao meu email para que eu possa analisar a sugestão. Não é solicitado nome nem email; evite incluir dados pessoais ou sensíveis. Esse conteúdo não é enviado ao Umami.', 'Privacidade do Formspree']
 }[lang];
-const home = lang === 'es' ? '/personal/' : `/personal/${lang}.html`;
+const home = lang === 'es' ? sitePath('') : sitePath(`${lang}.html`);
 ---
 
 <a class="skip-link" href="#main-content">{copy.skip}</a>

@@ -1,4 +1,5 @@
 ---
+import { siteUrl } from '../utils/urls';
 import Home from '../components/home/Home.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/home.css';
@@ -6,13 +7,13 @@ import '../styles/home.css';
 const title = 'Romina Caubarrere | Project Manager de software';
 const description = 'Portfolio de Romina Caubarrere, Project Manager de software: proyectos, experiencia y una forma de trabajo que conecta personas, producto y tecnología.';
 const socialDescription = 'Conecto personas, producto y tecnología para que proyectos complejos avancen y lleguen a resultados.';
-const canonical = 'https://romicaubarrere.github.io/personal/';
-const socialImage = 'https://romicaubarrere.github.io/personal/social-preview.png';
+const canonical = siteUrl('');
+const socialImage = siteUrl('social-preview.png');
 const socialImageAlt = 'Tarjeta del portfolio de Romina Caubarrere, Project Manager de software.';
 const alternates = [
   { lang: 'es', href: canonical },
-  { lang: 'en', href: 'https://romicaubarrere.github.io/personal/en.html' },
-  { lang: 'pt', href: 'https://romicaubarrere.github.io/personal/pt.html' },
+  { lang: 'en', href: siteUrl('en.html') },
+  { lang: 'pt', href: siteUrl('pt.html') },
   { lang: 'x-default', href: canonical }
 ];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;

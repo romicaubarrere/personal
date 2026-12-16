@@ -6,7 +6,7 @@
   "packageManager": "npm@11.9.0",
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/create-legacy-redirects.mjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "serve": "ASTRO_TELEMETRY_DISABLED=1 astro dev --host 0.0.0.0 --port 4173",
     "reading:import": "node scripts/import-storygraph.mjs",

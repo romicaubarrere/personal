@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { sitePath } from './e2e/site-path';
 
 const fullSuite = /.*\.spec\.ts/;
 const crossBrowserSmoke = /cross-browser-smoke\.spec\.ts/;
@@ -25,8 +26,10 @@ export default defineConfig({
     { name: 'mobile-webkit', testMatch: crossBrowserSmoke, use: { ...devices['iPhone 13'] } }
   ],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173/personal/',
+    command: process.env.PORTFOLIO_CUSTOM_DOMAIN === 'transition'
+      ? 'npm run preview -- --base / --host 127.0.0.1 --port 4173'
+      : 'npm run preview -- --host 127.0.0.1 --port 4173',
+    url: 'http://127.0.0.1:4173' + sitePath(),
     reuseExistingServer: !process.env.CI,
     timeout: 120_000
   }

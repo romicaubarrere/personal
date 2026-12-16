@@ -93,11 +93,18 @@ const copy = HOME_COPY[lang];
     <span>{copy.menu}</span><span class="menu-icon" aria-hidden="true">&#9776;</span>
   </button>
   <nav id="primary-nav" aria-label={copy.navLabel}>
+    <a href="#ahora-me-dio-por" class="nav-curiosity" lang="es">Ahora me dio por…</a>
     <a href="#sobre">{copy.nav[0]}</a>
     <a href="#proyectos">{copy.nav[1]}</a>
     <a href="#forma-de-trabajo">{copy.nav[2]}</a>
     <a href="#charlas">{copy.nav[3]}</a>
-    <a href="#lecturas">{copy.nav[4]}</a>
+    <a href="#lecturas">{({es:"Notas",en:"Notes",pt:"Notas"})[lang]}</a>
     <a href="#contacto">{copy.nav[5]}</a>
   </nav>
   <PersistentContact {lang} home hidden />
+
+<style is:global>
+  #primary-nav .nav-curiosity{background:var(--gold);color:var(--ink);font-weight:700;border-color:rgba(36,31,24,.18)}
+  #primary-nav .nav-curiosity:hover,#primary-nav .nav-curiosity.is-active{background:var(--cream);color:var(--green-dark)}
+  @media(min-width:761px) and (max-width:1100px){#primary-nav{gap:3px}#primary-nav a{padding-inline:8px;font-size:11px}}
+</style>

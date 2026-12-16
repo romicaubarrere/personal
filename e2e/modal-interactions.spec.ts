@@ -1,7 +1,8 @@
+import { sitePath, sitePrefixPattern } from './site-path';
 import { expect, test, type Page } from '@playwright/test';
 
 async function openHabitar(page: Page) {
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
   const trigger = page.locator('.spine[data-book="habitar"]');
   await trigger.focus();
   await trigger.click();
@@ -106,40 +107,40 @@ test('TC-MOD-008 · cerrar restaura body, inert y foco al disparador', async ({ 
 test('TC-MOD-010 · URL directa normaliza page válida, inválida y fuera de rango sin sumar historial', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
-  await page.goto('/personal/#project=habitar&page=0');
+  await page.goto(sitePath('#project=habitar&page=0'));
   await expect(page).toHaveURL(/#project=habitar&page=0$/);
   await expect(page.locator('.bm-foot')).toContainText('1 / 8');
 
-  await page.goto('/personal/#project=habitar&page=7');
+  await page.goto(sitePath('#project=habitar&page=7'));
   await expect(page).toHaveURL(/#project=habitar&page=7$/);
   await expect(page.locator('.bm-foot')).toContainText('8 / 8');
 
-  await page.goto('/personal/#project=habitar&page=8');
+  await page.goto(sitePath('#project=habitar&page=8'));
   await expect(page).toHaveURL(/#project=habitar&page=7$/);
   await expect(page.locator('.bm-foot')).toContainText('8 / 8');
 
-  await page.goto('/personal/#project=habitar&page=999');
+  await page.goto(sitePath('#project=habitar&page=999'));
   await expect(page).toHaveURL(/#project=habitar&page=7$/);
   await expect(page.locator('.bm-foot')).toContainText('8 / 8');
   await expect(page.getByRole('button', { name: 'siguiente' })).toBeDisabled();
 
-  await page.goto('/personal/#project=habitar&page=-10');
+  await page.goto(sitePath('#project=habitar&page=-10'));
   await expect(page).toHaveURL(/#project=habitar&page=0$/);
   await expect(page.locator('.bm-foot')).toContainText('1 / 8');
   await expect(page.getByRole('button', { name: 'anterior' })).toBeDisabled();
 
-  await page.goto('/personal/#project=habitar&page=abc');
+  await page.goto(sitePath('#project=habitar&page=abc'));
   await expect(page).toHaveURL(/#project=habitar&page=0$/);
   await expect(page.locator('.bm-foot')).toContainText('1 / 8');
 
-  await page.goto('/personal/#project=no-existe&page=2');
+  await page.goto(sitePath('#project=no-existe&page=2'));
   await expect(page.locator('#bookmodal')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('body')).not.toHaveClass(/modal-open/);
 });
 
 test('WEB-136 · un project inválido limpia el hash sin sumar otra entrada al historial', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/personal/');
+  await page.goto(sitePath(''));
 
   for (const invalidHash of ['#project=', '#project=no-existe', '#project=%E2%9C%93&page=2']) {
     const historyBefore = await page.evaluate(() => window.history.length);
@@ -147,7 +148,7 @@ test('WEB-136 · un project inválido limpia el hash sin sumar otra entrada al h
       window.location.hash = hash;
     }, invalidHash);
 
-    await expect(page).toHaveURL(/\/personal\/$/);
+    await expect(page).toHaveURL(new RegExp(sitePrefixPattern + '/$'));
     await expect(page.locator('#bookmodal')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('body')).not.toHaveClass(/modal-open/);
     await expect.poll(() => page.evaluate(() => window.history.length)).toBe(historyBefore + 1);

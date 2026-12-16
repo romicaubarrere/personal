@@ -1,4 +1,5 @@
 ---
+import { sitePath, siteUrl } from '../utils/urls';
 import Footer from './home/Footer.astro';
 import HomeScripts from './home/HomeScripts.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -11,16 +12,16 @@ import '../styles/home.css';
 
 interface Props { lang?: 'es' | 'en' | 'pt' }
 const {lang='es'}=Astro.props;
-const home = lang === 'es' ? '/personal/' : `/personal/${lang}.html`;
+const home = sitePath(lang === 'es' ? '' : `${lang}.html`);
 const locale = {es:'es_UY',en:'en_US',pt:'pt_BR'}[lang];
 const title = {es:'Cómo trabajo | Romina Caubarrere',en:'How I work | Romina Caubarrere',pt:'Como trabalho | Romina Caubarrere'}[lang];
 const description = {es:'Conocé las capacidades, el proceso de trabajo y los problemas que Romina Caubarrere puede ayudarte a ordenar en proyectos de software y producto.',en:'Discover the strengths, working process and problems Romina Caubarrere can help organize in software and product projects.',pt:'Conheça as competências, o processo de trabalho e os problemas que Romina Caubarrere pode ajudar a organizar em projetos de software e produto.'}[lang];
-const spanishCanonical = 'https://romicaubarrere.github.io/personal/como-trabajo.html';
-const canonical = lang === 'es' ? spanishCanonical : `https://romicaubarrere.github.io/personal/${lang}/como-trabajo.html`;
+const spanishCanonical = siteUrl('como-trabajo.html');
+const canonical = lang === 'es' ? spanishCanonical : siteUrl(`${lang}/como-trabajo.html`);
 const alternates = [
   { lang: 'es', href: spanishCanonical },
-  { lang: 'en', href: 'https://romicaubarrere.github.io/personal/en/como-trabajo.html' },
-  { lang: 'pt', href: 'https://romicaubarrere.github.io/personal/pt/como-trabajo.html' },
+  { lang: 'en', href: siteUrl('en/como-trabajo.html') },
+  { lang: 'pt', href: siteUrl('pt/como-trabajo.html') },
   { lang: 'x-default', href: spanishCanonical }
 ];
 ---
