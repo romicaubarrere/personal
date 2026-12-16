@@ -321,3 +321,23 @@ Se incorpora al libro existente una síntesis de diseño, gestión, arquitectura
 ### Diciembre de 2026 · diagramas de evidencia
 
 Se agregan seis SVG locales, dos arquitecturas en tres idiomas, con texto alternativo y distinción explícita entre implementación y propuesta. No se publican capturas privadas no revisadas ni se duplican CTA. Se corrige una coincidencia textual del contrato editorial de habITar sin ocultar riesgos abiertos.
+
+### Diciembre de 2026 · formación y evidencia accesible
+
+Se amplía la formación complementaria en ES/EN/PT con dos constancias de participación contrastadas, sin confundir asistencia con certificación profesional. La prueba de diagramas exige carga real de SVG del mismo origen, dimensiones y tipo MIME. Se mantienen los controles pendientes de LinkedIn, capturas sanitizadas y documentación original de habITar.
+
+### Diciembre de 2026 · presencia institucional y prensa
+
+Se incorpora una sección de publicaciones externas en Comunidad, en tres idiomas, con cuatro fuentes públicas atribuidas: UTEC, Montevideo Portal, Women Techmakers Uruguay y Chicas en Tecnología. Las dos coberturas de 2024 describen el mismo hito, no dos titulaciones. No se cuentan como nuevas charlas o premios. Mujeres que inspiran: carpeta fotográfica localizada, publicación y permisos aún sin verificar; no se reproducen fotografías privadas.
+
+### Diciembre de 2026 · reconciliación de experiencia profesional
+
+Se corrige el fin del rol UKG a diciembre de 2025 en los tres idiomas y se registra la mentoría PMI como ciclo completado, no empleo. Se preserva el alcance público aprobado del trabajo actual. Los tres binarios del CV se recuperaron en Base64; ambos PDF comparten hash. La inspección y actualización sincronizada de los binarios continúa abierta.
+
+### Diciembre de 2026 · PF-QA, regresiones de formación y prensa
+
+CI 49617901356 detectó cuatro fallos de contratos de catálogo: dos conteos de formación (6 frente a 8) y dos conteos de eventos (5 frente a 9 por reutilización de clase visual). Se conserva la estética, se distingue semánticamente prensa de eventos y se verifica la paridad de cuatro secciones. Se añade al smoke de producción la comprobación HTTP, MIME, título y descripción de los seis SVG locales. No se relajan presupuestos de performance ni controles de seguridad. Pendiente CI del nuevo commit y producción; pruebas manuales y controles documentales siguen abiertos.
+
+### Diciembre de 2026 · estabilización PF-CRED
+
+CI 49618278853 pasó los contratos compilados pero falló en el selector E2E de credenciales EN/PT: el componente localizado utiliza article.project-sheet y ES utiliza article.extra-note. Se corrige el selector por idioma, conservando comprobación de unicidad, tipo de asistencia, horas y estado. No se elimina cobertura ni se cambian datos. Pendiente nuevo CI y producción.

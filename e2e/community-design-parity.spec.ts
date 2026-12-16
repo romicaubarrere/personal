@@ -12,9 +12,9 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(page.locator('html')).toHaveAttribute('lang',lang);
     await expect(page.locator('.community-note')).toHaveCount(7);
     await expect(page.locator('.talk-card')).toHaveCount(14);
-    await expect(page.locator('.org-event')).toHaveCount(5);
+    await expect(page.locator('#organizacion .org-event')).toHaveCount(5);
     const sections = await page.locator('main > section').evaluateAll(nodes => nodes.map(n => n.id));
-    expect(sections).toEqual(['comunidades','registro-charlas','organizacion']);
+    expect(sections).toEqual(['comunidades','registro-charlas','organizacion','prensa']);
     const card = page.locator('.community-note').first();
     await card.locator('summary').focus();
     await page.keyboard.press('Enter');
@@ -98,5 +98,18 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(card.locator('.contribution')).toContainText('Letsi López Peza');
     await expect(card.locator('.contribution')).toContainText('2026');
     await expect(card.locator('.contribution')).toBeVisible();
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Public press evidence · ${lang}`, async ({page}) => {
+    await page.goto(sitePath('')+(lang==='es'?'':lang+'/')+'comunidad-charlas.html');
+    const press = page.locator('#prensa');
+    await expect(press.locator('article')).toHaveCount(4);
+    for (const domain of ['utec.edu.uy','montevideo.com.uy','wtm.uy','chicasentecnologia.org']) {
+      const link=press.locator(`a[href*="${domain}"]`);
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute('rel','noopener noreferrer');
+    }
   });
 }

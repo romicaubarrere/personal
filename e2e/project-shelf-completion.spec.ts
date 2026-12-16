@@ -92,6 +92,13 @@ for (const lang of ['es','en','pt'] as const) {
       await page.goto(home+`#project=${id}&page=4`);
       const image = page.locator('#bookmodal img[src*="project-evidence"]');
       await expect(image.first()).toHaveAttribute('alt', /.+/);
+      await image.first().scrollIntoViewIfNeeded();
+      await expect.poll(() => image.first().evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)).toBe(true);
+      const src = await image.first().evaluate((img: HTMLImageElement) => img.currentSrc);
+      expect(new URL(src).origin).toBe(new URL(page.url()).origin);
+      const asset = await page.request.get(src);
+      expect(asset.ok()).toBeTruthy();
+      expect(asset.headers()['content-type']).toContain('image/svg+xml');
     }
   });
 }
