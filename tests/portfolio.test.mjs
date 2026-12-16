@@ -400,7 +400,7 @@ test('WEB-141 conserva el export de lectura sin publicar el bloque actual en por
 test('la experiencia profesional es cronológica, verificable y separa la mentoría', () => {
   const section = formationHtml.match(/<section\b[^>]*class="experience"[^>]*id="experiencia"[^>]*>([\s\S]*?)<\/section>/i);
   assert.ok(section, 'No se encontró la sección Experiencia');
-  assert.match(section[1], /<ol class="experience-list" aria-label="Experiencia laboral en orden cronol&oacute;gico inverso">/);
+  assert.match(section[1], /<ol class="experience-list" aria-label="Experiencia laboral en orden cronol(?:ó|&oacute;)gico inverso">/);
 
   const jobs = section[1].match(/<article class="job-card reveal"/g) ?? [];
   assert.equal(jobs.length, 4);
