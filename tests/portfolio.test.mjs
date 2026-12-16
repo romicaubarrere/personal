@@ -529,7 +529,7 @@ test('lo que hago presenta cinco encargos como problema y resultado sin rótulos
 
 test('WEB-122 convierte Cómo trabajo en una carpeta de proyecto propia', () => {
   assert.match(workHtml, /<main class="work-page-kitchen" id="main-content"/);
-  assert.match(workHtml, /<ol class="work-page-index" aria-label="&Iacute;ndice de C&oacute;mo trabajo">/);
+  assert.match(workHtml, /<ol class="work-page-index" aria-label="(?:&Iacute;|Í)ndice de C(?:&oacute;|ó)mo trabajo">/);
   const index = workHtml.match(/<ol class="work-page-index"[\s\S]*?<\/ol>/)?.[0] ?? '';
   assert.equal((index.match(/href="#[^"]+"/g) ?? []).length, 3);
   assert.match(workHtml, /\.work-page-hero-inner\{[^}]*border-left:16px solid var\(--brick\)/);
@@ -551,8 +551,8 @@ test('WEB-123 retira la numeración decorativa con cero inicial', async () => {
   assert.match(workHtml, /\.work-page-index a::before\{content:"";/);
   assert.match(workHtml, /\.workflow-step::after\{content:"";/);
   assert.doesNotMatch(formationHtml, /class="num"/);
-  assert.match(englishWork, />listen</);
-  assert.match(portugueseWork, />entender</);
+  assert.match(englishWork, />Understand before organizing</);
+  assert.match(portugueseWork, />Entender antes de organizar</);
 });
 
 test('T4 aplica la pasada anti-IA a workflow y lo que hago', () => {

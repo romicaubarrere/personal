@@ -2,7 +2,7 @@ import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 for (const lang of ['es','en','pt'] as const) {
-  const routes = lang === 'es' ? ['formacion.html'] : ['formacion.html','como-trabajo.html'];
+  const routes = ['formacion.html']; // Work pages have dedicated shared-kitchen navigation regression.
   for (const route of routes) {
     test(`internal header avoids overlap · ${lang} · ${route}`, async ({page}) => {
       await page.goto(sitePath('') + (lang === 'es' ? '' : lang + '/') + route);

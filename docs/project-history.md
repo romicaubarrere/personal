@@ -341,3 +341,7 @@ CI 49617901356 detectó cuatro fallos de contratos de catálogo: dos conteos de 
 ### Diciembre de 2026 · estabilización PF-CRED
 
 CI 49618278853 pasó los contratos compilados pero falló en el selector E2E de credenciales EN/PT: el componente localizado utiliza article.project-sheet y ES utiliza article.extra-note. Se corrige el selector por idioma, conservando comprobación de unicidad, tipo de asistencia, horas y estado. No se elimina cobertura ni se cambian datos. Pendiente nuevo CI y producción.
+
+### Diciembre de 2026 · reconciliación PR #220
+
+Se recupera el componente compartido de cocina y las traducciones del PR original. Se adaptan canonical, alternates, regreso al estudio y pruebas al base dinámico de Astro en las tres variantes. Se conserva el historial actual y se sustituye la comprobación de navegación simplificada por la regresión específica de cocina. Pendiente CI y producción.

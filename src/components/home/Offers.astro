@@ -1,47 +1,49 @@
 ---
 interface Props {
   contactHref?: string;
+  lang?: 'es' | 'en' | 'pt';
 }
 
-const { contactHref = '#contacto' } = Astro.props;
+const { contactHref = '#contacto', lang = 'es' } = Astro.props;
 ---
 
+  {lang !== "es" && <span id="services" class="work-legacy-anchor" aria-hidden="true"></span>}
   <section class="offers" id="lo-que-hago">
     <div class="offers-inner">
       <div class="hd reveal">
-        <h2>Lo que <em>hago</em></h2>
-        <p>Me llaman cuando hay algo valioso en marcha y cuesta hacerlo avanzar. Ac&aacute; est&aacute;n los trabajos que puedo tomar y qu&eacute; cambia cuando entro.</p>
+        <h2>{lang === 'es' ? <Fragment>Lo que </Fragment> : lang === 'en' ? "What I " : "O que eu "}<em>{lang === 'es' ? <Fragment>hago</Fragment> : lang === 'en' ? "do" : "faço"}</em></h2>
+        <p>{lang === 'es' ? <Fragment>Me llaman cuando hay algo valioso en marcha y cuesta hacerlo avanzar. Ac&aacute; est&aacute;n los trabajos que puedo tomar y qu&eacute; cambia cuando entro.</Fragment> : lang === 'en' ? "People call me when something valuable is underway but hard to move forward. Here is the work I can take on and what changes when I join." : "Me chamam quando algo valioso está em andamento e é difícil fazer avançar. Aqui estão os trabalhos que posso assumir e o que muda quando entro."}</p>
       </div>
       <div class="offers-grid">
         <article class="offer-card reveal" style="--r:-.8deg">
-          <h3>Gesti&oacute;n de proyectos de software</h3>
-          <p class="offer-problem">Hay un proyecto de software abierto en demasiados frentes. Las prioridades compiten y algunas decisiones no tienen due&ntilde;o.</p>
-          <p class="offer-outcome">Dejo un plan que el equipo entiende, con las dependencias a la vista y entregas que se pueden sostener.</p>
+          <h3>{lang === 'es' ? <Fragment>Gesti&oacute;n de proyectos de software</Fragment> : lang === 'en' ? "Software project management" : "Gestão de projetos de software"}</h3>
+          <p class="offer-problem">{lang === 'es' ? <Fragment>Hay un proyecto de software abierto en demasiados frentes. Las prioridades compiten y algunas decisiones no tienen due&ntilde;o.</Fragment> : lang === 'en' ? "A software project is open on too many fronts. Priorities compete and some decisions have no owner." : "Há um projeto de software aberto em frentes demais. As prioridades competem e algumas decisões não têm responsável."}</p>
+          <p class="offer-outcome">{lang === 'es' ? <Fragment>Dejo un plan que el equipo entiende, con las dependencias a la vista y entregas que se pueden sostener.</Fragment> : lang === 'en' ? "I leave a plan the team understands, with visible dependencies and sustainable deliveries." : "Deixo um plano que a equipe entende, com dependências visíveis e entregas que se sustentam."}</p>
         </article>
         <article class="offer-card reveal" style="--r:.7deg">
-          <h3>Definici&oacute;n y refinamiento de producto</h3>
-          <p class="offer-problem">La necesidad es real, pero llega como una idea suelta o un pedido tan amplio que todav&iacute;a no se puede priorizar.</p>
-          <p class="offer-outcome">La bajo a decisiones de producto y requisitos claros. As&iacute; se puede conversar qu&eacute; vale la pena hacer primero.</p>
+          <h3>{lang === 'es' ? <Fragment>Definici&oacute;n y refinamiento de producto</Fragment> : lang === 'en' ? "Product definition and refinement" : "Definição e refinamento de produto"}</h3>
+          <p class="offer-problem">{lang === 'es' ? <Fragment>La necesidad es real, pero llega como una idea suelta o un pedido tan amplio que todav&iacute;a no se puede priorizar.</Fragment> : lang === 'en' ? "The need is real, but it arrives as a loose idea or a request too broad to prioritize yet." : "A necessidade é real, mas chega como uma ideia solta ou um pedido tão amplo que ainda não dá para priorizar."}</p>
+          <p class="offer-outcome">{lang === 'es' ? <Fragment>La bajo a decisiones de producto y requisitos claros. As&iacute; se puede conversar qu&eacute; vale la pena hacer primero.</Fragment> : lang === 'en' ? "I turn it into product decisions and clear requirements so we can discuss what is worth doing first." : "Transformo isso em decisões de produto e requisitos claros. Assim dá para conversar sobre o que vale a pena fazer primeiro."}</p>
         </article>
         <article class="offer-card reveal" style="--r:-.5deg">
-          <h3>Charlas, talleres y moderaci&oacute;n</h3>
-          <p class="offer-problem">Hay un tema t&eacute;cnico o de producto que merece una buena conversaci&oacute;n, no una clase r&iacute;gida.</p>
-          <p class="offer-outcome">Preparo el contenido y el ritmo para que funcione como charla, taller o panel.</p>
+          <h3>{lang === 'es' ? <Fragment>Charlas, talleres y moderaci&oacute;n</Fragment> : lang === 'en' ? "Talks, workshops and moderation" : "Palestras, oficinas e moderação"}</h3>
+          <p class="offer-problem">{lang === 'es' ? <Fragment>Hay un tema t&eacute;cnico o de producto que merece una buena conversaci&oacute;n, no una clase r&iacute;gida.</Fragment> : lang === 'en' ? "A technical or product topic deserves a good conversation rather than a rigid lecture." : "Um tema técnico ou de produto merece uma boa conversa, não uma aula rígida."}</p>
+          <p class="offer-outcome">{lang === 'es' ? <Fragment>Preparo el contenido y el ritmo para que funcione como charla, taller o panel.</Fragment> : lang === 'en' ? "I prepare the content and rhythm so it works as a talk, workshop or panel." : "Preparo o conteúdo e o ritmo para funcionar como palestra, oficina ou painel."}</p>
         </article>
         <article class="offer-card reveal" style="--r:.6deg">
-          <h3>Planificaci&oacute;n de eventos</h3>
-          <p class="offer-problem">El encuentro est&aacute; en una nota o en un chat, con personas por convocar y detalles todav&iacute;a sueltos.</p>
-          <p class="offer-outcome">Lo convierto en un evento posible: cada persona sabe qu&eacute; tiene que pasar y cu&aacute;ndo.</p>
+          <h3>{lang === 'es' ? <Fragment>Planificaci&oacute;n de eventos</Fragment> : lang === 'en' ? "Event planning" : "Planejamento de eventos"}</h3>
+          <p class="offer-problem">{lang === 'es' ? <Fragment>El encuentro est&aacute; en una nota o en un chat, con personas por convocar y detalles todav&iacute;a sueltos.</Fragment> : lang === 'en' ? "The event is still in a note or chat, with people to invite and details to sort out." : "O encontro ainda está em uma nota ou conversa, com pessoas para convidar e detalhes por resolver."}</p>
+          <p class="offer-outcome">{lang === 'es' ? <Fragment>Lo convierto en un evento posible: cada persona sabe qu&eacute; tiene que pasar y cu&aacute;ndo.</Fragment> : lang === 'en' ? "I turn it into a feasible event: everyone knows what needs to happen and when." : "Transformo isso em um evento possível: cada pessoa sabe o que precisa acontecer e quando."}</p>
         </article>
         <article class="offer-card reveal" style="--r:-.6deg">
-          <h3>Contenido para redes</h3>
-          <p class="offer-problem">Hay mucho para contar, pero los temas est&aacute;n sueltos y el calendario se cae cuando empieza la semana.</p>
-          <p class="offer-outcome">Armo una l&iacute;nea editorial y una forma de producir que mantiene las redes activas sin correr atr&aacute;s de cada publicaci&oacute;n.</p>
+          <h3>{lang === 'es' ? <Fragment>Contenido para redes</Fragment> : lang === 'en' ? "Social media content" : "Conteúdo para redes sociais"}</h3>
+          <p class="offer-problem">{lang === 'es' ? <Fragment>Hay mucho para contar, pero los temas est&aacute;n sueltos y el calendario se cae cuando empieza la semana.</Fragment> : lang === 'en' ? "There is plenty to share, but topics are scattered and the calendar falls apart when the week starts." : "Há muito para contar, mas os temas estão soltos e o calendário desanda quando a semana começa."}</p>
+          <p class="offer-outcome">{lang === 'es' ? <Fragment>Armo una l&iacute;nea editorial y una forma de producir que mantiene las redes activas sin correr atr&aacute;s de cada publicaci&oacute;n.</Fragment> : lang === 'en' ? "I build an editorial direction and a production process that keeps social media active without chasing each post." : "Monto uma linha editorial e uma forma de produzir que mantém as redes ativas sem correr atrás de cada publicação."}</p>
         </article>
       </div>
       <div class="offers-foot reveal">
-        <p>Si alguna de estas fichas se parece a lo que necesit&aacute;s, escribime y vemos si tiene sentido hacerlo juntas.</p>
-        <a class="offers-link" href={contactHref}>Hablemos de tu idea <span aria-hidden="true">&rarr;</span></a>
+        <p>{lang === 'es' ? <Fragment>Si alguna de estas fichas se parece a lo que necesit&aacute;s, escribime y vemos si tiene sentido hacerlo juntas.</Fragment> : lang === 'en' ? "If any of these cards sounds like what you need, write to me and we can see whether it makes sense to work together." : "Se alguma destas fichas se parece com o que você precisa, me escreva e vemos se faz sentido trabalhar juntas."}</p>
+        <a class="offers-link" href={contactHref}>{lang === 'es' ? <Fragment>Hablemos de tu idea </Fragment> : lang === 'en' ? "Let’s talk about your idea " : "Vamos conversar sobre sua ideia "}<span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
