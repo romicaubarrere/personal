@@ -174,7 +174,10 @@
     if(!yarnBall) return;
     function playYarn(){
       yarnBall.classList.remove('is-playing');
-      if(crochetStatus) crochetStatus.textContent=reducedMotion ? 'Ovillo seleccionado sin movimiento.' : 'El ovillo rod&oacute; sobre la muestra.';
+      if(crochetStatus){
+        var messages={es:['Ovillo seleccionado sin movimiento.','El ovillo rodó sobre la muestra.'],en:['Yarn ball selected without motion.','The yarn ball rolled across the sample.'],pt:['Novelo selecionado sem movimento.','O novelo rolou sobre a amostra.']};
+        crochetStatus.textContent=(messages[document.documentElement.lang]||messages.es)[reducedMotion?0:1];
+      }
       if(reducedMotion) return;
       void yarnBall.offsetWidth;
       yarnBall.classList.add('is-playing');
@@ -200,7 +203,11 @@
           button.setAttribute('aria-pressed','true');
           row.classList.add('is-threaded');
         }
-        if(crochetStatus) crochetStatus.textContent=nextPressed ? 'Punto destacado: '+row.querySelector('h3').textContent+'.' : 'Punto sin destacar.';
+        if(crochetStatus){
+          var messages={es:['Punto destacado: ','Punto sin destacar.'],en:['Highlighted stitch: ','Stitch no longer highlighted.'],pt:['Ponto destacado: ','Ponto sem destaque.']};
+          var message=messages[document.documentElement.lang]||messages.es;
+          crochetStatus.textContent=nextPressed ? message[0]+row.querySelector('h3').textContent+'.' : message[1];
+        }
       });
     });
   })();
