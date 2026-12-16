@@ -59,20 +59,7 @@ const heroMessage = {
       <div class="photo-tack">
         <span class="tape rose" style="top:-14px;left:50%;transform:translateX(-50%) rotate(3deg);"></span>
         <div class="polaroid">
-          <div class="portrait-setting" style="position:relative;overflow:hidden;background:radial-gradient(ellipse at 44% 24%,#f7edd9,#e5d6ba 60%,#c8a678);isolation:isolate">
-            <svg class="portrait-filter-defs" style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true" focusable="false">
-              <defs>
-                <filter id="portrait-warm-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
-                  <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  9 0 -8 0 2.1" />
-                  <feComponentTransfer><feFuncA type="linear" slope="2" intercept="-.3" /></feComponentTransfer>
-                  <feMorphology operator="erode" radius=".0042" />
-                  <feGaussianBlur stdDeviation=".0014" />
-                  <feComposite in="SourceGraphic" operator="in" />
-                </filter>
-              </defs>
-            </svg>
-            <img class="portrait-photo" style="filter:url(#portrait-warm-background)" src={sitePath('images/romi-portrait.webp')} width="360" height="360" alt={portraitAlt} decoding="async" fetchpriority="high" />
-          </div>
+          <img class="portrait-photo" src={sitePath('images/romi-portrait-approved.webp')} width="360" height="360" alt={portraitAlt} decoding="async" fetchpriority="high" />
           <span class="cap">Romi</span>
         </div>
       </div>
@@ -83,7 +70,7 @@ const heroMessage = {
       </div>
     </div>
 
-    <div class="scrollhint">{copy.scroll}<span>&darr;</span></div>
+    <div class="scrollhint" style="--hint-ink:#30251b;--hint-paper:#faf3e4">{copy.scroll}<span>&darr;</span></div>
   </header>
 
 <style is:global>
@@ -96,6 +83,7 @@ const heroMessage = {
   .hero-actions .hero-link.primary:is(:hover,:focus-visible){box-shadow:0 8px 0 rgba(0,0,0,.26),inset 0 0 0 1px rgba(36,31,24,.12)}
   .hero-actions .hero-link:is(:hover,:focus-visible)::after{width:31px;transform:rotate(6deg) translateX(2px)}
   .hero-actions .hero-link:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  @media(max-width:900px){.scrollhint{position:relative;left:auto;bottom:auto;transform:none;opacity:1;color:var(--hint-ink);background:var(--hint-paper);border-radius:7px;width:max-content;margin:24px auto 0;padding:8px 14px}.scrollhint span{animation:none}}
   @media(max-width:520px){.hero-actions{gap:10px}.hero-actions .hero-link{min-width:132px}}
   @media(prefers-reduced-motion:reduce){.hero-actions .hero-link,.hero-actions .hero-link::after{transition:none}.hero-actions .hero-link:is(:hover,:focus-visible),.hero-actions .hero-link.primary:is(:hover,:focus-visible){transform:none}.hero-actions .hero-link:is(:hover,:focus-visible)::after{width:20px;transform:rotate(18deg)}}
 </style>

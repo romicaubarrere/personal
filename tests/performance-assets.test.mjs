@@ -57,7 +57,11 @@ test('los recursos compilados respetan presupuestos de transferencia', async () 
   assert.ok(await totalBytes(javascript.filter(path => !exclusiveNotebook.includes(path))) <= 220 * 1024, 'El JavaScript del portfolio supera 220 KiB');
   assert.ok(await totalBytes(exclusiveNotebook) <= 20 * 1024, 'El JavaScript exclusivo del cuaderno supera 20 KiB');
   assert.ok(await totalBytes(javascript) <= 240 * 1024, 'El JavaScript total supera 240 KiB');
-  assert.ok(await totalBytes(styles) <= 110 * 1024, 'El CSS supera 110 KiB (incluye el cuaderno independiente)');
+  const cssBytes = await totalBytes(styles);
+  const cssBundles = await Promise.all(styles.map(async path => ({path:path.slice(distRoot.length+1),bytes:(await stat(path)).size})));
+  cssBundles.sort((a,b)=>b.bytes-a.bytes);
+  console.log('CSS budget:', cssBytes, '/', 110*1024, 'bytes', JSON.stringify(cssBundles));
+  assert.ok(cssBytes <= 110 * 1024, `El CSS supera 110 KiB: ${cssBytes} bytes`);
   assert.ok(await totalBytes(sharedResources) <= 500 * 1024, 'Los recursos compartidos superan 500 KiB');
   for (const document of htmlDocuments) {
     assert.ok((await stat(document)).size <= 100 * 1024, `${document} supera 100 KiB`);
