@@ -1,4 +1,5 @@
 ---
+import { sitePath, siteUrl } from '../utils/urls';
 import Footer from '../components/home/Footer.astro';
 import HomeScripts from '../components/home/HomeScripts.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
@@ -11,11 +12,11 @@ import '../styles/home.css';
 
 const title = 'Cómo trabajo | Romina Caubarrere';
 const description = 'Conocé las capacidades, el proceso de trabajo y los problemas que Romina Caubarrere puede ayudarte a ordenar en proyectos de software y producto.';
-const canonical = 'https://romicaubarrere.github.io/personal/como-trabajo.html';
+const canonical = siteUrl('como-trabajo.html');
 const alternates = [
   { lang: 'es', href: canonical },
-  { lang: 'en', href: 'https://romicaubarrere.github.io/personal/en/como-trabajo.html' },
-  { lang: 'pt', href: 'https://romicaubarrere.github.io/personal/pt/como-trabajo.html' },
+  { lang: 'en', href: siteUrl('en/como-trabajo.html') },
+  { lang: 'pt', href: siteUrl('pt/como-trabajo.html') },
   { lang: 'x-default', href: canonical }
 ];
 ---
@@ -50,7 +51,7 @@ const alternates = [
     <a href="#fortalezas">Lo que aporto</a>
     <a href="#forma-de-trabajo">Mi proceso</a>
     <a href="#lo-que-hago">Lo que hago</a>
-    <a href="/personal/">Volver al estudio</a>
+    <a href={sitePath('')}>Volver al estudio</a>
   </nav>
 
   <main class="work-page-kitchen" id="main-content" tabindex="-1">
@@ -82,7 +83,7 @@ const alternates = [
     </header>
     <Strengths />
     <Workflow />
-    <Offers contactHref="/personal/#contacto" />
+    <Offers contactHref={sitePath('#contacto')} />
   </main>
   <PersistentContact />
   <Footer />

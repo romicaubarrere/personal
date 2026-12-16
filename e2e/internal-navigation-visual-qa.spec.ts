@@ -1,10 +1,11 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 for (const lang of ['es','en','pt'] as const) {
   const routes = lang === 'es' ? ['formacion.html'] : ['formacion.html','como-trabajo.html'];
   for (const route of routes) {
     test(`internal header avoids overlap · ${lang} · ${route}`, async ({page}) => {
-      await page.goto('/personal/' + (lang === 'es' ? '' : lang + '/') + route);
+      await page.goto(sitePath('') + (lang === 'es' ? '' : lang + '/') + route);
       const switcher = page.locator('.language-switcher');
       const back = page.locator('.internal-topbar > a');
       const nav = page.locator('.internal-topbar nav');

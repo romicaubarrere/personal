@@ -1,9 +1,10 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 const routes = {
-  es: '/personal/comunidad-charlas.html',
-  en: '/personal/en/comunidad-charlas.html',
-  pt: '/personal/pt/comunidad-charlas.html'
+  es: sitePath('comunidad-charlas.html'),
+  en: sitePath('en/comunidad-charlas.html'),
+  pt: sitePath('pt/comunidad-charlas.html')
 } as const;
 for (const lang of ['es','en','pt'] as const) {
   test(`community shares the redesigned layout in ${lang}`, async ({page}) => {
@@ -11,9 +12,9 @@ for (const lang of ['es','en','pt'] as const) {
     await expect(page.locator('html')).toHaveAttribute('lang',lang);
     await expect(page.locator('.community-note')).toHaveCount(7);
     await expect(page.locator('.talk-card')).toHaveCount(14);
-    await expect(page.locator('.org-event')).toHaveCount(5);
+    await expect(page.locator('#organizacion .org-event')).toHaveCount(5);
     const sections = await page.locator('main > section').evaluateAll(nodes => nodes.map(n => n.id));
-    expect(sections).toEqual(['comunidades','registro-charlas','organizacion']);
+    expect(sections).toEqual(['comunidades','registro-charlas','organizacion','prensa']);
     const card = page.locator('.community-note').first();
     await card.locator('summary').focus();
     await page.keyboard.press('Enter');
@@ -37,7 +38,7 @@ for (const lang of ['es','en','pt'] as const) {
 
 for (const lang of ['es','en','pt'] as const) {
   test(`graduation evidence in community and education · ${lang}`, async ({page}) => {
-    const prefix = '/personal/' + (lang === 'es' ? '' : lang + '/');
+    const prefix = sitePath('') + (lang === 'es' ? '' : lang + '/');
     const source = 'https://utec.edu.uy/es/actividad/titulaciones-utec-este-noviembre-2026/';
     const video = 'https://www.youtube.com/watch?v=5eC3rXiqtTI&t=654s';
     await page.goto(prefix + 'comunidad-charlas.html');
@@ -53,7 +54,7 @@ for (const lang of ['es','en','pt'] as const) {
 
 for (const lang of ['es','en','pt'] as const) {
   test(`Campus Party 2026 recap is distinct from 2025 · ${lang}`, async ({page}) => {
-    await page.goto('/personal/' + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
+    await page.goto(sitePath('') + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
     const card = page.locator('.talk-card').filter({hasText:'Campus Party Uruguay'}).filter({hasText:/30 (oct|Oct|out) 2026/});
     await expect(card).toHaveCount(1);
     await card.locator('summary').click();
@@ -64,7 +65,7 @@ for (const lang of ['es','en','pt'] as const) {
 
 for (const lang of ['es','en','pt'] as const) {
   test(`PUMM recorded talk has dated evidence · ${lang}`, async ({page}) => {
-    await page.goto('/personal/' + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
+    await page.goto(sitePath('') + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
     const card = page.locator('.talk-card').filter({hasText:'Programando un Mundo Mejor'});
     await expect(card).toHaveCount(1);
     await expect(card).toContainText(/1 (oct|Oct|out) 2026/);
@@ -76,7 +77,7 @@ for (const lang of ['es','en','pt'] as const) {
 
 for (const lang of ['es','en','pt'] as const) {
   test(`PMI congress and mentee records remain distinct · ${lang}`, async ({page}) => {
-    await page.goto('/personal/' + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
+    await page.goto(sitePath('') + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
     const card = page.locator('.talk-card').filter({hasText:/6 (oct|Oct|out) 2026/});
     await expect(card).toHaveCount(1);
     await card.locator('summary').click();
@@ -91,11 +92,24 @@ for (const lang of ['es','en','pt'] as const) {
 
 for (const lang of ['es','en','pt'] as const) {
   test(`CET ambassador preparation contribution · ${lang}`, async ({page}) => {
-    await page.goto('/personal/' + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
+    await page.goto(sitePath('') + (lang === 'es' ? '' : lang + '/') + 'comunidad-charlas.html');
     const card = page.locator('.community-note').filter({hasText:'Chicas en Tecnología'});
     await card.locator('summary').click();
     await expect(card.locator('.contribution')).toContainText('Letsi López Peza');
     await expect(card.locator('.contribution')).toContainText('2026');
     await expect(card.locator('.contribution')).toBeVisible();
+  });
+}
+
+for (const lang of ['es','en','pt'] as const) {
+  test(`Public press evidence · ${lang}`, async ({page}) => {
+    await page.goto(sitePath('')+(lang==='es'?'':lang+'/')+'comunidad-charlas.html');
+    const press = page.locator('#prensa');
+    await expect(press.locator('article')).toHaveCount(4);
+    for (const domain of ['utec.edu.uy','montevideo.com.uy','wtm.uy','chicasentecnologia.org']) {
+      const link=press.locator(`a[href*="${domain}"]`);
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute('rel','noopener noreferrer');
+    }
   });
 }

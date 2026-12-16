@@ -1,4 +1,5 @@
 ---
+import { sitePath, siteUrl } from '../utils/urls';
 import { recentCredentialsFor } from '../data/recent-credentials';
 import { graduationFor } from '../data/graduation';
 import PersistentContact from './PersistentContact.astro';
@@ -10,17 +11,17 @@ import '../styles/formation.css';
 
 interface Props { lang?: 'es' | 'en' | 'pt' }
 const {lang='es'}=Astro.props;
-const home = lang === 'es' ? '/personal/' : `/personal/${lang}.html`;
-const privacy = lang === 'es' ? '/personal/privacidad.html' : `/personal/${lang}/${lang === 'en' ? 'privacy' : 'privacidade'}.html`;
+const home = sitePath(lang === 'es' ? '' : `${lang}.html`);
+const privacy = sitePath(lang === 'es' ? 'privacidad.html' : `${lang}/${lang === 'en' ? 'privacy' : 'privacidade'}.html`);
 const locale = {es:'es_UY',en:'en_US',pt:'pt_BR'}[lang];
 const title = {es:'Formación · Romina Caubarrere',en:'Education and experience | Romina Caubarrere',pt:'Formação e experiência | Romina Caubarrere'}[lang];
 const description = {es:'El recorrido académico de Romina Caubarrere: Licenciatura en Tecnologías de la Información en UTEC, proyectos y formación complementaria.',en:'Romina Caubarrere’s professional and academic path, including the IT degree at UTEC, projects and further learning.',pt:'A trajetória acadêmica e profissional de Romina Caubarrere: graduação em Tecnologia da Informação na UTEC, projetos e formação complementar.'}[lang];
-const spanishCanonical = 'https://romicaubarrere.github.io/personal/formacion.html';
-const canonical = lang === 'es' ? spanishCanonical : `https://romicaubarrere.github.io/personal/${lang}/formacion.html`;
+const spanishCanonical = siteUrl('formacion.html');
+const canonical = lang === 'es' ? spanishCanonical : siteUrl(`${lang}/formacion.html`);
 const alternates = [
   { lang: 'es', href: spanishCanonical },
-  { lang: 'en', href: 'https://romicaubarrere.github.io/personal/en/formacion.html' },
-  { lang: 'pt', href: 'https://romicaubarrere.github.io/personal/pt/formacion.html' },
+  { lang: 'en', href: siteUrl('en/formacion.html') },
+  { lang: 'pt', href: siteUrl('pt/formacion.html') },
   { lang: 'x-default', href: spanishCanonical }
 ];
 ---

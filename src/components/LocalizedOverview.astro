@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../utils/urls';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props { lang: 'en' | 'pt' }
@@ -87,4 +88,4 @@ const copy = lang === 'en' ? {
     <a href="mailto:rominacaubarrere@gmail.com">rominacaubarrere@gmail.com</a>
   </section>
 </main>
-<footer class="localized-footer">{copy.footer} · <a href={`/personal/${lang}/${lang === 'en' ? 'privacy' : 'privacidade'}.html`}>{copy.privacy}</a></footer>
+<footer class="localized-footer">{copy.footer} · <a href={sitePath(`${lang}/${lang === 'en' ? 'privacy' : 'privacidade'}.html`)}>{copy.privacy}</a></footer>

@@ -1,0 +1,45 @@
+---
+import { sitePath, siteUrl } from '../../utils/urls';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/ahoramediopor.css';
+import '../../styles/editorial-article.css';
+const title = "Una herramienta que usaba en la facultad acaba de recibir una alerta de seguridad de 10/10 | Romina Caubarrere";
+const description = "Una experiencia con GNS3 y TeamViewer, qué significa CVE-2026-125690 y cómo actualizar los clientes afectados.";
+const canonical = siteUrl('ahora-me-dio-por/teamviewer-alerta-seguridad.html');
+const articleData = {'@context':'https://schema.org','@type':'Article',headline:"Una herramienta que usaba en la facultad acaba de recibir una alerta de seguridad de 10/10",description,datePublished:'2026-12-07',author:{'@type':'Person',name:'Romina Caubarrere'},mainEntityOfPage:canonical,inLanguage:'es-UY'};
+---
+<BaseLayout {title} {description} {canonical} ogType="article">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(articleData)}></script>
+  <a class="skip-link" href="#main-content">Ir al artículo</a>
+  <header class="topbar"><a class="back-studio" href={sitePath('ahora-me-dio-por.html#articulos')}>Ahora me dio por…</a><a class="brand-icon" href={sitePath('ahora-me-dio-por.html')} aria-label="Volver a Ahora me dio por"><img src={sitePath('ahoramediopor/assets/logo.png')} width="38" height="38" alt="" /></a></header>
+  <main id="main-content" class="reading-desk" tabindex="-1">
+    <article class="article-paper">
+      <a class="article-back" href={sitePath('ahora-me-dio-por.html#articulos')}>← Volver a los artículos</a>
+      <p class="hand article-kicker">Actualidad · Ciberseguridad</p>
+      <h1>Una herramienta que usaba en la facultad acaba de recibir una alerta de seguridad de 10/10</h1>
+      <p class="article-byline">Por Romina Caubarrere · <time datetime="2026-12-07">7 de diciembre de 2026</time></p>
+      <div class="article-body">
+<p>Cuando cursaba Infraestructura en la facultad, trabajábamos con GNS3 para simular redes.</p>
+<p>Como estas simulaciones consumían bastantes recursos, terminamos utilizando la computadora de un compañero que tenía un equipo más potente. Nos conectábamos mediante TeamViewer y así podíamos trabajar todos sobre la misma computadora.</p>
+<p>Por eso, cuando vi la alerta de seguridad de TeamViewer, me dio curiosidad entender qué había pasado.</p>
+<h2>¿Qué encontraron?</h2>
+<p>El 7 de diciembre, TeamViewer informó sobre una cadena de vulnerabilidades, identificada como CVE-2026-125690, con la máxima puntuación de gravedad: 10 sobre 10.</p>
+<p>Una cadena de vulnerabilidades implica que distintas fallas pueden combinarse para conseguir un resultado que, por separado, quizás no sería posible.</p>
+<p>En este caso, podrían permitir que un atacante ejecute código a distancia en un dispositivo vulnerable, sin autenticarse y sin necesitar la intervención del usuario.</p>
+<p>Esto se conoce como Remote Code Execution (RCE).</p>
+<h2>¿Significa que ya hubo ataques?</h2>
+<p>No necesariamente. Al publicar el comunicado, TeamViewer informó que no tenía indicios de explotación.</p>
+<h2>¿Qué podemos hacer?</h2>
+<p>Si tenés TeamViewer instalado, revisá tu versión. Para los clientes actuales de escritorio, la versión corregida es la 15.84.7.</p>
+<p>Para otras plataformas, consultá el boletín oficial. Si no podés actualizar inmediatamente, la recomendación del fabricante es detener la aplicación y sus servicios hasta hacerlo.</p>
+<p>Y acá me puse a pensar en todas esas herramientas que instalé durante la facultad para resolver problemas puntuales.</p>
+<p>¿Cuántas seguimos teniendo instaladas, aunque ya no las usemos? ¿Cuántas mantenemos actualizadas?</p>
+<p>A veces, revisar qué tenemos instalado es tan importante como revisar qué estamos instalando.</p>
+<section class="article-sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Fuente</h2><ul><li><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/">Boletín oficial TV-2026-1017 de TeamViewer</a></li></ul></section>
+<p>Información al 7 de diciembre de 2026.</p>
+</div>
+      <p class="hand article-signature">Romi<br/>Ahora me dio por…</p>
+    </article>
+  </main>
+  <footer><p>Un rincón de El estudio de Romi. <a href={sitePath('privacidad.html')}>Privacidad</a></p><a href={sitePath('ahora-me-dio-por.html#articulos')}>Volver a los artículos</a></footer>
+</BaseLayout>

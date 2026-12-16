@@ -1,4 +1,5 @@
 ---
+import { siteUrl } from '../utils/urls';
 import '../styles/brand-tokens.css';
 
 interface Props {
@@ -36,8 +37,8 @@ const {
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
-const siteUrl = Astro.site ?? new URL(canonical);
-const resolvedOgImage = ogImage ?? new URL(`${base}social-preview.png`, siteUrl).href;
+const configuredSite = Astro.site ?? new URL(canonical);
+const resolvedOgImage = ogImage ?? new URL(`${base}social-preview.png`, configuredSite).href;
 const defaultOgImageAlt = {
   es: 'Tarjeta del portfolio de Romina Caubarrere, Project Manager de software.',
   en: 'Portfolio card for Romina Caubarrere, Software Project Manager.',
@@ -50,7 +51,7 @@ const siteName = {
   pt: 'O estúdio da Romi'
 }[lang];
 const buildCommit = import.meta.env.PUBLIC_BUILD_SHA ?? 'local';
-const homeCanonical = 'https://romicaubarrere.github.io/personal/';
+const homeCanonical = siteUrl('');
 const localizedHomes = new Set([homeCanonical, `${homeCanonical}en.html`, `${homeCanonical}pt.html`]);
 const localizedHome = lang === 'en'
   ? `${homeCanonical}en.html`
@@ -118,7 +119,7 @@ const breadcrumbData = !localizedHomes.has(canonical) && !robots.includes('noind
       defer
       src="https://cloud.umami.is/script.js"
       data-website-id="2b78dc4e-aebb-447e-b1d4-948a411e6b81"
-      data-domains="romicaubarrere.github.io"
+      data-domains={new URL(siteUrl()).hostname}
       data-exclude-search="true"
       data-exclude-hash="true"
       data-do-not-track="true"

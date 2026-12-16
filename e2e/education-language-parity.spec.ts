@@ -1,8 +1,9 @@
+import { sitePath } from './site-path';
 import {expect,test} from '@playwright/test';
 for(const lang of ['es','en','pt'] as const){
  test(`shared academic binder · ${lang}`,async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/personal/'+(lang==='es'?'':lang+'/')+'formacion.html');
+  await page.goto(sitePath('')+(lang==='es'?'':lang+'/')+'formacion.html');
   await expect(page.locator('html')).toHaveAttribute('lang',lang);
   await expect(page.locator('.open-folder')).toBeVisible();
   await expect(page.locator('.desk-fern')).toHaveCount(2);
@@ -11,7 +12,7 @@ for(const lang of ['es','en','pt'] as const){
   await expect(page.locator('.semester li')).toHaveCount(45);
   await expect(page.locator('.job-card')).toHaveCount(4);
   await expect(page.locator('.project-sheet')).toHaveCount(4);
-  await expect(page.locator('.extra-note')).toHaveCount(6);
+  await expect(page.locator('.extra-note')).toHaveCount(8);
   const first=page.locator('.semester').first();
   await first.locator('summary').focus();await page.keyboard.press('Enter');
   await expect(first).toHaveAttribute('open','');

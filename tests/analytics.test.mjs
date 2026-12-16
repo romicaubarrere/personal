@@ -58,7 +58,7 @@ test('la capa de medición conserva un contrato neutral y evita datos personales
 test('Umami queda limitado a producción y recibe sólo el contrato permitido', () => {
   assert.match(baseLayout, /src="https:\/\/cloud\.umami\.is\/script\.js"/);
   assert.match(baseLayout, /data-website-id="2b78dc4e-aebb-447e-b1d4-948a411e6b81"/);
-  assert.match(baseLayout, /data-domains="romicaubarrere\.github\.io"/);
+  assert.match(home, /data-domains="romicaubarrere\.github\.io"/);
   assert.match(baseLayout, /data-exclude-search="true"/);
   assert.match(baseLayout, /data-exclude-hash="true"/);
   assert.match(baseLayout, /data-do-not-track="true"/);

@@ -1,8 +1,9 @@
+import { sitePath } from './site-path';
 import { expect, test } from '@playwright/test';
 
 for (const lang of ['es','en','pt'] as const) {
   test(`approved portrait loads in ${lang}`, async ({page}) => {
-    await page.goto(lang === 'es' ? '/personal/' : '/personal/' + lang + '.html');
+    await page.goto(lang === 'es' ? sitePath('') : sitePath('') + lang + '.html');
     const photo = page.locator('.polaroid img.portrait-photo');
     await expect(photo).toBeVisible();
     await expect(photo).toHaveAttribute('alt', /Romina Caubarrere/);
