@@ -141,6 +141,38 @@ jobs:
           path: public-link-review/
           retention-days: 3
 
+  semver-candidate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 22.24.0
+      - run: npm install --global --ignore-scripts npm@11.9.0
+      - name: Generate scoped compatible semver update
+        run: |
+          mkdir -p semver-evidence
+          npm view semver@6 version engines dist.integrity --json > semver-evidence/registry.json
+          npm audit fix --package-lock-only --ignore-scripts --engine-strict || true
+          npm ci --ignore-scripts --engine-strict
+          npm ls semver --all
+          cp package.json package-lock.json semver-evidence/
+          node -e 'const f=require("fs"),c=require("crypto");for(const n of ["package.json","package-lock.json"]){const b=f.readFileSync(n);console.log(n+" SHA256 "+c.createHash("sha256").update(b).digest("hex"));const s=b.toString("base64");for(let i=0;i<s.length;i+=3000)console.log(n+" CHUNK "+i+":"+s.slice(i,i+3000));}'
+          npm audit --json > semver-evidence/audit.json || true
+          npm audit --omit=dev --json > semver-evidence/audit-production.json || true
+          npm audit --audit-level=low
+          npm audit --omit=dev --audit-level=low
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: semver-candidate
+          path: semver-evidence/
+          retention-days: 3
+
   validate-summary:
     name: Validate build
     needs: validate
