@@ -573,9 +573,9 @@
 .pgc .pfoot{margin-top:auto;text-align:center;color:var(--line);font-size:20px;flex-shrink:0}
 .pgc.cover{align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--bc) 24%,transparent),transparent 60%)}
 .pgc.cover .emblem{width:54px;height:54px;border:2px solid var(--bc);border-radius:50%;color:var(--bc);display:grid;place-items:center;font-size:24px;margin-bottom:16px;flex-shrink:0}
-.pgc.cover .ctag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bc)}
+.pgc.cover .ctag{font-size:11px;font-weight:700;color:var(--bc)}
 .pgc.cover h3{font:500 1.9rem/1.08 var(--serif);color:var(--ink);margin:10px 0 8px}
-.pgc.cover .kbig{color:var(--ink-soft)}
+
 .bm-nav,.bm-close,.bm-close-mobile{position:absolute;z-index:7;border:0;border-radius:50%;background:#fbf3e5;color:var(--ink);cursor:pointer;box-shadow:0 7px 18px #0006}
 .bm-nav{top:50%;transform:translateY(-50%);width:52px;height:52px;font-size:26px}
 .bm-nav:disabled{opacity:.48;cursor:default}
@@ -586,18 +586,17 @@
 @media(max-width:720px){
 .bookmodal{height:100dvh;padding:calc(76px + env(safe-area-inset-top)) 10px calc(66px + env(safe-area-inset-bottom));overflow:hidden;overscroll-behavior:contain}
 .bookframe{--pw:44vw;--ph:min(61dvh,430px);width:92vw;max-width:690px;padding:12px 10px 17px;border-radius:14px}
-.bookframe:before{top:12px;bottom:17px;width:16px}
+
 .bookmodal .bk{width:88vw;margin:auto;touch-action:pan-y}
 .pgc{padding:22px clamp(10px,2.8vw,24px);overscroll-behavior:contain}
 .pgc .kbig{font-size:clamp(17px,4.5vw,24px)}
-.pgc.cover .emblem{width:42px;height:42px;font-size:19px;margin-bottom:11px}
-.pgc.cover .ctag{font-size:10px}
+.pgc.cover .emblem{width:42px;height:42px;font-size:19px}
 .pgc.cover h3{font-size:clamp(1.05rem,4.8vw,1.7rem)}
 .bm-nav{width:44px;height:44px;font-size:24px}
 .bm-nav.prev{left:-13px}.bm-nav.next{right:-13px}
 .bm-close{display:none}
-.bm-close-mobile{display:block;top:-56px;right:0;width:46px;height:46px;font-size:0}
-.bm-close-mobile:before{content:"×";font:25px/1 var(--sans)}
+.bm-close-mobile{display:block;top:-56px;right:0;width:46px;height:46px;font-size:12px}
+
 .bm-foot{bottom:-43px;font-size:15px}
 }
 @media(max-width:430px){.bookframe{--pw:45vw;width:95vw;padding-inline:7px}.bookmodal .bk{width:90vw}.bm-nav.prev{left:-10px}.bm-nav.next{right:-10px}}
