@@ -100,6 +100,18 @@ async function verify() {
     if (!response.ok) throw new Error(`asset ${asset}: HTTP ${response.status}`);
   }
 
+  // React book content is hydrated, so its images are not always discovered in HTML attributes.
+  for (const lang of ['es', 'en', 'pt']) {
+    for (const name of ['social', 'performance']) {
+      const url = new URL(`images/project-evidence/${name}-${lang}.svg`, base);
+      const response = await fetch(url, { redirect: 'error' });
+      if (!response.ok || !response.headers.get('content-type')?.includes('image/svg+xml')) throw new Error(`SVG no disponible: ${url.href}`);
+      const svg = await response.text();
+      assertIncludes(svg, '<title id="title">', url.href);
+      assertIncludes(svg, '<desc id="desc">', url.href);
+    }
+  }
+
   const video = await fetch(new URL('ahoramediopor/videos/n5-pedido-de-pausa-v1.mp4', base), {
     headers: { Range: 'bytes=0-1023' }
   });
