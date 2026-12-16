@@ -359,3 +359,7 @@ CI 49791191254 detectó presupuesto CSS, ruta antigua y dos contratos de posici�
 ### Diciembre de 2026 · selector compartido y presupuesto CSS
 
 En #240 se elimina el posicionamiento flotante del selector de Formación y Cómo trabajo, asignándole espacio en el flujo antes del encabezado. Se simplifica el CSS compartido de 1728 a 1415 caracteres fuente (no equivale a tamaño compilado) y se usa alcance global para evitar expansión de selectores scoped. Se añade diagnóstico de bytes por bundle en la prueba existente, manteniendo 112640 bytes como límite. Regresión ES/EN/PT a 320/390/1280 px. CI 49830453580: transition y custom-domain verdes; legacy falla por CSS. Pendiente nueva medición compilada y producción.
+
+### Diciembre de 2026 · verificación de presupuesto y disposición del selector
+
+CI 49858480094: CSS compilado 111983/112640 bytes (657 bytes de margen); 13 bundles medidos. Los contratos de compilación pasan. Las tres variantes fallan únicamente en AUDIT-UI-001 por herencia de flex-direction:column de la navegación móvil. Se restaura explícitamente la fila horizontal y alineación del selector compartido, conservando las pruebas, targets táctiles y espacio propio de páginas internas. Pendiente nueva medición y CI antes de merge.
