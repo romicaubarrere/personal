@@ -19,3 +19,13 @@ Reusable, original templates for software delivery. Adapt them to your team's co
 Record source, date, accountable owner and evidence for each claim. Use explicit PASS/FAIL/BLOCKED/NOT RUN; do not interpret omitted tests as successful. Separate forecasts from commitments, risks from issues, and output from outcome. Avoid tracking individuals through misleading productivity proxies.
 
 Version: draft 0.1. Authoring assistance: AI-assisted drafting for review by Romina Caubarrere. No claim of certification, employer endorsement or production adoption. Publication as a standalone library and licensing remain pending owner review.
+
+## Downloadable templates
+
+Download the raw files from GitHub and make your own copy. Examples are fictional and contain no employer data.
+
+- [raid.csv](templates/raid.csv)
+- [qa-evidence.csv](templates/qa-evidence.csv)
+- [backlog.csv](templates/backlog.csv)
+- [decision.md](templates/decision.md)
+- [status.md](templates/status.md)

@@ -1,0 +1,2 @@
+ID,Type,Description,Probability,Impact,Owner,Action,Due,Status
+EX-R1,Risk,Synthetic test environment unavailable,Medium,High,Demo lead,Prepare fixture,Before release,Open
