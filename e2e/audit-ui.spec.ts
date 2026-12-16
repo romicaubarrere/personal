@@ -21,14 +21,14 @@ test('AUDIT-UI-001 · selector con banderas no tapa controles del menú', async 
       viewportWidth: window.innerWidth,
       width: box.width,
       height: box.height,
-      direction: cs.flexDirection,
-      position: cs.position
+      direction: cs.flexDirection
     };
   });
 
   await expect(switcher.locator('.language-flag')).toHaveCount(3);
-  if (styles.position === 'fixed') expect(styles.top).toBeGreaterThan(styles.viewportHeight / 2);
-  else { expect(styles.position).toBe('relative'); expect(styles.top).toBeGreaterThanOrEqual(0); }
+  if (styles.viewportWidth <= 760) expect(styles.top).toBeLessThan(64);
+  else expect(styles.top).toBeGreaterThan(styles.viewportHeight / 2);
+  expect(styles.top).toBeGreaterThanOrEqual(0);
   expect(styles.bottom).toBeLessThanOrEqual(styles.viewportHeight);
   expect(styles.width).toBeLessThan(styles.viewportWidth);
   expect(styles.direction).toBe('row');

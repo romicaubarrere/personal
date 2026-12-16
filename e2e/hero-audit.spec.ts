@@ -48,3 +48,29 @@ test('HERO-AUDIT · reduced motion elimina el desplazamiento del CTA', async ({ 
   const transform = await cta.evaluate((node) => getComputedStyle(node).transform);
   expect(transform).toBe('none');
 });
+
+for (const [path] of messages) {
+  test(`HERO-AUDIT · mobile controls do not overlap · ${path}`, async ({page}) => {
+    for (const width of [320,390,760]) {
+      await page.setViewportSize({width,height:844});
+      await page.goto(path);
+      const switcher=page.locator('.language-switcher');
+      const portrait=page.locator('.polaroid');
+      const hint=page.locator('.scrollhint');
+      const note=page.locator('.stickynote');
+      const menu=page.locator('.nav-toggle');
+      const overlaps=(a:{x:number,y:number,width:number,height:number},b:{x:number,y:number,width:number,height:number})=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
+      const [s,p,h,n,m]=await Promise.all([switcher,portrait,hint,note,menu].map(x=>x.boundingBox()));
+      expect(s&&p&&h&&n&&m).toBeTruthy();
+      if(!s||!p||!h||!n||!m) throw Error('missing layout');
+      expect(overlaps(s,p)).toBe(false);
+      expect(overlaps(s,m)).toBe(false);
+      expect(overlaps(h,n)).toBe(false);
+      expect(s.x+s.width).toBeLessThanOrEqual(width);
+      await expect(hint).toHaveCSS('color','rgb(48, 37, 27)');
+      await expect(hint).toHaveCSS('background-color','rgb(250, 243, 228)');
+      await expect(hint).toHaveCSS('opacity','1');
+      await expect(switcher.locator('a')).toHaveCount(3);
+    }
+  });
+}
