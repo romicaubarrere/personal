@@ -22,7 +22,7 @@ const links = [
 ] as const;
 ---
 
-<nav class="language-switcher" aria-label={current === 'es' ? 'Elegir idioma' : current === 'en' ? 'Choose language' : 'Escolher idioma'}>
+<nav class:list={["language-switcher", {"home-language-switcher": page === "home"}]} aria-label={current === 'es' ? 'Elegir idioma' : current === 'en' ? 'Choose language' : 'Escolher idioma'}>
   {links.map((link) => (
     <a href={link.href} lang={link.code} hreflang={link.code} aria-current={link.code === current ? 'page' : undefined} title={link.label}>
       <svg class="language-flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
@@ -47,5 +47,6 @@ const links = [
   .language-switcher a:hover,.language-switcher a:focus-visible{top:auto;color:#22432c;background:#e5d6ba;outline:2px solid #3f7d4e;outline-offset:1px}
   .language-switcher a[aria-current="page"]{color:#22432c;border-color:#3f7d4e;background:#edf1e4}
   @media(max-width:760px){.language-switcher{bottom:calc(8px + env(safe-area-inset-bottom));left:calc(8px + env(safe-area-inset-left));gap:2px;padding:3px}.language-switcher a{padding:5px;min-width:44px;min-height:44px}.language-code{font-size:10px}.language-flag{width:21px;height:14px}}
+  @media(max-width:760px){.home-language-switcher{position:absolute;top:calc(8px + env(safe-area-inset-top));bottom:auto;left:calc(8px + env(safe-area-inset-left));max-width:calc(100vw - 130px)}}
   @media(prefers-reduced-motion:reduce){.language-switcher a{transition:none}}
 </style>

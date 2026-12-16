@@ -1,47 +1,52 @@
+---
+interface Props { lang?: 'es' | 'en' | 'pt' }
+const {lang='es'}=Astro.props;
+---
+{lang !== "es" && <span id="strengths" class="work-legacy-anchor" aria-hidden="true"></span>}
 <section class="strengths" id="fortalezas" aria-labelledby="strengths-title">
   <div class="strengths-inner">
     <div class="strengths-sampler reveal" style="--r:-.35deg">
-      <button class="yarn-ball" type="button" aria-label="Hacer rodar el ovillo de crochet" aria-describedby="crochet-status"></button>
-      <span class="yarn-play-note" aria-hidden="true">toc&aacute; el ovillo &nearr;</span>
-      <span class="sr-only" id="crochet-status" aria-live="polite">La muestra est&aacute; lista para explorar.</span>
+      <button class="yarn-ball" type="button" aria-label={lang === 'es' ? "Hacer rodar el ovillo de crochet" : lang === 'en' ? "Roll the crochet yarn ball" : "Fazer o novelo de crochê rolar"} aria-describedby="crochet-status"></button>
+      <span class="yarn-play-note" aria-hidden="true">{lang === 'es' ? <Fragment>toc&aacute; el ovillo &nearr;</Fragment> : lang === 'en' ? "try the yarn ball ↗" : "toque no novelo ↗"}</span>
+      <span class="sr-only" id="crochet-status" aria-live="polite">{lang === 'es' ? <Fragment>La muestra est&aacute; lista para explorar.</Fragment> : lang === 'en' ? "The crochet sample is ready to explore." : "A amostra de crochê está pronta para explorar."}</span>
       <div class="strengths-head">
         <div>
-          <span class="strengths-kicker">cuatro puntos del mismo tejido</span>
-          <h2 id="strengths-title">Lo que <em>aporto</em></h2>
+          <span class="strengths-kicker">{lang === 'es' ? <Fragment>cuatro puntos del mismo tejido</Fragment> : lang === 'en' ? "four stitches in the same fabric" : "quatro pontos do mesmo tecido"}</span>
+          <h2 id="strengths-title">{lang === 'es' ? <Fragment>Lo que </Fragment> : lang === 'en' ? "What I " : "O que eu "}<em>{lang === 'es' ? <Fragment>aporto</Fragment> : lang === 'en' ? "bring" : "trago"}</em></h2>
         </div>
-        <p class="strengths-intro">No son habilidades sueltas. Se combinan para transformar informaci&oacute;n dispersa en decisiones, un plan y un trabajo que el equipo puede sostener.</p>
+        <p class="strengths-intro">{lang === 'es' ? <Fragment>No son habilidades sueltas. Se combinan para transformar informaci&oacute;n dispersa en decisiones, un plan y un trabajo que el equipo puede sostener.</Fragment> : lang === 'en' ? "These are not isolated skills. Together they turn scattered information into decisions, a plan and work the team can sustain." : "Não são habilidades isoladas. Juntas, transformam informações dispersas em decisões, um plano e um trabalho que a equipe consegue sustentar."}</p>
       </div>
       <ul class="strengths-list">
         <li class="strength-row">
-          <button class="crochet-loop" type="button" aria-label="Destacar Organización que sostiene el trabajo" aria-pressed="false"></button>
+          <button class="crochet-loop" type="button" aria-label={lang === 'es' ? "Destacar Organización que sostiene el trabajo" : lang === 'en' ? "Highlight Organization that sustains the work" : "Destacar Organização que sustenta o trabalho"} aria-pressed="false"></button>
           <div class="strength-copy">
-            <h3>Organizaci&oacute;n que sostiene el trabajo</h3>
-            <p>Conecto prioridades, personas, tiempos, dependencias y riesgos. Ordenar no es llenar una herramienta: es hacer visible qu&eacute; importa, qu&eacute; depende de qu&eacute; y cu&aacute;l es el pr&oacute;ximo paso.</p>
+            <h3>{lang === 'es' ? <Fragment>Organizaci&oacute;n que sostiene el trabajo</Fragment> : lang === 'en' ? "Organization that sustains the work" : "Organização que sustenta o trabalho"}</h3>
+            <p>{lang === 'es' ? <Fragment>Conecto prioridades, personas, tiempos, dependencias y riesgos. Ordenar no es llenar una herramienta: es hacer visible qu&eacute; importa, qu&eacute; depende de qu&eacute; y cu&aacute;l es el pr&oacute;ximo paso.</Fragment> : lang === 'en' ? "I connect priorities, people, timelines, dependencies and risks. Organizing is not about filling in a tool: it is about making clear what matters, what depends on what and what comes next." : "Conecto prioridades, pessoas, prazos, dependências e riscos. Organizar não é preencher uma ferramenta: é deixar visível o que importa, o que depende de quê e qual é o próximo passo."}</p>
           </div>
         </li>
         <li class="strength-row">
-          <button class="crochet-loop" type="button" aria-label="Destacar Conversaciones que destraban" aria-pressed="false"></button>
+          <button class="crochet-loop" type="button" aria-label={lang === 'es' ? "Destacar Conversaciones que destraban" : lang === 'en' ? "Highlight Conversations that unblock work" : "Destacar Conversas que destravam o trabalho"} aria-pressed="false"></button>
           <div class="strength-copy">
-            <h3>Conversaciones que destraban</h3>
-            <p>Hago preguntas hasta que supuestos, decisiones y responsables quedan claros. Busco que cada persona sepa qu&eacute; necesita de la otra sin convertir el proceso en burocracia.</p>
+            <h3>{lang === 'es' ? <Fragment>Conversaciones que destraban</Fragment> : lang === 'en' ? "Conversations that unblock work" : "Conversas que destravam o trabalho"}</h3>
+            <p>{lang === 'es' ? <Fragment>Hago preguntas hasta que supuestos, decisiones y responsables quedan claros. Busco que cada persona sepa qu&eacute; necesita de la otra sin convertir el proceso en burocracia.</Fragment> : lang === 'en' ? "I ask questions until assumptions, decisions and owners are clear. I want each person to know what they need from the others without turning the process into bureaucracy." : "Faço perguntas até que premissas, decisões e responsáveis fiquem claros. Quero que cada pessoa saiba o que precisa das outras sem transformar o processo em burocracia."}</p>
           </div>
         </li>
         <li class="strength-row">
-          <button class="crochet-loop" type="button" aria-label="Destacar Criterio de producto" aria-pressed="false"></button>
+          <button class="crochet-loop" type="button" aria-label={lang === 'es' ? "Destacar Criterio de producto" : lang === 'en' ? "Highlight Product judgment" : "Destacar Critério de produto"} aria-pressed="false"></button>
           <div class="strength-copy">
-            <h3>Criterio de producto</h3>
-            <p>Conecto la necesidad detr&aacute;s de un pedido con alcance, requisitos, prioridades y una forma concreta de saber si resolvimos el problema correcto.</p>
+            <h3>{lang === 'es' ? <Fragment>Criterio de producto</Fragment> : lang === 'en' ? "Product judgment" : "Critério de produto"}</h3>
+            <p>{lang === 'es' ? <Fragment>Conecto la necesidad detr&aacute;s de un pedido con alcance, requisitos, prioridades y una forma concreta de saber si resolvimos el problema correcto.</Fragment> : lang === 'en' ? "I connect the need behind a request with scope, requirements, priorities and a concrete way to know whether we solved the right problem." : "Conecto a necessidade por trás de um pedido com escopo, requisitos, prioridades e uma forma concreta de saber se resolvemos o problema certo."}</p>
           </div>
         </li>
         <li class="strength-row">
-          <button class="crochet-loop" type="button" aria-label="Destacar Base técnica y calidad" aria-pressed="false"></button>
+          <button class="crochet-loop" type="button" aria-label={lang === 'es' ? "Destacar Base técnica y calidad" : lang === 'en' ? "Highlight Technical foundation and quality" : "Destacar Base técnica e qualidade"} aria-pressed="false"></button>
           <div class="strength-copy">
-            <h3>Base t&eacute;cnica y calidad</h3>
-            <p>Entiendo c&oacute;mo se construye y se prueba software. Eso me permite discutir factibilidad, riesgos y calidad con quienes lo implementan, y cambia lo que doy por terminado.</p>
+            <h3>{lang === 'es' ? <Fragment>Base t&eacute;cnica y calidad</Fragment> : lang === 'en' ? "Technical foundation and quality" : "Base técnica e qualidade"}</h3>
+            <p>{lang === 'es' ? <Fragment>Entiendo c&oacute;mo se construye y se prueba software. Eso me permite discutir factibilidad, riesgos y calidad con quienes lo implementan, y cambia lo que doy por terminado.</Fragment> : lang === 'en' ? "I understand how software is built and tested. That lets me discuss feasibility, risks and quality with the people implementing it, and changes what I consider done." : "Entendo como o software é construído e testado. Isso me permite discutir viabilidade, riscos e qualidade com quem implementa e muda o que considero concluído."}</p>
           </div>
         </li>
       </ul>
-      <template data-contract-compat><span>Orden en la complejidad</span></template>
+      {lang === 'es' && <template data-contract-compat><span>Orden en la complejidad</span></template>}
     </div>
   </div>
 </section>

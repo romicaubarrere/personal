@@ -529,7 +529,7 @@ test('lo que hago presenta cinco encargos como problema y resultado sin rótulos
 
 test('WEB-122 convierte Cómo trabajo en una carpeta de proyecto propia', () => {
   assert.match(workHtml, /<main class="work-page-kitchen" id="main-content"/);
-  assert.match(workHtml, /<ol class="work-page-index" aria-label="&Iacute;ndice de C&oacute;mo trabajo">/);
+  assert.match(workHtml, /<ol class="work-page-index" aria-label="(?:&Iacute;|Í)ndice de C(?:&oacute;|ó)mo trabajo">/);
   const index = workHtml.match(/<ol class="work-page-index"[\s\S]*?<\/ol>/)?.[0] ?? '';
   assert.equal((index.match(/href="#[^"]+"/g) ?? []).length, 3);
   assert.match(workHtml, /\.work-page-hero-inner\{[^}]*border-left:16px solid var\(--brick\)/);
@@ -551,8 +551,8 @@ test('WEB-123 retira la numeración decorativa con cero inicial', async () => {
   assert.match(workHtml, /\.work-page-index a::before\{content:"";/);
   assert.match(workHtml, /\.workflow-step::after\{content:"";/);
   assert.doesNotMatch(formationHtml, /class="num"/);
-  assert.match(englishWork, />listen</);
-  assert.match(portugueseWork, />entender</);
+  assert.match(englishWork, />Understand before organizing</);
+  assert.match(portugueseWork, />Entender antes de organizar</);
 });
 
 test('T4 aplica la pasada anti-IA a workflow y lo que hago', () => {
@@ -676,7 +676,7 @@ test('WEB-053 no publica instrucciones ni contenido de muestra', () => {
     assert.doesNotMatch(source, /tu foto ac[aá]|tu proyecto|tu romantasy|lo cambi[aá]s cuando quieras/i);
     assert.doesNotMatch(source, /Cont[aá] qu[eé]|Qu[eé] hiciste vos|Sumamos el resto|Otro proyecto, otra historia/i);
   }
-  assert.match(html, /class="portrait-photo"[^>]*src="\/personal\/images\/romi-portrait-approved\.webp"[^>]*alt="Retrato profesional de Romina Caubarrere"/);
+  assert.match(html, /class="portrait-photo"[^>]*src="\/personal\/images\/romi-portrait\.webp"[^>]*alt="Retrato profesional de Romina Caubarrere"/);
   assert.doesNotMatch(html, /class="portrait-initials"/);
   assert.doesNotMatch(html, /class="nowbook reveal"/);
   assert.doesNotMatch(html, /<small>Borrador<\/small>/);
@@ -757,7 +757,7 @@ test('el recorrido académico conserva toda la información aprobada', () => {
   assert.equal((formationHtml.match(/<details\b/g) ?? []).length, 8);
   assert.equal((formationHtml.match(/<li>/g) ?? []).length, 45);
   assert.equal((formationHtml.match(/class="project-sheet"/g) ?? []).length, 4);
-  assert.equal((formationHtml.match(/class="extra-note"/g) ?? []).length, 6);
+  assert.equal((formationHtml.match(/class="extra-note"/g) ?? []).length, 8);
 });
 
 

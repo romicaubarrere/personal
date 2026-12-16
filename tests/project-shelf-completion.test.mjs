@@ -11,7 +11,10 @@ const expectedIds = [
   'monopoly-mobile',
   'portfolio',
   'neruda-digital',
-  'bajamegas'
+  'bajamegas',
+  'bajamegas-pdf',
+  'bajamegas-ocr',
+  'bajamegas-audio'
 ];
 
 test('WEB-135 suma solo casos nuevos con identidad explícita', () => {
