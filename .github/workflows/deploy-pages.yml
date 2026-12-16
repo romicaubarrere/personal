@@ -115,6 +115,32 @@ jobs:
         with:
           path: dist
 
+  public-link-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions: {}
+    steps:
+      - name: Check public URLs without credentials
+        run: |
+          mkdir -p public-link-review
+          printf 'url\tstatus\thttp_code\tfinal_url\n' > public-link-review/results.tsv
+          for url in https://rominacaubarrere.com/ https://romicaubarrere.github.io/bajamegas/ https://github.com/romicaubarrere/personal https://github.com/romicaubarrere/bajamegas https://github.com/romicaubarrere/monopoly-mobile https://github.com/romicaubarrere; do
+            status=PASS
+            result=$(curl --silent --show-error --location --max-redirs 5 --connect-timeout 8 --max-time 20 --output /dev/null --write-out '%{http_code}\t%{url_effective}' "$url") || status=BLOCKED
+            code=$(printf '%s' "$result" | cut -f1)
+            if [ "$status" = PASS ]; then
+              case "$code" in 2??) ;; 429|5??) status=BLOCKED ;; *) status=FAIL ;; esac
+            fi
+            printf '%s\t%s\t%s\n' "$url" "$status" "$result" >> public-link-review/results.tsv
+          done
+          cat public-link-review/results.tsv
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: public-link-review
+          path: public-link-review/
+          retention-days: 3
+
   validate-summary:
     name: Validate build
     needs: validate
