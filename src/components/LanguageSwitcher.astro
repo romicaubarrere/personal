@@ -22,7 +22,7 @@ const links = [
 ] as const;
 ---
 
-<nav class:list={["language-switcher", {"home-language-switcher": page === "home", "inline-language-switcher": page === "work" || page === "education"}]} aria-label={current === 'es' ? 'Elegir idioma' : current === 'en' ? 'Choose language' : 'Escolher idioma'}>
+<nav class:list={["language-switcher", {"home-language-switcher": page === "home", "inline-language-switcher": page === "work" || page === "education" || page === "community" || page === "reading"}]} aria-label={current === 'es' ? 'Elegir idioma' : current === 'en' ? 'Choose language' : 'Escolher idioma'}>
   {links.map((link) => (
     <a href={link.href} lang={link.code} hreflang={link.code} aria-current={link.code === current ? 'page' : undefined} title={link.label}>
       <svg class="language-flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
