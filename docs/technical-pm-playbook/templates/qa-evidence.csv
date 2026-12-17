@@ -1,0 +1,3 @@
+ID,Control,Expected,Result,Evidence,Owner
+EX-Q1,Authorization,Unauthorized access denied,NOT RUN,,Demo QA
+EX-Q2,Booking concurrency,No duplicate allocation,NOT RUN,,Demo QA

@@ -726,14 +726,13 @@ test('cada proyecto puede abrirse y recorrerse desde una URL compartible', () =>
   );
 });
 
-test('el libro muestra una sola página por vez en móvil y conserva el pliego en escritorio', () => {
-  assert.match(
-    html,
-    /@media\(max-width:720px\)\{[\s\S]*?\.bookframe\{width:min\(78vw,350px\);max-height:100%;\}[\s\S]*?\.pg-left\{display:none;\}[\s\S]*?\.leaf\{display:none!important;\}/
-  );
-  assert.match(html, /\.bookmodal\{height:100dvh;[^}]*overscroll-behavior:contain;\}/);
-  assert.match(html, /\.bm-nav\.prev\{left:-18px;\}/);
-  assert.match(html, /\.bm-nav\.next\{right:-18px;\}/);
+test('el libro conserva doble página y animación en todos los tamaños', () => {
+  assert.match(html, /\.bookframe\{[^}]*--pw:320px;[^}]*--ph:452px/);
+  assert.match(html, /@media\(max-width:720px\)\{[\s\S]*?\.bookframe\{[^}]*--pw:44vw/);
+  assert.match(html, /\.leaf\.turn-next\{animation:leaf-turn-next/);
+  assert.match(html, /\.leaf\.turn-prev\{animation:leaf-turn-prev/);
+  assert.doesNotMatch(html, /\.pg-left\{display:none/);
+  assert.doesNotMatch(html, /\.leaf\{display:none!important/);
   assert.match(projectIslandSource, /window\.matchMedia\('\(max-width: 720px\)'\)/);
   assert.match(projectIslandSource, /const delta = direction === 'next' \? 1 : -1/);
   assert.match(projectIslandSource, /const visibleLeftIndex = turn === 'prev'/);
@@ -747,9 +746,9 @@ test('el libro muestra una sola página por vez en móvil y conserva el pliego e
 });
 
 test('WEB-124 mantiene el cierre del proyecto dentro del área segura móvil', () => {
-  assert.match(html, /\.bm-close-mobile\{display:block;position:fixed;[^}]*bottom:max\(12px,env\(safe-area-inset-bottom\)\);[^}]*min-height:44px;/);
-  assert.doesNotMatch(html, /\.bm-close-mobile\{[^}]*bottom:-72px/);
-  assert.match(html, /@media\(max-width:720px\) and \(max-height:470px\)\{[\s\S]*?\.pg\{height:280px;\}/);
+  assert.match(html, /\.bm-close-mobile\{display:block;top:-56px;right:0;width:46px;height:46px/);
+  assert.match(html, /\.bookmodal\{height:100dvh;[^}]*env\(safe-area-inset-top\)[^}]*env\(safe-area-inset-bottom\)/);
+  assert.match(html, /@media\(max-width:720px\) and \(max-height:470px\)\{[\s\S]*?\.bookframe\{--ph:280px/);
   assert.match(projectIslandSource, /className="bm-backdrop" data-close onClick=\{\(\) => closeBook\(\)\}/);
 });
 

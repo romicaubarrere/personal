@@ -33,14 +33,36 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 22.19.0
+          node-version: 22.24.0
           cache: npm
 
       - name: Activate pinned npm
         run: npm install --global --ignore-scripts npm@11.9.0 && test "$(npm --version)" = "11.9.0"
 
       - name: Install dependencies
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --engine-strict
+
+      - name: Audit dependency tree
+        if: matrix.mode == 'legacy'
+        run: |
+          mkdir -p security-evidence
+          npm audit --json > security-evidence/npm-audit.json || audit_status=$?
+          npm audit --omit=dev --json > security-evidence/npm-audit-production.json || production_status=$?
+          node -e 'for(const f of ["npm-audit.json","npm-audit-production.json"]){const a=require("./security-evidence/"+f);if(a.error||!a.metadata)throw Error(JSON.stringify(a.error||"missing audit metadata"));console.log(f,JSON.stringify(a.metadata.vulnerabilities));for(const [n,v] of Object.entries(a.vulnerabilities||{}))console.log(n,v.severity,v.range,JSON.stringify(v.fixAvailable));}'
+      - name: Upload dependency audit
+        if: always() && matrix.mode == 'legacy'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: dependency-audit
+          path: security-evidence/
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Enforce zero known dependency vulnerabilities
+        if: matrix.mode == 'legacy'
+        run: |
+          npm audit --audit-level=low
+          npm audit --omit=dev --audit-level=low
 
       - name: Build Astro site
         env:
@@ -60,7 +82,11 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
 
+      - name: Install isolated accessibility tooling
+        run: npm install --prefix /tmp/portfolio-axe --ignore-scripts --save-exact axe-core@4.10.3
       - name: Test Chromium Firefox and WebKit
+        env:
+          PORTFOLIO_AXE_PATH: /tmp/portfolio-axe/node_modules/axe-core/axe.min.js
         run: npm run test:e2e
 
       - name: Upload visual QA checkpoints
@@ -88,6 +114,32 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
+
+  public-link-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions: {}
+    steps:
+      - name: Check public URLs without credentials
+        run: |
+          mkdir -p public-link-review
+          printf 'url\tstatus\thttp_code\tfinal_url\n' > public-link-review/results.tsv
+          for url in https://rominacaubarrere.com/ https://romicaubarrere.github.io/bajamegas/ https://github.com/romicaubarrere/personal https://github.com/romicaubarrere/bajamegas https://github.com/romicaubarrere/monopoly-mobile https://github.com/romicaubarrere; do
+            status=PASS
+            result=$(curl --silent --show-error --location --max-redirs 5 --connect-timeout 8 --max-time 20 --output /dev/null --write-out '%{http_code}\t%{url_effective}' "$url") || status=BLOCKED
+            code=$(printf '%s' "$result" | cut -f1)
+            if [ "$status" = PASS ]; then
+              case "$code" in 2??) ;; 429|5??) status=BLOCKED ;; *) status=FAIL ;; esac
+            fi
+            printf '%s\t%s\t%s\n' "$url" "$status" "$result" >> public-link-review/results.tsv
+          done
+          cat public-link-review/results.tsv
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: public-link-review
+          path: public-link-review/
+          retention-days: 3
 
   validate-summary:
     name: Validate build
@@ -140,7 +192,7 @@ jobs:
       - name: Setup Node.js for production screenshots
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 22.19.0
+          node-version: 22.24.0
           cache: npm
 
       - name: Activate pinned npm for visual verification
