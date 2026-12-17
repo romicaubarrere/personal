@@ -25,12 +25,12 @@ test('WEB-135 · JavaMoment abre como caso navegable y conserva su evidencia', a
   await expect(dialog).toContainText(/2022|datos de campo|Information Technology|Tecnologías de la Información/i);
 });
 
-test('WEB-135 · el juego mobile se presenta explícitamente como trabajo activo', async ({ page }) => {
+test('WEB-135 · el juego mobile se presenta explícitamente como trabajo pausado', async ({ page }) => {
   await page.goto(sitePath('#project=monopoly-mobile&page=5'));
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('Juego mobile de tablero uruguayo');
-  await expect(dialog).toContainText(/desarrollo activo|en desarrollo|active development/i);
+  await expect(dialog).toContainText(/en pausa|on hold|em pausa/i);
   await expect(dialog).toContainText(/no lo presento como un producto terminado|not present it as a finished product/i);
 });
 
@@ -45,11 +45,11 @@ test('WEB-135 · móvil conserva scroll horizontal y acceso a los casos nuevos',
 });
 
 for (const lang of ['es','en','pt'] as const) {
-  test(`Bajamegas case · ${lang}`, async ({page})=>{
+  test(`Cajito case · ${lang}`, async ({page})=>{
     await page.goto((lang==='es'?sitePath(''):sitePath('')+lang+'.html')+'#project=bajamegas&page=0');
     const dialog=page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText('Bajamegas');
+    await expect(dialog).toContainText('Cajito');
     await expect(page.locator('#proyectos .spine[data-project="bajamegas"]')).toHaveCount(1);
   });
 }
@@ -73,14 +73,14 @@ for (const lang of ['es','en','pt'] as const) {
 }
 
 for (const lang of ['es','en','pt'] as const) {
-  test(`Bajamegas collection · ${lang}`, async ({page}) => {
+  test(`Cajito collection · ${lang}`, async ({page}) => {
     const home = lang==='es'?sitePath(''):sitePath('')+lang+'.html';
     await page.goto(home);
     for (const id of ['bajamegas','bajamegas-pdf','bajamegas-ocr','bajamegas-audio']) {
       await expect(page.locator(`#proyectos .spine[data-project="${id}"]`)).toHaveCount(1);
       await page.goto(home+`#project=${id}&page=0`);
       await expect(page.getByRole('dialog')).toBeVisible();
-      await expect(page.getByRole('dialog')).toContainText('Bajamegas');
+      await expect(page.getByRole('dialog')).toContainText('Cajito');
     }
   });
 }

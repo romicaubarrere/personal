@@ -72,13 +72,13 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     color: '#cf9a3f',
     title: 'Juego mobile de tablero uruguayo',
     subtitle: 'producto, reglas, UX y arquitectura avanzando en paralelo',
-    summary: 'Proyecto personal en desarrollo: un juego mobile multijugador construido con Flutter/Dart y una arquitectura que separa dominio, contratos y backend.',
+    summary: 'Proyecto personal en pausa: un juego mobile multijugador construido con Flutter/Dart y una arquitectura que separa dominio, contratos y backend.',
     sections: {
       context: 'Después de terminar la carrera empecé a construir un juego mobile de tablero con identidad uruguaya. Lo estoy tratando como un producto completo: research, alcance, reglas, UX/UI, arquitectura, QA, riesgos, métricas y documentación.',
       challenge: 'Un juego de reglas conocidas parece simple hasta que hay que convertir cada excepción en un contrato determinista, resolver multiplayer, reconexión, persistencia y mantener la experiencia entendible en una pantalla chica.',
       role: 'Es un proyecto propio. Llevo producto y coordinación cross-stream y trabajo también sobre diseño, QA governance, documentación y DevOps, mientras separo explícitamente ownership de Engine, UX y Backend para evitar mezclar decisiones.',
       decisions: '<strong>Arquitectura y reglas.</strong> Flutter consume snapshots públicos y envía comandos; Engine en Dart decide dinero, dados, turnos y propiedades. Contratos canónicos y adaptador HTTP separan cliente y autoridad. Firebase Auth y Firestore se prueban en emuladores; las transacciones de salas y operaciones deterministas tienen evidencia de concurrencia. La validación RS256 y la separación de secretos del snapshot público están implementadas. El tablero definitivo y la economía balanceada permanecen pendientes.<br><br>El repositorio usa un cliente Flutter, un dominio de gameplay puro en Dart, contratos canónicos separados y un boundary de backend independiente del transporte. El nombre de desarrollo no está codificado en los paquetes para conservar la posibilidad de rebranding antes de una distribución externa.<br><br><a href="https://github.com/romicaubarrere/monopoly-mobile" target="_blank" rel="noopener noreferrer">Ver repositorio público ↗</a>',
-      results: 'El proyecto está en desarrollo activo. Ya tiene workspace técnico, gates de Foundation y una separación explícita entre cliente, reglas de dominio, contratos y composición del backend; no lo presento como un producto terminado.<br><br><strong>UX y calidad.</strong> El repositorio contiene superficies de salas, tablero, subastas, negociación y reconexión, goldens y pruebas de widgets en cuatro tamaños con texto al 130%. La analítica usa diez eventos tipados, deduplicación local y un sink desacoplado; no implica telemetría productiva. El SDK fijado, preflight y CI con emuladores sostienen la entrega. No afirmo pruebas físicas de accesibilidad ni lanzamiento comercial.'
+      results: 'El proyecto está en pausa, con intención de retomarlo. Ya tiene workspace técnico, gates de Foundation y una separación explícita entre cliente, reglas de dominio, contratos y composición del backend; no lo presento como un producto terminado.<br><br><strong>UX y calidad.</strong> El repositorio contiene superficies de salas, tablero, subastas, negociación y reconexión, goldens y pruebas de widgets en cuatro tamaños con texto al 130%. La analítica usa diez eventos tipados, deduplicación local y un sink desacoplado; no implica telemetría productiva. El SDK fijado, preflight y CI con emuladores sostienen la entrega. No afirmo pruebas físicas de accesibilidad ni lanzamiento comercial.'
     }
   },
   {
@@ -105,19 +105,19 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   "spineClass": "s5",
   "bands": 1,
   "color": "#657249",
-  "spineLabel": "Bajamegas",
-  "ariaLabel": "Abrir proyecto: Bajamegas · Multimedia",
-  "tag": "Colección Bajamegas · módulo",
-  "title": "Bajamegas · Multimedia",
+  "spineLabel": "Cajito",
+  "ariaLabel": "Abrir proyecto: Cajito · Multimedia",
+  "tag": "Colección Cajito · módulo",
+  "title": "Cajito · Multimedia",
   "subtitle": "Compresión de video sin subir archivos",
-  "summary": "Bajamegas nació para resolver tareas cotidianas sin suscripciones ni cargas a servidores. Hoy es una suite de cuatro módulos.",
+  "summary": "Cajito (antes Bajamegas) nació para resolver tareas cotidianas sin suscripciones, con procesamiento local y servicios externos identificados por separado. Hoy es una suite de cuatro módulos.",
   "sections": {
-    "context": "Bajamegas nació para resolver tareas cotidianas sin suscripciones ni cargas a servidores. Hoy es una suite de cuatro módulos.",
+    "context": "Cajito (antes Bajamegas) nació para resolver tareas cotidianas sin suscripciones, con procesamiento local y servicios externos identificados por separado. Hoy es una suite de cuatro módulos.",
     "challenge": "Resolver tareas intensivas dentro de los límites del navegador; las bibliotecas y modelos externos requieren conexión.",
     "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
     "decisions": "Compresión por tamaño objetivo aproximado y resolución. MP4 H.264/AAC si el navegador lo admite, WebM como alternativa. El procesamiento es local y requiere mantener la pestaña visible.",
     "results": "Las pruebas documentadas cubren presupuesto de tamaño, orientación, resolución y entradas inválidas.",
-    "learnings": "Colección Bajamegas · módulo Multimedia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+    "learnings": "Colección Cajito · módulo Multimedia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
   }
 },
 {
@@ -126,9 +126,9 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   "bands": 1,
   "color": "#8f4230",
   "spineLabel": "PDF y documentos",
-  "ariaLabel": "Abrir proyecto: Bajamegas · PDF y documentos",
-  "tag": "Colección Bajamegas · módulo",
-  "title": "Bajamegas · PDF y documentos",
+  "ariaLabel": "Abrir proyecto: Cajito · PDF y documentos",
+  "tag": "Colección Cajito · módulo",
+  "title": "Cajito · PDF y documentos",
   "subtitle": "Convertir y editar documentos localmente",
   "summary": "Convertir PDF, EPUB sin DRM, MD, DOCX, TXT y HTML; unir, dividir, rotar, extraer, reordenar y comprimir PDF, además de convertir imágenes.",
   "sections": {
@@ -137,7 +137,7 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
     "decisions": "PDF.js, PDF-lib, JSZip y pdfmake; PDF hasta 200 MiB para conversión. La conversión textual no conserva tablas, imágenes ni diseño exacto; rasterizar puede perder accesibilidad y firmas digitales.",
     "results": "Las herramientas permiten organizar páginas y exportar documentos sin enviar los originales a servidores.",
-    "learnings": "Colección Bajamegas · módulo PDF y documentos. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+    "learnings": "Colección Cajito · módulo PDF y documentos. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
   }
 },
 {
@@ -146,9 +146,9 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   "bands": 1,
   "color": "#cf9a3f",
   "spineLabel": "Libros y OCR",
-  "ariaLabel": "Abrir proyecto: Bajamegas · Libros y OCR",
-  "tag": "Colección Bajamegas · módulo",
-  "title": "Bajamegas · Libros y OCR",
+  "ariaLabel": "Abrir proyecto: Cajito · Libros y OCR",
+  "tag": "Colección Cajito · módulo",
+  "title": "Cajito · Libros y OCR",
   "subtitle": "Preparar lecturas digitales",
   "summary": "Convertir libros a EPUB para Kindle y consultar la guía Kobo; recuperar texto de escaneos.",
   "sections": {
@@ -157,7 +157,7 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
     "decisions": "PDF.js y Tesseract.js en un worker reutilizado; procesamiento secuencial en tandas de 500 páginas, rotación, orden de lectura, progreso y cancelación.",
     "results": "Se documentó la conversión de 1.201 páginas a un único EPUB. El OCR en español o inglés es aproximado; no sustituye una revisión editorial.",
-    "learnings": "Colección Bajamegas · módulo Libros y OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+    "learnings": "Colección Cajito · módulo Libros y OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
   }
 },
 {
@@ -166,9 +166,9 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   "bands": 1,
   "color": "#3c7549",
   "spineLabel": "Audio e IA",
-  "ariaLabel": "Abrir proyecto: Bajamegas · Audio e IA",
-  "tag": "Colección Bajamegas · módulo",
-  "title": "Bajamegas · Audio e IA",
+  "ariaLabel": "Abrir proyecto: Cajito · Audio e IA",
+  "tag": "Colección Cajito · módulo",
+  "title": "Cajito · Audio e IA",
   "subtitle": "Transcribir en el navegador",
   "summary": "Transcribir audio o la pista de audio de un video sin enviar contenido a un servidor.",
   "sections": {
@@ -177,7 +177,7 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
     "decisions": "Whisper tiny multilingüe cuantizado, Transformers.js, Web Worker y WASM. Hasta 100 MB y 30 minutos; modelo descargado de Hugging Face.",
     "results": "Edición de texto y segmentos, cancelación, exportación TXT/SRT/VTT. No identifica hablantes y los tiempos son aproximados.",
-    "learnings": "Colección Bajamegas · módulo Audio e IA. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+    "learnings": "Colección Cajito · módulo Audio e IA. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
   }
 },
   {
@@ -232,26 +232,26 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
   }
 },
     'bajamegas': {
-  "spineLabel": "Bajamegas",
-  "ariaLabel": "Open project: Bajamegas · Multimedia",
-  "tag": "Bajamegas collection · module",
-  "title": "Bajamegas · Multimedia",
+  "spineLabel": "Cajito",
+  "ariaLabel": "Open project: Cajito · Multimedia",
+  "tag": "Cajito collection · module",
+  "title": "Cajito · Multimedia",
   "subtitle": "Compress video without uploading files",
-  "summary": "Bajamegas began with everyday file tasks without subscriptions or server uploads. It has evolved into a four-module toolkit.",
+  "summary": "Cajito (formerly Bajamegas) began with everyday file tasks without subscriptions, with local processing and separately identified external services. It has evolved into a four-module toolkit.",
   "sections": {
-    "context": "Bajamegas began with everyday file tasks without subscriptions or server uploads. It has evolved into a four-module toolkit.",
+    "context": "Cajito (formerly Bajamegas) began with everyday file tasks without subscriptions, with local processing and separately identified external services. It has evolved into a four-module toolkit.",
     "challenge": "Handle intensive tasks within browser limits; external libraries and models require a connection.",
     "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
     "decisions": "Approximate target-size and resolution controls. MP4 H.264/AAC where supported, WebM otherwise. Local processing requires keeping the tab visible.",
     "results": "Documented tests cover size budgets, orientation, resolution and invalid inputs.",
-    "learnings": "Bajamegas collection · module Multimedia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+    "learnings": "Cajito collection · module Multimedia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
   }
 },
     'bajamegas-pdf': {
   "spineLabel": "PDF and documents",
-  "ariaLabel": "Open project: Bajamegas · PDF and documents",
-  "tag": "Bajamegas collection · module",
-  "title": "Bajamegas · PDF and documents",
+  "ariaLabel": "Open project: Cajito · PDF and documents",
+  "tag": "Cajito collection · module",
+  "title": "Cajito · PDF and documents",
   "subtitle": "Convert and edit documents locally",
   "summary": "Convert PDF, DRM-free EPUB, MD, DOCX, TXT and HTML; merge, split, rotate, extract, reorder and compress PDFs, and convert images.",
   "sections": {
@@ -260,14 +260,14 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
     "decisions": "PDF.js, PDF-lib, JSZip and pdfmake; PDF conversion supports up to 200 MiB. Text conversion does not preserve tables, images or exact layout; rasterization can lose accessibility and signatures.",
     "results": "Tools organize pages and export documents without uploading originals.",
-    "learnings": "Bajamegas collection · module PDF and documents. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+    "learnings": "Cajito collection · module PDF and documents. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
   }
 },
     'bajamegas-ocr': {
   "spineLabel": "Books and OCR",
-  "ariaLabel": "Open project: Bajamegas · Books and OCR",
-  "tag": "Bajamegas collection · module",
-  "title": "Bajamegas · Books and OCR",
+  "ariaLabel": "Open project: Cajito · Books and OCR",
+  "tag": "Cajito collection · module",
+  "title": "Cajito · Books and OCR",
   "subtitle": "Prepare digital reading material",
   "summary": "Convert books to EPUB for Kindle, consult the Kobo guide and recover scanned text.",
   "sections": {
@@ -276,14 +276,14 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
     "decisions": "PDF.js and Tesseract.js with a reused worker; sequential batches of 500 pages, rotation, reading order, progress and cancellation.",
     "results": "A 1,201-page PDF conversion to one EPUB is documented. Spanish or English OCR is approximate and does not replace editorial review.",
-    "learnings": "Bajamegas collection · module Books and OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+    "learnings": "Cajito collection · module Books and OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
   }
 },
     'bajamegas-audio': {
   "spineLabel": "Audio and AI",
-  "ariaLabel": "Open project: Bajamegas · Audio and AI",
-  "tag": "Bajamegas collection · module",
-  "title": "Bajamegas · Audio and AI",
+  "ariaLabel": "Open project: Cajito · Audio and AI",
+  "tag": "Cajito collection · module",
+  "title": "Cajito · Audio and AI",
   "subtitle": "Transcribe in the browser",
   "summary": "Transcribe audio or a video's audio track without uploading content.",
   "sections": {
@@ -292,7 +292,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
     "decisions": "Quantized multilingual Whisper tiny, Transformers.js, Web Worker and WASM. Up to 100 MB and 30 minutes; model downloaded from Hugging Face.",
     "results": "Text and segment editing, cancellation and TXT/SRT/VTT exports. No speaker identification; timestamps are approximate.",
-    "learnings": "Bajamegas collection · module Audio and AI. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+    "learnings": "Cajito collection · module Audio and AI. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
   }
 },
     javamoment: {
@@ -309,13 +309,13 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     'monopoly-mobile': {
       spineLabel: 'Mobile game', ariaLabel: 'Open project: multiplayer mobile board game', tag: 'Own product · mobile · 2026',
       title: 'Uruguayan mobile board game', subtitle: 'product, rules, UX and architecture moving in parallel',
-      summary: 'Personal project in active development: a multiplayer mobile game built with Flutter/Dart and an architecture separating domain, canonical contracts and backend.',
+      summary: 'Personal project on hold: a multiplayer mobile game built with Flutter/Dart and an architecture separating domain, canonical contracts and backend.',
       sections: {
         context: 'After finishing my degree I started building a mobile board game with a Uruguayan identity. I am treating it as a complete product: research, scope, rules, UX/UI, architecture, QA, risks, metrics and documentation.',
         challenge: 'A familiar ruleset looks simple until every exception must become a deterministic contract, multiplayer and reconnection need to work, state must persist and the experience still has to make sense on a small screen.',
         role: 'It is my own project. I own product and cross-stream coordination and also work on design, QA governance, documentation and DevOps, while keeping explicit ownership boundaries for Engine, UX and Backend.',
         decisions: '<strong>Architecture and rules.</strong> Flutter consumes public snapshots and sends commands; the Dart Engine owns money, dice, turns and properties. Canonical contracts and an HTTP adapter separate client and authority. Firebase Auth and Firestore are tested in emulators; room transactions and deterministic operations have concurrency evidence. RS256 verification and separation of secrets from public snapshots are implemented. The final board and balanced economy remain pending.<br><br>The repository uses a Flutter client, a pure-Dart gameplay domain, separate canonical contracts and a transport-neutral backend boundary. The development product name is not encoded in package identifiers so rebranding remains possible before external distribution.<br><br><a href="https://github.com/romicaubarrere/monopoly-mobile" target="_blank" rel="noopener noreferrer">View public repository ↗</a>',
-        results: 'The project is under active development. It already has a technical workspace, Foundation gates and explicit separation between client, domain rules, contracts and backend composition; I do not present it as a finished product.<br><br><strong>UX and quality.</strong> The repository contains room, board, auction, trading and reconnection surfaces, goldens and widget tests at four screen sizes with 130% text scaling. Analytics uses ten typed events, local deduplication and a decoupled sink; this is not production telemetry. A pinned SDK, preflight and emulator CI support delivery. I do not claim physical-device accessibility testing or a commercial launch.'
+        results: 'The project is on hold, with plans to resume. It already has a technical workspace, Foundation gates and explicit separation between client, domain rules, contracts and backend composition; I do not present it as a finished product.<br><br><strong>UX and quality.</strong> The repository contains room, board, auction, trading and reconnection surfaces, goldens and widget tests at four screen sizes with 130% text scaling. Analytics uses ten typed events, local deduplication and a decoupled sink; this is not production telemetry. A pinned SDK, preflight and emulator CI support delivery. I do not claim physical-device accessibility testing or a commercial launch.'
       }
     },
     portfolio: {
@@ -372,26 +372,26 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
   }
 },
     'bajamegas': {
-  "spineLabel": "Bajamegas",
-  "ariaLabel": "Abrir proyecto: Bajamegas · Multimídia",
-  "tag": "Coleção Bajamegas · módulo",
-  "title": "Bajamegas · Multimídia",
+  "spineLabel": "Cajito",
+  "ariaLabel": "Abrir proyecto: Cajito · Multimídia",
+  "tag": "Coleção Cajito · módulo",
+  "title": "Cajito · Multimídia",
   "subtitle": "Comprimir vídeos sem enviar arquivos",
-  "summary": "Bajamegas nasceu para tarefas cotidianas sem assinaturas ou uploads. Evoluiu para uma suíte de quatro módulos.",
+  "summary": "Cajito (antes Bajamegas) nasceu para tarefas cotidianas sem assinaturas, com processamento local e serviços externos identificados separadamente. Evoluiu para uma suíte de quatro módulos.",
   "sections": {
-    "context": "Bajamegas nasceu para tarefas cotidianas sem assinaturas ou uploads. Evoluiu para uma suíte de quatro módulos.",
+    "context": "Cajito (antes Bajamegas) nasceu para tarefas cotidianas sem assinaturas, com processamento local e serviços externos identificados separadamente. Evoluiu para uma suíte de quatro módulos.",
     "challenge": "Resolver tarefas intensivas dentro dos limites do navegador; bibliotecas e modelos externos exigem conexão.",
     "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
     "decisions": "Controle de tamanho aproximado e resolução. MP4 H.264/AAC quando suportado, WebM como alternativa. Processamento local com a aba visível.",
     "results": "Testes documentados cobrem orçamento de tamanho, orientação, resolução e entradas inválidas.",
-    "learnings": "Coleção Bajamegas · módulo Multimídia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+    "learnings": "Coleção Cajito · módulo Multimídia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
   }
 },
     'bajamegas-pdf': {
   "spineLabel": "PDF e documentos",
-  "ariaLabel": "Abrir proyecto: Bajamegas · PDF e documentos",
-  "tag": "Coleção Bajamegas · módulo",
-  "title": "Bajamegas · PDF e documentos",
+  "ariaLabel": "Abrir proyecto: Cajito · PDF e documentos",
+  "tag": "Coleção Cajito · módulo",
+  "title": "Cajito · PDF e documentos",
   "subtitle": "Converter e editar documentos localmente",
   "summary": "Converter PDF, EPUB sem DRM, MD, DOCX, TXT e HTML; unir, dividir, girar, extrair, reordenar e comprimir PDF, além de converter imagens.",
   "sections": {
@@ -400,14 +400,14 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
     "decisions": "PDF.js, PDF-lib, JSZip e pdfmake; PDF até 200 MiB para conversão. Conversão textual não preserva tabelas, imagens ou layout exato; rasterização pode perder acessibilidade e assinaturas.",
     "results": "As ferramentas organizam páginas e exportam documentos sem enviar os originais.",
-    "learnings": "Coleção Bajamegas · módulo PDF e documentos. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+    "learnings": "Coleção Cajito · módulo PDF e documentos. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
   }
 },
     'bajamegas-ocr': {
   "spineLabel": "Livros e OCR",
-  "ariaLabel": "Abrir proyecto: Bajamegas · Livros e OCR",
-  "tag": "Coleção Bajamegas · módulo",
-  "title": "Bajamegas · Livros e OCR",
+  "ariaLabel": "Abrir proyecto: Cajito · Livros e OCR",
+  "tag": "Coleção Cajito · módulo",
+  "title": "Cajito · Livros e OCR",
   "subtitle": "Preparar leituras digitais",
   "summary": "Converter livros para EPUB para Kindle, consultar o guia Kobo e recuperar texto digitalizado.",
   "sections": {
@@ -416,14 +416,14 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
     "decisions": "PDF.js e Tesseract.js com worker reutilizado; lotes sequenciais de 500 páginas, rotação, ordem de leitura, progresso e cancelamento.",
     "results": "Conversão documentada de 1.201 páginas em um EPUB. OCR em espanhol ou inglês é aproximado e não substitui revisão editorial.",
-    "learnings": "Coleção Bajamegas · módulo Livros e OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+    "learnings": "Coleção Cajito · módulo Livros e OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
   }
 },
     'bajamegas-audio': {
   "spineLabel": "Áudio e IA",
-  "ariaLabel": "Abrir proyecto: Bajamegas · Áudio e IA",
-  "tag": "Coleção Bajamegas · módulo",
-  "title": "Bajamegas · Áudio e IA",
+  "ariaLabel": "Abrir proyecto: Cajito · Áudio e IA",
+  "tag": "Coleção Cajito · módulo",
+  "title": "Cajito · Áudio e IA",
   "subtitle": "Transcrever no navegador",
   "summary": "Transcrever áudio ou a faixa de áudio de um vídeo sem enviar conteúdo.",
   "sections": {
@@ -432,7 +432,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
     "decisions": "Whisper tiny multilíngue quantizado, Transformers.js, Web Worker e WASM. Até 100 MB e 30 minutos; modelo baixado do Hugging Face.",
     "results": "Edição de texto e segmentos, cancelamento e exportação TXT/SRT/VTT. Não identifica falantes e os tempos são aproximados.",
-    "learnings": "Coleção Bajamegas · módulo Áudio e IA. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+    "learnings": "Coleção Cajito · módulo Áudio e IA. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
   }
 },
     javamoment: {
@@ -449,13 +449,13 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     'monopoly-mobile': {
       spineLabel: 'Jogo mobile', ariaLabel: 'Abrir projeto: jogo mobile multiplayer', tag: 'Produto próprio · mobile · 2026', title: 'Jogo mobile de tabuleiro uruguaio',
       subtitle: 'produto, regras, UX e arquitetura avançando em paralelo',
-      summary: 'Projeto pessoal em desenvolvimento: um jogo mobile multiplayer em Flutter/Dart com arquitetura que separa domínio, contratos canônicos e backend.',
+      summary: 'Projeto pessoal em pausa: um jogo mobile multiplayer em Flutter/Dart com arquitetura que separa domínio, contratos canônicos e backend.',
       sections: {
         context: 'Depois de terminar a graduação comecei a construir um jogo mobile de tabuleiro com identidade uruguaia. Estou tratando o trabalho como produto completo: pesquisa, escopo, regras, UX/UI, arquitetura, QA, riscos, métricas e documentação.',
         challenge: 'Um conjunto de regras conhecido parece simples até que cada exceção precisa virar um contrato determinístico, multiplayer e reconexão precisam funcionar, o estado precisa persistir e a experiência ainda deve ser clara em uma tela pequena.',
         role: 'É um projeto próprio. Sou responsável por produto e coordenação cross-stream e também trabalho em design, governança de QA, documentação e DevOps, mantendo ownership explícito de Engine, UX e Backend.',
         decisions: '<strong>Arquitetura e regras.</strong> Flutter consome snapshots públicos e envia comandos; o Engine em Dart controla dinheiro, dados, turnos e propriedades. Contratos canônicos e adaptador HTTP separam cliente e autoridade. Firebase Auth e Firestore são testados em emuladores; transações de salas e operações determinísticas têm evidência de concorrência. A validação RS256 e a separação de segredos dos snapshots públicos estão implementadas. Tabuleiro definitivo e economia balanceada permanecem pendentes.<br><br>O repositório usa cliente Flutter, domínio de gameplay puro em Dart, contratos canônicos separados e um boundary de backend independente de transporte. O nome de desenvolvimento não está nos identificadores dos pacotes para manter a possibilidade de rebranding.<br><br><a href="https://github.com/romicaubarrere/monopoly-mobile" target="_blank" rel="noopener noreferrer">Ver repositório público ↗</a>',
-        results: 'O projeto está em desenvolvimento ativo. Já conta com workspace técnico, gates de Foundation e separação explícita entre cliente, regras de domínio, contratos e composição do backend; não o apresento como produto finalizado.<br><br><strong>UX e qualidade.</strong> O repositório contém interfaces de salas, tabuleiro, leilões, negociação e reconexão, goldens e testes de widgets em quatro tamanhos com texto a 130%. A análise usa dez eventos tipados, deduplicação local e sink desacoplado; não representa telemetria de produção. SDK fixado, preflight e CI com emuladores sustentam a entrega. Não afirmo testes físicos de acessibilidade nem lançamento comercial.'
+        results: 'O projeto está em pausa, com intenção de retomá-lo. Já conta com workspace técnico, gates de Foundation e separação explícita entre cliente, regras de domínio, contratos e composição do backend; não o apresento como produto finalizado.<br><br><strong>UX e qualidade.</strong> O repositório contém interfaces de salas, tabuleiro, leilões, negociação e reconexão, goldens e testes de widgets em quatro tamanhos com texto a 130%. A análise usa dez eventos tipados, deduplicação local e sink desacoplado; não representa telemetria de produção. SDK fixado, preflight e CI com emuladores sustentam a entrega. Não afirmo testes físicos de acessibilidade nem lançamento comercial.'
       }
     },
     portfolio: {

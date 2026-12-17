@@ -1,6 +1,5 @@
 ---
 import About from './About.astro';
-import BookModalStyles from './BookModalStyles.astro';
 import Chrome from './Chrome.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
@@ -25,7 +24,6 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 const projects = normalizePublishedProjectCopy(completeProjectsFor(projectsFor(lang), lang), lang);
 ---
 
-{lang !== 'es' && <BookModalStyles />}
 <Chrome {lang} />
 <LanguageSwitcher current={lang} />
 <main id="main-content" tabindex="-1">

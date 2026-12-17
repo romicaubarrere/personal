@@ -29,8 +29,10 @@ test('WEB-135 conserva la evidencia académica sin inventar un proyecto S1 separ
   assert.doesNotMatch(catalog, /Proyecto S1|Proyecto de semestre 1/i);
 });
 
-test('WEB-135 distingue productos terminados de trabajo en desarrollo', () => {
-  assert.match(catalog, /El proyecto está en desarrollo activo/);
+test('WEB-135 distingue productos terminados de trabajo pausado', () => {
+  assert.match(catalog, /El proyecto está en pausa/);
+  assert.match(catalog, /The project is on hold/);
+  assert.match(catalog, /O projeto está em pausa/);
   assert.match(catalog, /no lo presento como un producto terminado/);
   assert.match(catalog, /github\.com\/romicaubarrere\/monopoly-mobile/);
 });
