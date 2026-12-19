@@ -59,14 +59,20 @@ test('TC-RWD-001 · 320/375/390/430px no generan overflow y mantienen controles 
   }
 });
 
-test('TC-RWD-002 · 719/720/721px mantienen el libro abierto en doble página', async ({ page }) => {
+test('TC-RWD-002 · hasta 720px el libro muestra una página; desde 721px, doble página', async ({ page }) => {
   for (const width of bookBreakpointWidths) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(sitePath(''));
     await openFirstProject(page);
 
     await expect(page.locator('.pg-left')).toBeVisible();
-    await expect(page.locator('.pg-right')).toBeVisible();
+    if (width <= 720) {
+      await expect(page.locator('.pg-right')).toBeHidden();
+      const pageBox = await page.locator('.pg-left').boundingBox();
+      expect(pageBox?.width ?? 0).toBeGreaterThan(Math.min(width * 0.8, 450));
+    } else {
+      await expect(page.locator('.pg-right')).toBeVisible();
+    }
     await expectCloseControlInsideViewport(page);
     await closeProject(page);
   }
