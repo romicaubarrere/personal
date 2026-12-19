@@ -40,7 +40,8 @@ test('WEB-135 distingue productos terminados de trabajo pausado', () => {
 test('WEB-135 integra el catálogo completo sin reemplazar los casos canónicos', () => {
   assert.match(home, /normalizePublishedProjectCopy\(completeProjectsFor\(projectsFor\(lang\), lang\), lang\)/);
   assert.match(catalog, /if \(project\.id !== 'fisica'\) return project/);
-  assert.match(catalog, /return \[\.\.\.enrichedBase, \.\.\.additions\]/);
+  assert.match(catalog, /const all = \[\.\.\.enrichedBase, \.\.\.additions\]/);
+  assert.match(catalog, /const featuredFirst = \['performance-hub', 'social-hub'\]/);
   assert.match(editorial, /replaceAll\('requerimientos', 'requisitos'\)/);
 });
 

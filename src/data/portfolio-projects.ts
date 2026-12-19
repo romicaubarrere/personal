@@ -9,18 +9,18 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   "spineLabel": "Performance Hub",
   "ariaLabel": "Abrir proyecto: Performance Hub",
   "bands": 2,
-  "tag": "Producto propio · fase inicial",
+  "tag": "Producto propio · en desarrollo",
   "color": "#55603f",
   "title": "Performance Hub",
   "subtitle": "mi desarrollo profesional, con evidencia",
-  "summary": "Sistema personal en construcción para organizar objetivos, evaluaciones y evidencias de desarrollo profesional, con privacidad desde el diseño.",
+  "summary": "Un sistema personal para registrar objetivos, feedback y evidencias de mi desarrollo profesional, con la privacidad como punto de partida. El código es privado; acá cuento de qué se trata.",
   "sections": {
-    "context": "Quiero que preparar una revisión profesional sea un ejercicio de reflexión sobre evidencia concreta, y no de reconstruir meses de trabajo de memoria.",
-    "challenge": "Distinguir objetivos, resultados y feedback; conservar la procedencia de cada evidencia y evitar que datos faltantes se interpreten como cero. El alcance inicial es personal, no un sistema de evaluación de otras personas.",
-    "role": "Defino el producto, el alcance, las reglas de medición, las prioridades de seguridad y el roadmap. Coordino el desarrollo asistido por IA y reviso documentación y pruebas.",
-    "decisions": "La arquitectura propuesta es un monolito modular con Next.js y TypeScript, PostgreSQL, Supabase Auth y almacenamiento privado. El dominio se separa de los adaptadores; se prevén autorización por propietario, importaciones transaccionales y exportación portable. Estas integraciones aún no están implementadas.",
-    "results": "La base técnica inicial incluye documentación de requisitos, arquitectura, seguridad, pruebas y roadmap, un scaffold y funciones puras de medición. El registro E02 documenta 12 pruebas unitarias aprobadas. El build completo, la autenticación, la persistencia y la validación en navegador siguen pendientes.",
-    "learnings": "Prefiero diseñar primero las reglas de privacidad y las métricas verificables. Una eventual demo utilizará exclusivamente datos ficticios. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">Contactame para consultar por una demo privada cuando esté disponible.</a>"
+    "context": "Cada vez que se acercaba una evaluación de desempeño tenía que reconstruir meses de trabajo de memoria. Performance Hub nace para que eso no pase. Es un lugar donde voy guardando objetivos, logros, feedback y evidencias a medida que ocurren, para llegar a cada revisión con hechos concretos y no con recuerdos sueltos.",
+    "challenge": "Son datos muy personales, como evaluaciones, comentarios de otras personas e información de trabajo. El riesgo más grande es que alguien vea lo que no le corresponde, así que cada dato pertenece a una sola persona y el acceso se controla en la base de datos, no solo en la pantalla. El otro riesgo es medir mal. Un dato que falta no puede leerse como un cero, y cada evidencia tiene que conservar de dónde salió. Por eso, por ahora, es una herramienta para mí y no para evaluar a otras personas.",
+    "role": "Defino el producto, el alcance, las reglas de medición, las prioridades de seguridad y el roadmap. Lo construyo con agentes de IA. Les doy contexto y criterios de aceptación, reviso lo que entregan y no doy un avance por terminado hasta ver la evidencia de que funciona.",
+    "decisions": "Empecé por las reglas de privacidad y de medición antes que por las pantallas. Elegí una arquitectura simple de mantener, inicio de sesión con segundo factor, permisos por persona en la base de datos y copias de seguridad cifradas. Cualquier demo usa solo datos ficticios.",
+    "results": "Algo que falló en el camino fue una herramienta de calidad que marcaba el mismo aviso en quince partes de la aplicación y proponía un arreglo que parecía obvio. Antes de aplicarlo revisamos qué hacía ese código, y el arreglo sugerido habría roto la forma en que la app descarta pedidos que ya no hacen falta, con el riesgo de mostrar información vieja. Lo resolvimos con un cambio mínimo que respeta la regla sin tocar el comportamiento, y lo verificamos antes de subirlo. Hoy sigue en desarrollo, y antes de usarlo con datos reales falta validar el inicio de sesión de punta a punta.",
+    "learnings": "Aprendí a no aceptar una corrección automática sin entender qué puede romper, y a diseñar primero la privacidad y lo que se puede verificar. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">Si te interesa, escribime y te muestro una demo con datos ficticios.</a>"
   }
 },
   {
@@ -29,18 +29,18 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
   "spineLabel": "Social Hub",
   "ariaLabel": "Abrir proyecto: Social Hub",
   "bands": 2,
-  "tag": "Producto propio · SaaS · en desarrollo",
+  "tag": "Producto propio · en desarrollo",
   "color": "#3c7549",
   "title": "Social Hub",
   "subtitle": "gestionar contenidos sin perder el control",
-  "summary": "Plataforma propia de gestión editorial y redes sociales, con calendario, biblioteca multimedia, flujos de aprobación, simulación de publicación y analítica. En desarrollo, con acceso privado.",
+  "summary": "Mi propia plataforma para planificar, aprobar y analizar publicaciones en redes sociales, pensada para reemplazar de a poco la herramienta comercial que uso hoy. El código es privado; acá cuento de qué se trata.",
   "sections": {
-    "context": "Empecé Social Hub para reducir la dependencia de herramientas comerciales de gestión de redes y cubrir mis necesidades editoriales con una solución propia. El objetivo no era solo programar publicaciones, sino tener trazabilidad desde el borrador hasta la revisión y el análisis de resultados.",
-    "challenge": "Separar la planificación de la ejecución real, evitar duplicados y escrituras obsoletas, proteger los datos por marca y conservar un historial verificable sin asumir que una simulación equivale a una publicación.",
+    "context": "Para «Ahora me dio por…», mi proyecto de divulgación, publico en seis redes. Hoy lo hago con una herramienta comercial y quise construir la mía, con calendario editorial, borradores con versiones, aprobación antes de publicar y las métricas de cada red en un mismo lugar, sabiendo siempre qué se publicó, cuándo y quién lo aprobó.",
+    "challenge": "Publicar en nombre de una marca es delicado. Un error puede hacer que algo salga dos veces, a destiempo o en la cuenta equivocada. Además, la plataforma maneja accesos a cuentas reales, que no pueden filtrarse ni mezclarse entre marcas. Por eso la planificación está separada de la publicación real, que sigue apagada, y cada conexión a una red queda aislada y con los permisos mínimos.",
     "role": "Defino la visión, el alcance, el roadmap, los criterios de aceptación y las prioridades de seguridad y calidad. Coordino el desarrollo asistido por agentes de IA, reviso evidencias, decisiones técnicas y regresiones, y valido los incrementos del producto.",
-    "decisions": "Arquitectura con Node.js, PostgreSQL y Supabase para autenticación, persistencia y políticas de acceso por fila (RLS); entorno de revisión protegido. Versionado de borradores, aprobaciones vinculadas a versiones, control de concurrencia y reconciliación de simulaciones. Preflight multimedia y analítica con distinción entre ceros y datos faltantes.",
-    "results": "La documentación registra validaciones funcionales en un entorno autenticado, pruebas aisladas de PostgreSQL y regresiones de Chromium. El producto sigue en desarrollo: la publicación real permanece deshabilitada y no se presenta como sustituto completo de Metricool.",
-    "learnings": "Una automatización segura necesita criterios de salida explícitos y evidencia reproducible. Las pruebas con datos sintéticos y la separación entre simulación y ejecución real permiten iterar sin arriesgar cuentas ni publicaciones. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">Contactame para solicitar una demo privada.</a>"
+    "decisions": "Cada borrador guarda sus versiones y la aprobación queda atada a la versión aprobada. Los permisos se controlan por marca en la base de datos, los accesos a las redes se guardan cifrados y las métricas distinguen un cero real de un dato que la red no informó. Antes de conectar cada red reviso en su documentación oficial qué permite de verdad, sin dar por hecho que algo se puede solo porque otra herramienta lo hace.",
+    "results": "Algo que falló en el camino apareció al probar la lectura de métricas de YouTube. Si el servidor de la red empezaba a responder y después se quedaba callado, la lectura podía quedar esperando para siempre, aunque tenía un límite de tiempo. El error aparecía solo en ciertas condiciones, así que primero lo reprodujimos de forma confiable, después corregimos el código para que corte por su cuenta y verificamos que no se rompiera nada más. Todavía no está conectada a cuentas reales y no la presento como reemplazo hasta que las pruebas lo respalden.",
+    "learnings": "Una automatización segura necesita criterios claros para decir que algo está listo y pruebas que se puedan repetir. Probar con datos ficticios y separar la simulación de la publicación real me deja avanzar sin arriesgar cuentas. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">Si te interesa, escribime y te muestro una demo.</a>"
   }
 },
   {
@@ -205,30 +205,30 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
   en: {
     'performance-hub': {
   "ariaLabel": "Open project: Performance Hub",
-  "tag": "Own product · early stage",
+  "tag": "Own product · in development",
   "subtitle": "my professional development, backed by evidence",
-  "summary": "A personal system in development to organize goals, evaluations and professional development evidence, with privacy by design.",
+  "summary": "A personal system to record goals, feedback and evidence of my professional growth, built with privacy as the starting point. The code is private; here I explain what it is about.",
   "sections": {
-    "context": "I want professional reviews to be a reflection on concrete evidence rather than an exercise in reconstructing months of work from memory.",
-    "challenge": "Distinguish goals, outcomes and feedback; retain evidence provenance and avoid treating missing data as zero. The initial scope is personal, not a system for evaluating other people.",
-    "role": "I define the product, scope, measurement rules, security priorities and roadmap. I coordinate AI-assisted development and review documentation and tests.",
-    "decisions": "The proposed architecture is a modular monolith with Next.js and TypeScript, PostgreSQL, Supabase Auth and private storage. Domain logic is separated from adapters; owner authorization, transactional imports and portable exports are planned. These integrations are not yet implemented.",
-    "results": "The initial technical foundation includes requirements, architecture, security, test and roadmap documentation, a scaffold and pure measurement functions. The E02 record documents 12 passing unit tests. Full build, authentication, persistence and browser validation remain pending.",
-    "learnings": "I prefer to design privacy rules and verifiable metrics first. Any future demo will use synthetic data only. <br><br><a href=\"https://rominacaubarrere.com/en.html#contacto\">Contact me about a private demo when available.</a>"
+    "context": "Every time a performance review came up, I had to rebuild months of work from memory. Performance Hub exists so that does not happen again. It is a place where I keep goals, achievements, feedback and evidence as they happen, so I reach each review with concrete facts instead of loose memories.",
+    "challenge": "This is very personal data, such as reviews, other people’s comments and work information. The biggest risk is someone seeing what is not theirs, so each record belongs to a single person and access is enforced in the database, not just on screen. The other risk is measuring badly. Missing data cannot be read as zero, and every piece of evidence has to keep its source. That is why, for now, it is a tool for me and not for evaluating other people.",
+    "role": "I define the product, scope, measurement rules, security priorities and roadmap. I build it with AI agents. I give them context and acceptance criteria, review what they deliver and do not consider a step done until I see evidence that it works.",
+    "decisions": "I started with privacy and measurement rules before any screens. I chose an architecture that is simple to maintain, sign-in with a second factor, per-person permissions in the database and encrypted backups. Any demo uses synthetic data only.",
+    "results": "Something that went wrong along the way was a quality tool that flagged the same warning in fifteen parts of the app and suggested a fix that looked obvious. Before applying it we checked what that code did, and the suggested fix would have broken the way the app drops requests it no longer needs, with the risk of showing stale information. We solved it with a minimal change that satisfies the rule without changing behavior, and verified it before pushing it. It is still in development, and end-to-end sign-in has to be validated before using it with real data.",
+    "learnings": "I learned not to accept an automatic fix without understanding what it could break, and to design privacy and verifiable measures first. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">If you are interested, write to me and I will show you a demo with synthetic data.</a>"
   }
 },
     'social-hub': {
   "ariaLabel": "Open project: Social Hub",
-  "tag": "Own product · SaaS · in development",
+  "tag": "Own product · in development",
   "subtitle": "manage content without losing control",
-  "summary": "My own editorial and social media management platform with a calendar, media library, approval workflows, publishing simulation and analytics. In development, with private access.",
+  "summary": "My own platform to plan, approve and analyze social media posts, designed to gradually replace the commercial tool I use today. The code is private; here I explain what it is about.",
   "sections": {
-    "context": "I started Social Hub to reduce dependence on commercial social media tools and address my editorial needs with my own solution. The goal was not just scheduling, but traceability from drafts through review and analysis.",
-    "challenge": "Separate planning from actual execution, prevent duplicates and stale writes, protect each brand's data and retain a verifiable history without treating a simulation as a publication.",
+    "context": "For «Ahora me dio por…», my outreach project, I publish on six networks. Today I use a commercial tool, and I wanted to build my own, with an editorial calendar, versioned drafts, approval before publishing and each network’s metrics in one place, always knowing what was published, when and who approved it.",
+    "challenge": "Publishing on behalf of a brand is delicate. A mistake can make something go out twice, at the wrong time or on the wrong account. The platform also handles access to real accounts, which must not leak or get mixed between brands. That is why planning is separated from real publishing, which is still turned off, and each network connection is isolated with minimal permissions.",
     "role": "I define the vision, scope, roadmap, acceptance criteria and security and quality priorities. I coordinate AI-agent-assisted development, review evidence, technical decisions and regression results, and validate product increments.",
-    "decisions": "Architecture with Node.js, PostgreSQL and Supabase for authentication, persistence and row-level security (RLS); a protected review environment. Draft versioning, version-bound approvals, concurrency control and simulation reconciliation. Media preflight and analytics that distinguish zeros from missing data.",
-    "results": "Documentation records functional validation in an authenticated environment, isolated PostgreSQL tests and Chromium regression testing. The product remains in development: real publishing is disabled and it is not presented as a complete Metricool replacement.",
-    "learnings": "Safe automation needs explicit exit criteria and reproducible evidence. Synthetic test data and separating simulation from real execution allow iteration without risking accounts or publications. <br><br><a href=\"https://rominacaubarrere.com/en.html#contacto\">Contact me to request a private demo.</a>"
+    "decisions": "Each draft keeps its versions and approval is tied to the approved version. Permissions are enforced per brand in the database, network access is stored encrypted and metrics tell a real zero apart from data the network did not report. Before connecting each network I check its official documentation for what it really allows, without assuming something is possible just because another tool does it.",
+    "results": "Something that went wrong along the way showed up while testing YouTube metrics. If the network’s server started answering and then went silent, the read could wait forever, even though it had a time limit. The bug only appeared under certain conditions, so we first reproduced it reliably, then fixed the code so it stops on its own and checked that nothing else broke. It is not connected to real accounts yet, and I do not present it as a replacement until the tests back it up.",
+    "learnings": "Safe automation needs clear criteria to say something is ready and tests that can be repeated. Testing with synthetic data and separating simulation from real publishing lets me move forward without risking accounts. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">If you are interested, write to me and I will show you a demo.</a>"
   }
 },
     'bajamegas': {
@@ -345,30 +345,30 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
   pt: {
     'performance-hub': {
   "ariaLabel": "Abrir projeto: Performance Hub",
-  "tag": "Produto próprio · fase inicial",
+  "tag": "Produto próprio · em desenvolvimento",
   "subtitle": "meu desenvolvimento profissional, com evidências",
-  "summary": "Sistema pessoal em desenvolvimento para organizar objetivos, avaliações e evidências de desenvolvimento profissional, com privacidade desde o design.",
+  "summary": "Um sistema pessoal para registrar objetivos, feedback e evidências do meu desenvolvimento profissional, com a privacidade como ponto de partida. O código é privado; aqui conto do que se trata.",
   "sections": {
-    "context": "Quero que preparar uma avaliação profissional seja um exercício de reflexão sobre evidências concretas, e não de reconstruir meses de trabalho de memória.",
-    "challenge": "Distinguir objetivos, resultados e feedback; manter a origem das evidências e evitar tratar dados ausentes como zero. O escopo inicial é pessoal, não um sistema de avaliação de outras pessoas.",
-    "role": "Defino o produto, o escopo, as regras de medição, as prioridades de segurança e o roadmap. Coordeno o desenvolvimento assistido por IA e reviso documentação e testes.",
-    "decisions": "A arquitetura proposta é um monólito modular com Next.js e TypeScript, PostgreSQL, Supabase Auth e armazenamento privado. O domínio é separado dos adaptadores; autorização por proprietário, importações transacionais e exportação portátil estão previstas. Essas integrações ainda não foram implementadas.",
-    "results": "A base técnica inicial inclui documentação de requisitos, arquitetura, segurança, testes e roadmap, um scaffold e funções puras de medição. O registro E02 documenta 12 testes unitários aprovados. Build completo, autenticação, persistência e validação no navegador permanecem pendentes.",
-    "learnings": "Prefiro definir primeiro as regras de privacidade e as métricas verificáveis. Uma futura demonstração usará apenas dados fictícios. <br><br><a href=\"https://rominacaubarrere.com/pt.html#contacto\">Entre em contato sobre uma demonstração privada quando estiver disponível.</a>"
+    "context": "Cada vez que uma avaliação de desempenho se aproximava, eu precisava reconstruir meses de trabalho de memória. O Performance Hub nasce para que isso não aconteça. É um lugar onde vou guardando objetivos, conquistas, feedback e evidências conforme acontecem, para chegar a cada revisão com fatos concretos e não com lembranças soltas.",
+    "challenge": "São dados muito pessoais, como avaliações, comentários de outras pessoas e informações de trabalho. O maior risco é alguém ver o que não lhe corresponde, por isso cada dado pertence a uma só pessoa e o acesso é controlado no banco de dados, não apenas na tela. O outro risco é medir mal. Um dado que falta não pode ser lido como zero, e cada evidência precisa conservar sua origem. Por isso, por enquanto, é uma ferramenta para mim e não para avaliar outras pessoas.",
+    "role": "Defino o produto, o escopo, as regras de medição, as prioridades de segurança e o roadmap. Construo com agentes de IA. Dou contexto e critérios de aceitação, reviso o que entregam e não considero um avanço concluído até ver a evidência de que funciona.",
+    "decisions": "Comecei pelas regras de privacidade e de medição antes das telas. Escolhi uma arquitetura simples de manter, login com segundo fator, permissões por pessoa no banco de dados e backups criptografados. Qualquer demo usa apenas dados fictícios.",
+    "results": "Algo que falhou no caminho foi uma ferramenta de qualidade que marcava o mesmo aviso em quinze partes da aplicação e propunha uma correção que parecia óbvia. Antes de aplicá-la revisamos o que aquele código fazia, e a correção sugerida teria quebrado a forma como o app descarta pedidos que não são mais necessários, com o risco de mostrar informação antiga. Resolvemos com uma mudança mínima que respeita a regra sem alterar o comportamento, e verificamos antes de enviá-la. Ainda está em desenvolvimento, e antes de usá-lo com dados reais falta validar o login de ponta a ponta.",
+    "learnings": "Aprendi a não aceitar uma correção automática sem entender o que ela pode quebrar, e a desenhar primeiro a privacidade e o que pode ser verificado. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">Se tiver interesse, me escreva e mostro uma demo com dados fictícios.</a>"
   }
 },
     'social-hub': {
   "ariaLabel": "Abrir projeto: Social Hub",
-  "tag": "Produto próprio · SaaS · em desenvolvimento",
+  "tag": "Produto próprio · em desenvolvimento",
   "subtitle": "gerenciar conteúdo sem perder o controle",
-  "summary": "Plataforma própria de gestão editorial e redes sociais com calendário, biblioteca de mídia, fluxos de aprovação, simulação de publicação e análise de métricas. Em desenvolvimento, com acesso privado.",
+  "summary": "Minha própria plataforma para planejar, aprovar e analisar publicações em redes sociais, pensada para substituir aos poucos a ferramenta comercial que uso hoje. O código é privado; aqui conto do que se trata.",
   "sections": {
-    "context": "Comecei o Social Hub para reduzir a dependência de ferramentas comerciais de redes sociais e atender às minhas necessidades editoriais com uma solução própria. O objetivo não era apenas agendar publicações, mas ter rastreabilidade do rascunho até a revisão e análise.",
-    "challenge": "Separar planejamento de execução real, evitar duplicidades e gravações desatualizadas, proteger os dados por marca e conservar um histórico verificável sem confundir simulação com publicação.",
+    "context": "Para «Ahora me dio por…», meu projeto de divulgação, publico em seis redes. Hoje faço isso com uma ferramenta comercial e quis construir a minha, com calendário editorial, rascunhos com versões, aprovação antes de publicar e as métricas de cada rede em um só lugar, sabendo sempre o que foi publicado, quando e quem aprovou.",
+    "challenge": "Publicar em nome de uma marca é delicado. Um erro pode fazer algo sair duas vezes, fora de hora ou na conta errada. Além disso, a plataforma lida com acessos a contas reais, que não podem vazar nem se misturar entre marcas. Por isso o planejamento é separado da publicação real, que continua desligada, e cada conexão com uma rede fica isolada e com as permissões mínimas.",
     "role": "Defino a visão, o escopo, o roadmap, os critérios de aceitação e as prioridades de segurança e qualidade. Coordeno o desenvolvimento assistido por agentes de IA, reviso evidências, decisões técnicas e regressões e valido os incrementos do produto.",
-    "decisions": "Arquitetura com Node.js, PostgreSQL e Supabase para autenticação, persistência e segurança em nível de linha (RLS); ambiente de revisão protegido. Versionamento de rascunhos, aprovações vinculadas à versão, controle de concorrência e reconciliação de simulações. Pré-validação de mídia e análise que distingue zeros de dados ausentes.",
-    "results": "A documentação registra validações funcionais em ambiente autenticado, testes isolados de PostgreSQL e regressões em Chromium. O produto segue em desenvolvimento: a publicação real permanece desativada e não é apresentado como substituto completo do Metricool.",
-    "learnings": "Automação segura precisa de critérios de saída explícitos e evidências reproduzíveis. Testes com dados sintéticos e a separação entre simulação e execução real permitem iterar sem colocar contas ou publicações em risco. <br><br><a href=\"https://rominacaubarrere.com/pt.html#contacto\">Entre em contato para solicitar uma demonstração privada.</a>"
+    "decisions": "Cada rascunho guarda suas versões e a aprovação fica vinculada à versão aprovada. As permissões são controladas por marca no banco de dados, os acessos às redes são guardados criptografados e as métricas distinguem um zero real de um dado que a rede não informou. Antes de conectar cada rede verifico na documentação oficial o que ela realmente permite, sem supor que algo é possível só porque outra ferramenta faz.",
+    "results": "Algo que falhou no caminho apareceu ao testar a leitura de métricas do YouTube. Se o servidor da rede começava a responder e depois ficava em silêncio, a leitura podia ficar esperando para sempre, mesmo tendo um limite de tempo. O erro só aparecia em certas condições, então primeiro o reproduzimos de forma confiável, depois corrigimos o código para que ele pare por conta própria e verificamos que nada mais quebrasse. Ainda não está conectada a contas reais e não a apresento como substituta até que os testes comprovem.",
+    "learnings": "Uma automação segura precisa de critérios claros para dizer que algo está pronto e de testes que possam ser repetidos. Testar com dados fictícios e separar a simulação da publicação real me permite avançar sem arriscar contas. <br><br><a href=\"https://rominacaubarrere.com/#contacto\">Se tiver interesse, me escreva e mostro uma demo.</a>"
   }
 },
     'bajamegas': {
@@ -542,7 +542,14 @@ export function completeProjectsFor(baseProjects: ProjectBook[], lang: Language)
     ? ADDITIONAL_PROJECTS_ES
     : ADDITIONAL_PROJECTS_ES.map((project) => ({ ...project, ...EXTRA_TRANSLATIONS[lang][project.id] }));
 
-  return [...enrichedBase, ...additions].map(project => {
+  // Proyectos propios destacados al frente del estante (decisión de Romina, 19/12/2026).
+  const featuredFirst = ['performance-hub', 'social-hub'];
+  const all = [...enrichedBase, ...additions];
+  const ordered = [
+    ...featuredFirst.map(id => all.find(project => project.id === id)).filter((project): project is ProjectBook => Boolean(project)),
+    ...all.filter(project => !featuredFirst.includes(project.id))
+  ];
+  return ordered.map(project => {
     const evidence = PROJECT_EVIDENCE[lang][project.id];
     return evidence ? { ...project, sections: { ...project.sections, decisions: (project.sections.decisions ?? '') + evidence } } : project;
   });
