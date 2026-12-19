@@ -726,9 +726,12 @@ test('cada proyecto puede abrirse y recorrerse desde una URL compartible', () =>
   );
 });
 
-test('el libro conserva doble página y animación en todos los tamaños', () => {
+// Decisión de Romina (19/12/2026): doble página en escritorio y una sola página en móvil.
+test('el libro usa doble página en escritorio, una página en móvil y conserva la animación', () => {
   assert.match(html, /\.bookframe\{[^}]*--pw:320px;[^}]*--ph:452px/);
-  assert.match(html, /@media\(max-width:720px\)\{[\s\S]*?\.bookframe\{[^}]*--pw:44vw/);
+  assert.match(html, /@media\(max-width:720px\)\{[\s\S]*?\.bookframe\{[^}]*--pw:min\(88vw,500px\)/);
+  assert.match(html, /@media\(max-width:720px\)\{[\s\S]*?\.pg-right\{display:none\}/);
+  assert.match(projectIslandSource, /const mobileBaseIndex = turn === 'next' \? pageIndex \+ 1 : pageIndex;/);
   assert.match(html, /\.leaf\.turn-next\{animation:leaf-turn-next/);
   assert.match(html, /\.leaf\.turn-prev\{animation:leaf-turn-prev/);
   assert.doesNotMatch(html, /\.pg-left\{display:none/);
