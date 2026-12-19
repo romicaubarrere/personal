@@ -48,5 +48,6 @@ const links = [
 .language-switcher a[aria-current="page"]{color:#22432c;border-color:#3f7d4e;background:#edf1e4}
 .inline-language-switcher{position:relative;inset:auto;margin:72px auto 12px}
 @media(max-width:760px){.language-switcher{gap:2px;padding:3px}.language-switcher a{padding:5px}.language-code{font-size:10px}.language-flag{width:21px;height:14px}.home-language-switcher{position:absolute;top:8px;bottom:auto}.inline-language-switcher{margin-top:96px}}
+@media(min-width:761px) and (max-height:800px){.home-language-switcher{left:auto;right:calc(12px + env(safe-area-inset-right))}}
 @media(prefers-reduced-motion:reduce){.language-switcher a{transition:none}}
 </style>

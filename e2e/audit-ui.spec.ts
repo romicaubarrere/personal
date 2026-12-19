@@ -104,3 +104,22 @@ test('AUDIT-UI-004 · mobile conserva selector e interacción de menú sin solap
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#primary-nav')).toBeVisible();
 });
+
+test('AUDIT-UI-005 · en escritorio bajo el selector no tapa las acciones del hero', async ({ page }) => {
+  for (const [width, height] of [[1440, 666], [1440, 688], [1280, 600]]) {
+    await page.setViewportSize({ width, height });
+    for (const route of [sitePath(''), sitePath('en.html'), sitePath('pt.html')]) {
+      await page.goto(route);
+      const switcher = await page.locator('.language-switcher').boundingBox();
+      expect(switcher).not.toBeNull();
+      expect(switcher!.y).toBeGreaterThan(height / 2);
+      for (const action of await page.locator('.hero-actions a').all()) {
+        const b = await action.boundingBox();
+        expect(b).not.toBeNull();
+        const apart = switcher!.x + switcher!.width <= b!.x || b!.x + b!.width <= switcher!.x
+          || switcher!.y + switcher!.height <= b!.y || b!.y + b!.height <= switcher!.y;
+        expect(apart, `${route} ${width}x${height}`).toBe(true);
+      }
+    }
+  }
+});
