@@ -307,11 +307,9 @@ export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es'
   const previousDisabled = isMobile ? pageIndex <= 0 : spread <= 0;
   const nextDisabled = isMobile ? pageIndex + 1 >= pages.length : spread + 1 >= spreadCount;
 
-  const mobileBaseIndex = turn === 'next'
-    ? pageIndex + 1
-    : turn === 'prev'
-      ? pageIndex - 1
-      : pageIndex;
+  // Mobile shows one page: while turning forward the next page waits underneath;
+  // while turning back the current page stays underneath until the previous one lands.
+  const mobileBaseIndex = turn === 'next' ? pageIndex + 1 : pageIndex;
   const visibleLeftIndex = turn === 'prev'
     ? (spread - 1) * 2
     : spread * 2;
@@ -324,14 +322,14 @@ export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es'
   const leftPage = project ? paddedPages[renderedLeftIndex] ?? null : null;
   const rightPage = project ? paddedPages[renderedRightIndex] ?? null : null;
   const turnFront = project && isMobile && turn
-    ? paddedPages[turn === 'next' ? pageIndex + 1 : pageIndex] ?? null
+    ? paddedPages[turn === 'next' ? pageIndex : pageIndex - 1] ?? null
     : project && turn === 'next'
       ? paddedPages[spread * 2 + 1] ?? null
       : project && turn === 'prev'
         ? paddedPages[(spread - 1) * 2 + 1] ?? null
         : null;
   const turnBack = project && isMobile && turn
-    ? paddedPages[turn === 'next' ? pageIndex + 1 : pageIndex] ?? null
+    ? null
     : project && turn === 'next'
       ? paddedPages[spread * 2 + 2] ?? null
       : project && turn === 'prev'

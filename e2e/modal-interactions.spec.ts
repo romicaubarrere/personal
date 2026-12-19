@@ -154,3 +154,31 @@ test('WEB-136 · un project inválido limpia el hash sin sumar otra entrada al h
     await expect.poll(() => page.evaluate(() => window.history.length)).toBe(historyBefore + 1);
   }
 });
+
+// Decisión de Romina (19/12/2026): en móvil el libro muestra una sola página legible.
+test('TC-MOD-012 · en móvil se ve una página y avanzar/retroceder muestra la página correcta', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openHabitar(page);
+  const visible = page.locator('.pg-left');
+  await expect(page.locator('.pg-right')).toBeHidden();
+  const width = (await visible.boundingBox())?.width ?? 0;
+  expect(width).toBeGreaterThan(330);
+  const first = (await visible.innerText()).trim();
+  const pageBox = await visible.boundingBox();
+  for (const name of ['anterior', 'siguiente']) {
+    const navBox = await page.getByRole('button', { name }).boundingBox();
+    expect(navBox!.y).toBeGreaterThanOrEqual(pageBox!.y + pageBox!.height - 1);
+    expect(navBox!.y + navBox!.height).toBeLessThanOrEqual(844);
+  }
+
+  await page.getByRole('button', { name: 'siguiente' }).click();
+  await expect(page).toHaveURL(/page=1$/);
+  await expect(page.locator('.leaf')).toHaveCount(0);
+  const second = (await visible.innerText()).trim();
+  expect(second).not.toBe(first);
+
+  await page.getByRole('button', { name: 'anterior' }).click();
+  await expect(page).toHaveURL(/page=0$/);
+  await expect(page.locator('.leaf')).toHaveCount(0);
+  expect((await visible.innerText()).trim()).toBe(first);
+});
