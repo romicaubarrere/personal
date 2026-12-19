@@ -27,3 +27,13 @@ async function scanPublicOutput(directory) {
 test('withdrawn cases are absent from generated public pages and bundles', async () => {
   await scanPublicOutput(fileURLToPath(new URL('../dist/', import.meta.url)));
 });
+
+/* Decisión del 19/12/2026: los productos propios van al frente del estante. */
+for (const route of ['index.html','en.html','pt.html']) {
+  test(`Performance Hub y Social Hub abren el estante en ${route}`, async () => {
+    const source = await readFile(new URL('../dist/' + route, import.meta.url), 'utf8');
+    const ids = [...new Set([...source.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]))];
+    assert.deepEqual(ids.slice(0, 2), ['performance-hub', 'social-hub']);
+    assert.doesNotMatch(source, /github\.com\/romicaubarrere\/(social-hub|performance-hub)/i);
+  });
+}
