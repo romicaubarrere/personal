@@ -125,7 +125,7 @@ jobs:
         run: |
           mkdir -p public-link-review
           printf 'url\tstatus\thttp_code\tfinal_url\n' > public-link-review/results.tsv
-          for url in https://rominacaubarrere.com/ https://romicaubarrere.github.io/bajamegas/ https://github.com/romicaubarrere/personal https://github.com/romicaubarrere/bajamegas https://github.com/romicaubarrere/monopoly-mobile https://github.com/romicaubarrere; do
+          for url in https://rominacaubarrere.com/ https://rominacaubarrere.com/cajito/ https://github.com/romicaubarrere/romicaubarrere.github.io https://github.com/romicaubarrere/cajito https://github.com/romicaubarrere/monopoly-mobile https://github.com/romicaubarrere; do
             status=PASS
             result=$(curl --silent --show-error --location --max-redirs 5 --connect-timeout 8 --max-time 20 --output /dev/null --write-out '%{http_code}\t%{url_effective}' "$url") || status=BLOCKED
             code=$(printf '%s' "$result" | cut -f1)
