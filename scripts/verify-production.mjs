@@ -119,7 +119,7 @@ async function verify() {
   await video.body?.cancel();
 
   if (base.hostname === 'rominacaubarrere.com') {
-    for (const source of ['http://rominacaubarrere.com/', 'http://www.rominacaubarrere.com/', 'https://www.rominacaubarrere.com/', 'https://romicaubarrere.github.io/personal/']) {
+    for (const source of ['http://rominacaubarrere.com/', 'http://www.rominacaubarrere.com/', 'https://www.rominacaubarrere.com/', 'https://romicaubarrere.github.io/']) {
       const response = await fetch(source, { redirect: 'follow' });
       if (!response.ok || response.url !== base.href) throw new Error(`redirección: ${source} termina en ${response.url}`);
     }
