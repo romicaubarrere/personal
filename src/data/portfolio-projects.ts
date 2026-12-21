@@ -117,7 +117,7 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
     "decisions": "Compresión por tamaño objetivo aproximado y resolución. MP4 H.264/AAC si el navegador lo admite, WebM como alternativa. El procesamiento es local y requiere mantener la pestaña visible.",
     "results": "Las pruebas documentadas cubren presupuesto de tamaño, orientación, resolución y entradas inválidas.",
-    "learnings": "Colección Cajito · módulo Multimedia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+    "learnings": "Colección Cajito · módulo Multimedia. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
   }
 },
 {
@@ -137,7 +137,7 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
     "decisions": "PDF.js, PDF-lib, JSZip y pdfmake; PDF hasta 200 MiB para conversión. La conversión textual no conserva tablas, imágenes ni diseño exacto; rasterizar puede perder accesibilidad y firmas digitales.",
     "results": "Las herramientas permiten organizar páginas y exportar documentos sin enviar los originales a servidores.",
-    "learnings": "Colección Cajito · módulo PDF y documentos. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+    "learnings": "Colección Cajito · módulo PDF y documentos. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
   }
 },
 {
@@ -157,7 +157,7 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
     "decisions": "PDF.js y Tesseract.js en un worker reutilizado; procesamiento secuencial en tandas de 500 páginas, rotación, orden de lectura, progreso y cancelación.",
     "results": "Se documentó la conversión de 1.201 páginas a un único EPUB. El OCR en español o inglés es aproximado; no sustituye una revisión editorial.",
-    "learnings": "Colección Cajito · módulo Libros y OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+    "learnings": "Colección Cajito · módulo Libros y OCR. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
   }
 },
 {
@@ -177,7 +177,7 @@ const ADDITIONAL_PROJECTS_ES: ProjectBook[] = [
     "role": "Proyecto propio de producto, diseño y desarrollo asistido por IA. Defino alcance, experiencia, privacidad y criterios de calidad.",
     "decisions": "Whisper tiny multilingüe cuantizado, Transformers.js, Web Worker y WASM. Hasta 100 MB y 30 minutos; modelo descargado de Hugging Face.",
     "results": "Edición de texto y segmentos, cancelación, exportación TXT/SRT/VTT. No identifica hablantes y los tiempos son aproximados.",
-    "learnings": "Colección Cajito · módulo Audio e IA. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
+    "learnings": "Colección Cajito · módulo Audio e IA. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositorio y documentación ↗</a>"
   }
 },
   {
@@ -244,7 +244,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
     "decisions": "Approximate target-size and resolution controls. MP4 H.264/AAC where supported, WebM otherwise. Local processing requires keeping the tab visible.",
     "results": "Documented tests cover size budgets, orientation, resolution and invalid inputs.",
-    "learnings": "Cajito collection · module Multimedia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+    "learnings": "Cajito collection · module Multimedia. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
   }
 },
     'bajamegas-pdf': {
@@ -260,7 +260,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
     "decisions": "PDF.js, PDF-lib, JSZip and pdfmake; PDF conversion supports up to 200 MiB. Text conversion does not preserve tables, images or exact layout; rasterization can lose accessibility and signatures.",
     "results": "Tools organize pages and export documents without uploading originals.",
-    "learnings": "Cajito collection · module PDF and documents. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+    "learnings": "Cajito collection · module PDF and documents. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
   }
 },
     'bajamegas-ocr': {
@@ -276,7 +276,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
     "decisions": "PDF.js and Tesseract.js with a reused worker; sequential batches of 500 pages, rotation, reading order, progress and cancellation.",
     "results": "A 1,201-page PDF conversion to one EPUB is documented. Spanish or English OCR is approximate and does not replace editorial review.",
-    "learnings": "Cajito collection · module Books and OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+    "learnings": "Cajito collection · module Books and OCR. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
   }
 },
     'bajamegas-audio': {
@@ -292,7 +292,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "My own product, design and AI-assisted development project. I define scope, experience, privacy and quality criteria.",
     "decisions": "Quantized multilingual Whisper tiny, Transformers.js, Web Worker and WASM. Up to 100 MB and 30 minutes; model downloaded from Hugging Face.",
     "results": "Text and segment editing, cancellation and TXT/SRT/VTT exports. No speaker identification; timestamps are approximate.",
-    "learnings": "Cajito collection · module Audio and AI. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
+    "learnings": "Cajito collection · module Audio and AI. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">View repository and documentation ↗</a>"
   }
 },
     javamoment: {
@@ -384,7 +384,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
     "decisions": "Controle de tamanho aproximado e resolução. MP4 H.264/AAC quando suportado, WebM como alternativa. Processamento local com a aba visível.",
     "results": "Testes documentados cobrem orçamento de tamanho, orientação, resolução e entradas inválidas.",
-    "learnings": "Coleção Cajito · módulo Multimídia. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+    "learnings": "Coleção Cajito · módulo Multimídia. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
   }
 },
     'bajamegas-pdf': {
@@ -400,7 +400,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
     "decisions": "PDF.js, PDF-lib, JSZip e pdfmake; PDF até 200 MiB para conversão. Conversão textual não preserva tabelas, imagens ou layout exato; rasterização pode perder acessibilidade e assinaturas.",
     "results": "As ferramentas organizam páginas e exportam documentos sem enviar os originais.",
-    "learnings": "Coleção Cajito · módulo PDF e documentos. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+    "learnings": "Coleção Cajito · módulo PDF e documentos. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
   }
 },
     'bajamegas-ocr': {
@@ -416,7 +416,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
     "decisions": "PDF.js e Tesseract.js com worker reutilizado; lotes sequenciais de 500 páginas, rotação, ordem de leitura, progresso e cancelamento.",
     "results": "Conversão documentada de 1.201 páginas em um EPUB. OCR em espanhol ou inglês é aproximado e não substitui revisão editorial.",
-    "learnings": "Coleção Cajito · módulo Livros e OCR. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+    "learnings": "Coleção Cajito · módulo Livros e OCR. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
   }
 },
     'bajamegas-audio': {
@@ -432,7 +432,7 @@ const EXTRA_TRANSLATIONS: Record<'en' | 'pt', Record<string, Partial<ProjectBook
     "role": "Projeto próprio de produto, design e desenvolvimento assistido por IA. Defino escopo, experiência, privacidade e critérios de qualidade.",
     "decisions": "Whisper tiny multilíngue quantizado, Transformers.js, Web Worker e WASM. Até 100 MB e 30 minutos; modelo baixado do Hugging Face.",
     "results": "Edição de texto e segmentos, cancelamento e exportação TXT/SRT/VTT. Não identifica falantes e os tempos são aproximados.",
-    "learnings": "Coleção Cajito · módulo Áudio e IA. <br><br><a href=\"https://github.com/romicaubarrere/bajamegas\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
+    "learnings": "Coleção Cajito · módulo Áudio e IA. <br><br><a href=\"https://rominacaubarrere.com/cajito/\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir Cajito ↗</a> · <a href=\"https://github.com/romicaubarrere/cajito\" target=\"_blank\" rel=\"noopener noreferrer\">Ver repositório e documentação ↗</a>"
   }
 },
     javamoment: {
