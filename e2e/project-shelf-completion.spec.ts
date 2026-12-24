@@ -26,10 +26,16 @@ test('WEB-135 · JavaMoment abre como caso navegable y conserva su evidencia', a
 });
 
 test('WEB-135 · el juego mobile se presenta explícitamente como trabajo pausado', async ({ page }) => {
-  await page.goto(sitePath('#project=monopoly-mobile&page=5'));
+  await page.goto(sitePath('#project=monopoly-mobile&page=0'));
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('Juego mobile de tablero uruguayo');
+  const next = page.getByRole('button', { name: 'siguiente' });
+  for (let turn = 0; turn < 20 && !/no lo presento como un producto terminado/i.test(await dialog.innerText()); turn += 1) {
+    const before = await page.locator('.bm-foot').innerText();
+    await next.click();
+    await expect(page.locator('.bm-foot')).not.toHaveText(before);
+  }
   await expect(dialog).toContainText(/en pausa|on hold|em pausa/i);
   await expect(dialog).toContainText(/no lo presento como un producto terminado|not present it as a finished product/i);
 });
@@ -91,6 +97,13 @@ for (const lang of ['es','en','pt'] as const) {
     for (const id of ['social-hub','performance-hub']) {
       await page.goto(home+`#project=${id}&page=4`);
       const image = page.locator('#bookmodal img[src*="project-evidence"]');
+      const next = page.locator('#bookmodal .bm-nav.next');
+      const seen = () => image.first().waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false);
+      for (let turn = 0; turn < 20 && !(await seen()); turn += 1) {
+        const before = await page.locator('.bm-foot').innerText();
+        await next.click();
+        await expect(page.locator('.bm-foot')).not.toHaveText(before);
+      }
       await expect(image.first()).toHaveAttribute('alt', /.+/);
       await image.first().scrollIntoViewIfNeeded();
       await expect.poll(() => image.first().evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)).toBe(true);
