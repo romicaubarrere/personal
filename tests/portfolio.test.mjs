@@ -728,7 +728,7 @@ test('cada proyecto puede abrirse y recorrerse desde una URL compartible', () =>
 
 // Decisión de Romina (19/12/2026): doble página en escritorio y una sola página en móvil.
 test('el libro usa doble página en escritorio, una página en móvil y conserva la animación', () => {
-  assert.match(html, /\.bookframe\{[^}]*--pw:320px;[^}]*--ph:452px/);
+  assert.match(html, /\.bookframe\{[^}]*--pw:min\(400px,calc\(\(100vw - 170px\)\/2\)\);[^}]*--ph:clamp\(340px,calc\(100dvh - 190px\),580px\)/);
   assert.match(html, /@media\(max-width:720px\)\{[\s\S]*?\.bookframe\{[^}]*--pw:min\(88vw,500px\)/);
   assert.match(html, /@media\(max-width:720px\)\{[\s\S]*?\.pg-right\{display:none\}/);
   assert.match(projectIslandSource, /const mobileBaseIndex = turn === 'next' \? pageIndex \+ 1 : pageIndex;/);
@@ -1175,4 +1175,11 @@ test('WEB-064 centraliza los tokens y documenta la identidad visual', () => {
   assert.doesNotMatch(formationStyles, /:root\s*\{/);
   assert.match(visualSystem, /No se usan indicadores decorativos `01`, `02`, `03`/);
   assert.match(readme, /docs\/visual-system\.md/);
+});
+
+// Pedido de Romina (23/12/2026): un solo estante y ningún texto cortado en los libros.
+test('el estante es uno solo y las hojas reparten el texto que no entra', () => {
+  assert.match(html, /\.books\{display:flex;align-items:flex-end;gap:8px;flex-wrap:nowrap;/);
+  assert.doesNotMatch(html, /class="plank top"/);
+  assert.match(projectIslandSource, /paginateSection\(html,/);
 });
