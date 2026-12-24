@@ -63,6 +63,10 @@ const homeHref = lang === 'es' ? sitePath('#lecturas') : sitePath(`${lang}.html#
   .reading-card:hover{transform:rotate(0) translateY(-5px);box-shadow:6px 10px 0 rgba(36,31,24,.13)}
   .reading-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--paper2)}
   .reading-card h3{margin:13px 4px 0;font-family:var(--serif);font-size:1.05rem;line-height:1.08}.reading-card p{margin:5px 4px 0;color:var(--ink-soft);font-size:.85rem}.reading-meta{display:flex;flex-wrap:wrap;gap:6px;margin:11px 4px 0}.reading-meta span,.reading-meta time{padding:3px 6px;background:#e8dfbd;font-size:.75rem}
+  .drawn-cover{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:2/3;padding:14px 12px;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.28) 0 6px,transparent 6px 10px),linear-gradient(160deg,#974629,#6d2f1b);color:#faf3e4;outline:1px solid rgba(250,243,228,.38);outline-offset:-8px;text-align:center}
+  .drawn-cover--green{width:100%;background:linear-gradient(90deg,rgba(0,0,0,.28) 0 6px,transparent 6px 10px),linear-gradient(160deg,#3c7549,#22432c)}
+  .drawn-cover b{margin-top:14%;font:600 1.15rem/1.12 var(--serif)}.drawn-cover i{margin-bottom:6%;font:500 .75rem/1.3 var(--sans);font-style:normal}
+  @media(max-width:430px){.reading-card .drawn-cover{grid-row:1 / span 3}.reading-card .drawn-cover b{font-size:.95rem}}
   .reading-close{margin-top:28px;font-family:var(--hand);font-size:1.15rem;color:var(--ink-soft)}
   @media(max-width:900px){.reading-history{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(max-width:720px){.reading-page{padding:72px 14px 40px}.reading-hero{padding:30px 20px 34px}.writing-grid{grid-template-columns:1fr}.writing-note:nth-child(2){margin-top:0}.reading-section-head{display:block}.reading-section-head p{margin-top:7px}.reading-now{grid-template-columns:95px 1fr}.reading-now-cover{width:95px}.reading-stats{grid-template-columns:1fr}.reading-stat{min-height:auto}.reading-history{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -102,7 +106,7 @@ const homeHref = lang === 'es' ? sitePath('#lecturas') : sitePath(`${lang}.html#
           <p>{snapshot.latest}</p>
         </div>
         <div class="reading-now">
-          <img class="reading-now-cover" src={displayedCurrentReading.coverUrl} alt={readingCoverAlt(lang, displayedCurrentReading.title, displayedCurrentReading.author)} referrerpolicy="no-referrer" />
+          <div class="reading-now-cover drawn-cover" role="img" aria-label={readingCoverAlt(lang, displayedCurrentReading.title, displayedCurrentReading.author)}><b>{displayedCurrentReading.title}</b><i>{displayedCurrentReading.author}</i></div>
           <div>
             <span class="reading-kicker">{snapshot.previous}</span>
             <strong>{displayedCurrentReading.title}</strong>
@@ -137,7 +141,7 @@ const homeHref = lang === 'es' ? sitePath('#lecturas') : sitePath(`${lang}.html#
             return (
               <li>
                 <article class="reading-card" style={`--tilt:${index % 2 ? '.35deg' : '-.35deg'}`}>
-                  {cover && <img src={cover.url} alt={lang === "es" ? cover.alt : readingCoverAlt(lang, book.title, book.author)} loading="lazy" referrerpolicy="no-referrer" />}
+                  {cover ? <img src={cover.url} alt={lang === "es" ? cover.alt : readingCoverAlt(lang, book.title, book.author)} loading="lazy" referrerpolicy="no-referrer" /> : <div class="drawn-cover drawn-cover--green" role="img" aria-label={readingCoverAlt(lang, book.title, book.author)}><b>{book.title}</b><i>{book.author}</i></div>}
                   <h3>{book.title}</h3>
                   <p>{home.by} {book.author}</p>
                   <div class="reading-meta">
