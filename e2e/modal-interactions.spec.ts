@@ -63,7 +63,10 @@ test('TC-MOD-006 · primera/intermedia/última página actualizan controles y l�
   await expect(prev).toBeEnabled();
   await expect(next).toBeEnabled();
 
-  for (let pageIndex = 2; pageIndex <= 7; pageIndex += 1) {
+  await page.evaluate(() => document.fonts.ready);
+  const total = Number((await page.locator('.bm-foot').innerText()).match(/\/ (\d+)/)?.[1]);
+  expect(total).toBeGreaterThanOrEqual(8);
+  for (let pageIndex = 2; pageIndex < total; pageIndex += 1) {
     await next.click();
     await expect(page).toHaveURL(new RegExp(`page=${pageIndex}$`));
   }
@@ -106,32 +109,35 @@ test('TC-MOD-008 · cerrar restaura body, inert y foco al disparador', async ({ 
 
 test('TC-MOD-010 · URL directa normaliza page válida, inválida y fuera de rango sin sumar historial', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  const foot = page.locator('.bm-foot');
 
   await page.goto(sitePath('#project=habitar&page=0'));
   await expect(page).toHaveURL(/#project=habitar&page=0$/);
-  await expect(page.locator('.bm-foot')).toContainText('1 / 8');
+  // La cantidad de hojas depende de la pantalla: el texto que no entra sigue en la siguiente.
+  await page.evaluate(() => document.fonts.ready);
+  await expect(foot).toContainText(/^1 \/ \d+/);
+  const total = Number((await foot.innerText()).match(/\/ (\d+)/)?.[1]);
+  expect(total).toBeGreaterThanOrEqual(8);
 
-  await page.goto(sitePath('#project=habitar&page=7'));
-  await expect(page).toHaveURL(/#project=habitar&page=7$/);
-  await expect(page.locator('.bm-foot')).toContainText('8 / 8');
+  await page.goto(sitePath(`#project=habitar&page=${total - 1}`));
+  await expect(page).toHaveURL(new RegExp(`#project=habitar&page=${total - 1}$`));
+  await expect(foot).toContainText(`${total} / ${total}`);
 
-  await page.goto(sitePath('#project=habitar&page=8'));
-  await expect(page).toHaveURL(/#project=habitar&page=7$/);
-  await expect(page.locator('.bm-foot')).toContainText('8 / 8');
-
-  await page.goto(sitePath('#project=habitar&page=999'));
-  await expect(page).toHaveURL(/#project=habitar&page=7$/);
-  await expect(page.locator('.bm-foot')).toContainText('8 / 8');
+  for (const outside of [total, 999]) {
+    await page.goto(sitePath(`#project=habitar&page=${outside}`));
+    await expect(page).toHaveURL(new RegExp(`#project=habitar&page=${total - 1}$`));
+    await expect(foot).toContainText(`${total} / ${total}`);
+  }
   await expect(page.getByRole('button', { name: 'siguiente' })).toBeDisabled();
 
   await page.goto(sitePath('#project=habitar&page=-10'));
   await expect(page).toHaveURL(/#project=habitar&page=0$/);
-  await expect(page.locator('.bm-foot')).toContainText('1 / 8');
+  await expect(foot).toContainText(`1 / ${total}`);
   await expect(page.getByRole('button', { name: 'anterior' })).toBeDisabled();
 
   await page.goto(sitePath('#project=habitar&page=abc'));
   await expect(page).toHaveURL(/#project=habitar&page=0$/);
-  await expect(page.locator('.bm-foot')).toContainText('1 / 8');
+  await expect(foot).toContainText(`1 / ${total}`);
 
   await page.goto(sitePath('#project=no-existe&page=2'));
   await expect(page.locator('#bookmodal')).toHaveAttribute('aria-hidden', 'true');
@@ -181,4 +187,26 @@ test('TC-MOD-012 · en móvil se ve una página y avanzar/retroceder muestra la 
   await expect(page).toHaveURL(/page=0$/);
   await expect(page.locator('.leaf')).toHaveCount(0);
   expect((await visible.innerText()).trim()).toBe(first);
+});
+
+test('ningún libro del estante corta texto', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(sitePath(''));
+  const spines = page.locator('#proyectos .spine');
+  const next = page.getByRole('button', { name: 'siguiente' });
+  for (let book = 0; book < await spines.count(); book += 1) {
+    await spines.nth(book).evaluate((element: HTMLElement) => element.click());
+    await expect(page.locator('#bookmodal')).toHaveClass(/open/);
+    for (let turn = 0; turn < 40; turn += 1) {
+      const cut = await page.locator('.bk .pgc').evaluateAll((sheets) =>
+        sheets.filter((sheet) => (sheet as HTMLElement).offsetParent && sheet.scrollHeight > sheet.clientHeight + 1).length);
+      expect(cut).toBe(0);
+      if (await next.isDisabled()) break;
+      const before = await page.locator('.bm-foot').innerText();
+      await next.evaluate((element: HTMLElement) => element.click());
+      await expect(page.locator('.bm-foot')).not.toHaveText(before);
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#bookmodal')).not.toHaveClass(/open/);
+  }
 });
