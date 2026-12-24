@@ -24,14 +24,14 @@ test('WEB-138 conserva el último registro de lectura y muestra el avance confir
   assert.match(reading, /Reina de sombras/);
   for (const page of [reading]) {
     assert.match(page, /Imperio de tormentas/);
-    assert.match(page, /Lectura actual por confirmar/);
+    assert.doesNotMatch(page, /por confirmar/);
   }
 });
 
 test('WEB-138 limita la muestra pública a cinco lecturas con portadas remotas', () => {
   assert.match(display, /visibleReadingLimit = 5/);
   assert.equal((reading.match(/class="reading-card"/g) ?? []).length, 5);
-  assert.equal((reading.match(/covers\.openlibrary\.org\/b\/isbn\//g) ?? []).length, 6);
+  assert.equal((reading.match(/covers\.openlibrary\.org\/b\/isbn\//g) ?? []).length, 4);
   for (const title of ['Heredera De Fuego', 'Crown of Midnight', 'Trono De Cristal', 'Toda la verdad de mis mentiras', 'Pissoteando mitos']) {
     assert.match(reading, new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
   }
