@@ -26,7 +26,7 @@ for (const lang of ['es', 'en', 'pt'] as const) {
     await expect(page.locator('.reading-section-head').first()).toContainText('Imperio de tormentas');
     await expect(page.locator('.reading-now time')).toHaveAttribute('datetime', iso!);
     await expect(page.locator('.reading-now time')).toContainText(expectedDate);
-    await expect(page.locator('.reading-now-cover')).toHaveAttribute('alt', data.alt);
+    await expect(page.locator('.reading-now-cover')).toHaveAttribute('aria-label', data.alt);
     await expect(page.locator('.reading-card')).toHaveCount(5);
     await expect(page.locator('.writing-note')).toHaveCount(2);
     await page.locator('.reading-back').click();

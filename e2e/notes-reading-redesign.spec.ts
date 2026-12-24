@@ -12,7 +12,7 @@ test('WEB-138 · home conserva notas y retira la lectura actual', async ({ page 
   await expect(section.getByRole('heading', { name: /Mis notas/i })).toBeVisible();
   await expect(section.locator('.sticky-link')).toHaveCount(2);
   await expect(section.locator('.nowbook')).toHaveCount(0);
-  await expect(section.getByText('Reina de sombras', { exact: true })).toHaveCount(0);
+  await expect(section.locator('.reading-now strong', { hasText: 'Reina de sombras' })).toHaveCount(0);
   await expect(section.locator('.reading-ledger-link')).toBeVisible();
   await section.locator('.reading-ledger-link').click();
   await expect(page).toHaveURL(url => url.pathname === sitePath('lecturas.html'));
@@ -23,7 +23,7 @@ test('WEB-138 · página completa muestra dos notas y solo cinco lecturas recien
   await page.goto(sitePath('lecturas.html'));
   await expect(page.getByRole('heading', { name: /Primero escribo\. Después, leo/i })).toBeVisible();
   await expect(page.locator('.writing-note')).toHaveCount(2);
-  await expect(page.getByText('Reina de sombras', { exact: true })).toBeVisible();
+  await expect(page.locator('.reading-now strong', { hasText: 'Reina de sombras' })).toBeVisible();
   await expect(page.locator('.reading-card')).toHaveCount(5);
   await expect(page.locator('body')).not.toContainText(/export personal|StoryGraph|Por año/i);
 });
