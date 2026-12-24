@@ -383,12 +383,12 @@
   .shelf-track{position:relative;}
   .potplant{position:absolute;right:44px;bottom:12px;width:118px;z-index:6;overflow:visible;}
   @media(max-width:760px){.potplant{width:88px;right:16px;}}
-  .books{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;
-    padding:0 18px 0;position:relative;}
+  .books{display:flex;align-items:flex-end;gap:8px;flex-wrap:nowrap;
+    padding:0 18px;position:relative;}
+  @media(min-width:1041px){.books{padding-right:150px}}
   .plank{height:20px;background:linear-gradient(#3a2817,#241811);border-radius:2px;
     box-shadow:0 10px 22px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.06);max-width:1120px;margin:0 auto;}
-  .plank.top{margin:0 auto -20px;position:relative;z-index:0;}
-  .spine{position:relative;width:70px;height:260px;border:0;border-radius:4px 4px 2px 2px;padding:0;
+  .spine{position:relative;flex:1 1 0;min-width:0;height:260px;border:0;border-radius:4px 4px 2px 2px;padding:0;
     appearance:none;font:inherit;text-align:inherit;cursor:pointer;
     display:flex;align-items:center;justify-content:center;color:var(--cream);
     box-shadow:inset -6px 0 10px rgba(0,0,0,.35), inset 4px 0 6px rgba(255,255,255,.12), 2px 0 4px rgba(0,0,0,.4);
@@ -414,6 +414,7 @@
     .potplant{right:8px;bottom:26px;pointer-events:none;}
     .shelfhint{padding:0 20px;text-align:left;}
   }
+  @media(min-width:761px) and (max-width:1040px){.potplant{display:none}.books{gap:6px}}
   .project-summary-index{max-width:1120px;margin:30px auto 0;padding:0 40px}
   .project-index-toggle{display:flex;align-items:center;gap:12px;min-height:64px;padding:14px;background:var(--cream);border-left:5px solid var(--gold);cursor:pointer;list-style:none}
   .project-index-toggle::-webkit-details-marker{display:none}
@@ -551,8 +552,9 @@
 /* Shared physical book, all languages. */
 .bookmodal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
 .bookmodal.open{display:flex}
+.bookframe.book-measure{position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none}
 .bm-backdrop{position:absolute;inset:0;background:#120c07bd;backdrop-filter:blur(3px)}
-.bookframe{--pw:320px;--ph:452px;position:relative;z-index:2;padding:18px 20px 22px;border-radius:18px;background:linear-gradient(90deg,#314a37,#203527 48%,#182a20 50%,#203527 52%,#314a37);box-shadow:0 28px 70px #0009,inset 0 0 0 2px #faf3e414}
+.bookframe{--pw:min(400px,calc((100vw - 170px)/2));--ph:clamp(340px,calc(100dvh - 190px),580px);position:relative;z-index:2;padding:18px 20px 22px;border-radius:18px;background:linear-gradient(90deg,#314a37,#203527 48%,#182a20 50%,#203527 52%,#314a37);box-shadow:0 28px 70px #0009,inset 0 0 0 2px #faf3e414}
 .bookframe:before{content:"";position:absolute;left:50%;top:18px;bottom:22px;width:22px;translate:-50% 0;z-index:5;pointer-events:none;background:radial-gradient(ellipse,#37231370,transparent 72%)}
 .bookmodal .bk{position:relative;display:flex;perspective:2800px;filter:drop-shadow(0 18px 24px #0006)}
 .pg,.lf{overflow:hidden;background:radial-gradient(circle at 20% 30%,#704f4514 0 1px,transparent 1.4px) 0 0/17px 19px,linear-gradient(160deg,#fbf3e5,#ead7b8);border-block:1px solid #fff7}
@@ -567,8 +569,8 @@
 .lf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .lf.back{transform:rotateY(180deg)}
 .pgc{position:relative;z-index:1;padding:38px 34px 32px;height:100%;display:flex;flex-direction:column;overflow-y:auto}
-.pgc .kbig{font:27px/1.45 var(--sans);color:var(--warm);transform:rotate(-1.2deg)}
-.pgc .pbody{margin-top:12px;color:#51483c;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+.pgc .kbig{font:25px/1.35 var(--sans);color:var(--warm);transform:rotate(-1.2deg)}
+.pgc .pbody{margin-top:12px;color:#51483c;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
 .pgc .pbody em{color:var(--ink);font-style:normal;background:linear-gradient(transparent 55%,#6f7a544f 55% 92%,transparent 92%)}
 .pgc .pfoot{margin-top:auto;text-align:center;color:var(--line);font-size:20px;flex-shrink:0}
 .pgc.cover{align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--bc) 24%,transparent),transparent 60%)}
