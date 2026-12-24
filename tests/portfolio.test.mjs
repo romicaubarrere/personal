@@ -203,11 +203,9 @@ test('WEB-054 traduce íntegramente las notas y conecta cada idioma equivalente'
 test('el contraste de eventos se mantiene coherente en los tres idiomas', async () => {
   const english = await readFile(join(distRoot, 'en', 'comunidad-charlas.html'), 'utf8');
   const portuguese = await readFile(join(distRoot, 'pt', 'comunidad-charlas.html'), 'utf8');
-  assert.match(english, /I compared the Advocu record with my LinkedIn activity/);
   assert.match(english, /In addition to organizing it, I joined the panel/);
   assert.match(english, /20 Mar 2026/);
   assert.match(english, /Auditorio San José/);
-  assert.match(portuguese, /Comparei o registro do Advocu com minha atividade no LinkedIn/);
   assert.match(portuguese, /Além de organizar, participei do painel/);
   assert.match(portuguese, /20 mar 2026/);
   assert.match(portuguese, /Auditorio San José/);
@@ -450,7 +448,7 @@ test('T8 publica comunidad y el registro completo de charlas sin inventar campos
     'Charla de ciberseguridad',
     'Gala de clausura LPF Hackathon'
   ]) assert.match(communityHtml, new RegExp(event));
-  assert.match(communityHtml, /Fecha por confirmar/);
+  assert.doesNotMatch(communityHtml, /por confirmar|Advocu/);
   assert.match(communityHtml, /5 eventos organizados/);
   assert.match(communityHtml, /Innovación Financiera: hablemos de inversión y tecnología/);
   assert.match(communityHtml, /Redefine Possible · IWD 2025/);
@@ -463,8 +461,6 @@ test('T8 publica comunidad y el registro completo de charlas sin inventar campos
   assert.match(communityHtml, /Auditorio San José · Universidad Católica del Uruguay/);
   assert.doesNotMatch(communityHtml, /<div class="code">0\d<\/div>/);
   assert.equal((communityHtml.match(/class="org-event"/g) ?? []).length, 5);
-  assert.match(communityHtml, /Contrasté el registro de Advocu con mi actividad de LinkedIn/);
-  assert.match(communityHtml, /responsabilidades individuales sin confirmar/);
   assert.match(communityHtml, /Además de organizarlo, participé del panel/);
   for (const count of [50,55,65,25]) assert.match(communityHtml, new RegExp(count + ' asistentes'));
 });
@@ -576,7 +572,7 @@ test('el estante de proyectos se desplaza en una sola fila en móvil', () => {
   );
   assert.match(html, /\.shelf-scroll\{overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;touch-action:pan-x pan-y;/);
   assert.match(html, /-webkit-overflow-scrolling:touch/);
-  assert.match(html, /\.books\{flex-wrap:nowrap;width:max-content;min-width:100%;\}/);
+  assert.match(html, /\.books\{flex-wrap:nowrap;width:max-content;min-width:100%;padding-right:112px;\}/);
   assert.match(html, /\.spine\{flex:0 0 76px;scroll-snap-align:start;\}/);
   assert.match(projectIslandSource, /const \[isMobile, setIsMobile\] = useState\(true\)/);
   assert.match(projectIslandSource, /tabIndex=\{isMobile \? 0 : -1\}/);

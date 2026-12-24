@@ -3,8 +3,8 @@ export const displayedCurrentReading = {
   author: 'Sarah J. Maas',
   updatedAt: '2026-08-27',
   updatedLabel: '27 de agosto de 2026',
-  coverUrl: 'https://covers.openlibrary.org/b/isbn/9788410163744-L.jpg',
-  coverAlt: 'Portada de Reina de sombras, de Sarah J. Maas'
+  // Open Library no tiene la tapa de esta edición: se dibuja con el título.
+  coverUrl: null
 } as const;
 
 export const recentCoverByTitle: Record<string, { url: string; alt: string }> = {
@@ -23,11 +23,8 @@ export const recentCoverByTitle: Record<string, { url: string; alt: string }> = 
   'Toda la verdad de mis mentiras': {
     url: 'https://covers.openlibrary.org/b/isbn/9788491291893-L.jpg',
     alt: 'Portada de Toda la verdad de mis mentiras, de Elísabet Benavent'
-  },
-  'Pissoteando mitos': {
-    url: 'https://covers.openlibrary.org/b/isbn/9789878942872-L.jpg',
-    alt: 'Portada de Pissoteando mitos, de Franco Pisso'
   }
+  // Pissoteando mitos: Open Library no tiene la tapa, se dibuja con el título.
 };
 
 export const visibleReadingLimit = 5 as const;
@@ -62,8 +59,8 @@ export function readingSnapshotCopy(lang: ReadingLanguage) {
   const confirmed = formatReadingDate(book.confirmedAt, lang);
   const exported = formatReadingDate(readingSnapshot.exportedAt, lang);
   return {
-    es: { heading: 'Registro de lectura', previous: 'último libro en curso registrado', latest: `Para el ${confirmed} ya había terminado ${book.title}. Lectura actual por confirmar.`, statistics: `Registro al ${exported}` },
-    en: { heading: 'Reading record', previous: 'last recorded book in progress', latest: `I had finished ${book.title} by ${confirmed}. Current reading to be confirmed.`, statistics: `Record as of ${exported}` },
-    pt: { heading: 'Registro de leitura', previous: 'último livro em andamento registrado', latest: `Até ${confirmed}, já tinha terminado ${book.title}. Leitura atual a confirmar.`, statistics: `Registro de ${exported}` }
+    es: { heading: 'Registro de lectura', previous: 'último libro en curso registrado', latest: `Para el ${confirmed} ya había terminado ${book.title}.`, statistics: `Registro al ${exported}` },
+    en: { heading: 'Reading record', previous: 'last recorded book in progress', latest: `I had finished ${book.title} by ${confirmed}.`, statistics: `Record as of ${exported}` },
+    pt: { heading: 'Registro de leitura', previous: 'último livro em andamento registrado', latest: `Até ${confirmed}, já tinha terminado ${book.title}.`, statistics: `Registro de ${exported}` }
   }[lang];
 }

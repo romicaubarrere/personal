@@ -396,9 +396,9 @@ export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es'
                 })}
               </div>
               <div className="plank" />
+              <svg className="potplant" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><use href="#pot" /></svg>
             </div>
           </div>
-          <svg className="potplant" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><use href="#pot" /></svg>
         </div>
         <details className="project-summary-index">
           <summary className="project-index-toggle">

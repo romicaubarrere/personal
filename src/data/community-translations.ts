@@ -7,7 +7,6 @@ export const communityTranslations = {
     communitiesKicker:'the spaces where I participated and contributed', communitiesHeading:'My ', communitiesEm:'communities', communitiesIntro:'Open each card to see the role I played and what I contributed.',
     stageKicker:'panels, talks and presentations', stageHeading:'When it is my turn to ', stageEm:'take the microphone', stageIntro:'My role changes depending on the setting: sometimes I present my own project, sometimes I join a panel or share an experience. Open each card for the details.',
     orgKicker:'the work that makes the event possible', orgHeading:'Organizing is also ', orgEm:'building community', orgIntro:'A timeline of the events I helped bring to life.', open:'open +', close:'close −', detail:'see details +', view:'View event', newTab:' (opens in a new tab)', footer:'community, the stage and projects that keep opening conversations', portfolio:'Back to the portfolio', privacy:'Privacy',
-    evidence:'I compared the Advocu record with my LinkedIn activity. Attendance figures are recorded in Advocu; dates, places and individual responsibilities that are not confirmed remain explicitly pending.',
     communities:[
       ['Ambassador','July 2023 to present','I organize events, speak and create content to expand the presence of women in technology.'],
       ['Ambassador','March 2026 to present','I support initiatives that bring more young women into technology. In October 2026 I worked with guest Letsi López Peza to prepare the live CET session “Beyond code: being a woman in computing, breaking barriers and discovering opportunities”, announced for November 26.'],
@@ -27,13 +26,13 @@ export const communityTranslations = {
       ['20 Aug 2026','Speaker','habITar presentation','Uruguayan Blockchain Chamber (CBU)','Uruguay','Presentation of my final degree project habITar and its proposal for managing housing cooperatives.','Thursday, August 20, 2026.'],
       ['20 Mar 2026','Panelist','Break the Pattern','Women Techmakers Uruguay · UCU','Auditorio San José, Montevideo','Panel on stereotypes in IT leadership.','I also helped organize the event.'],
       ['2025','Panelist','Exploring different roles in technology','Campus Party Uruguay · WTM Uruguay','Montevideo','What we do in technology and how we got into our roles.'],
-      ['Date to be confirmed','Panelist','End-to-End: Being a woman in a tech role','Más Voces en Diseño · Uruguay Mujeres IT · WTM Uruguay','Espacio Colabora, Montevideo','Being a woman in a technology role.'],
-      ['Date to be confirmed','Speaker','Women Entrepreneurs Forum','Organization to be confirmed','Hotel Dazzler, Montevideo','Women’s leadership in STEM.'],
-      ['Date to be confirmed','Presenter','Launch of the Tertulias','Club Jóvenes PMI · PMI Andes Patagonia','Location to be confirmed','Speaking at the launch of the series.'],
-      ['Date to be confirmed','Panelist','IMPacto, Driving More Projects','Club Jóvenes PMI · PMI Andes Patagonia','Location to be confirmed','Promoting projects with young people from Colombia and Peru.'],
-      ['Date to be confirmed','Speaker','Women in science and technology','OMEU','Location to be confirmed','Presentation of Física Mente Posible.'],
-      ['March · year to be confirmed','Speaker','Cybersecurity talk','Colegio y Liceo Pablo Neruda','Atlántida','Cybersecurity for students in grades 4, 5 and 6, with Karina Urrutia.'],
-      ['Date to be confirmed','Presenter','LPF Hackathon closing gala','PMI Andes Patagonia','Location to be confirmed','Presentation of MetaConnect with Daniela Lopes.']
+      ['','Panelist','End-to-End: Being a woman in a tech role','Más Voces en Diseño · Uruguay Mujeres IT · WTM Uruguay','Espacio Colabora, Montevideo','Being a woman in a technology role.'],
+      ['','Speaker','Women Entrepreneurs Forum','','Hotel Dazzler, Montevideo','Women’s leadership in STEM.'],
+      ['','Presenter','Launch of the Tertulias','Club Jóvenes PMI · PMI Andes Patagonia','','Speaking at the launch of the series.'],
+      ['','Panelist','IMPacto, Driving More Projects','Club Jóvenes PMI · PMI Andes Patagonia','','Promoting projects with young people from Colombia and Peru.'],
+      ['','Speaker','Women in science and technology','OMEU','','Presentation of Física Mente Posible.'],
+      ['March','Speaker','Cybersecurity talk','Colegio y Liceo Pablo Neruda','Atlántida','Cybersecurity for students in grades 4, 5 and 6, with Karina Urrutia.'],
+      ['','Presenter','LPF Hackathon closing gala','PMI Andes Patagonia','','Presentation of MetaConnect with Daniela Lopes.']
     ]
   },
   pt: {
@@ -44,7 +43,6 @@ export const communityTranslations = {
     communitiesKicker:'os espaços em que participei e contribuí', communitiesHeading:'Minhas ', communitiesEm:'comunidades', communitiesIntro:'Abra cada cartão para ver qual foi meu papel e o que contribuí.',
     stageKicker:'painéis, palestras e apresentações', stageHeading:'Quando é minha vez de ', stageEm:'pegar o microfone', stageIntro:'Meu papel muda de acordo com o espaço: às vezes apresento um projeto próprio, outras participo de um painel ou compartilho uma experiência. Abra cada cartão para ver os detalhes.',
     orgKicker:'o trabalho que torna o encontro possível', orgHeading:'Organizar também é ', orgEm:'construir comunidade', orgIntro:'Uma linha do tempo dos encontros que ajudei a realizar.', open:'abrir +', close:'fechar −', detail:'ver detalhes +', view:'Ver evento', newTab:' (abre em uma nova aba)', footer:'comunidade, palco e projetos que continuam abrindo conversas', portfolio:'Voltar ao portfólio', privacy:'Privacidade',
-    evidence:'Comparei o registro do Advocu com minha atividade no LinkedIn. Os números de participantes estão registrados no Advocu; datas, locais e responsabilidades individuais não confirmados continuam explicitamente pendentes.',
     communities:[
       ['Ambassador','julho de 2023 até hoje','Organizo encontros, participo como palestrante e crio conteúdo para ampliar a presença de mulheres na tecnologia.'],
       ['Embaixadora','março de 2026 até hoje','Apoio iniciativas que aproximam mais mulheres jovens da tecnologia. Em outubro de 2026 trabalhei com a convidada Letsi López Peza na preparação da sessão CET ao vivo «Além do código: ser mulher na informática, romper barreiras e descobrir oportunidades», anunciada para 26 de novembro.'],
@@ -64,13 +62,13 @@ export const communityTranslations = {
       ['20 ago 2026','Palestrante','Apresentação do habITar','Câmara Uruguaia de Blockchain (CBU)','Uruguai','Apresentação do projeto final habITar e de sua proposta para a gestão de cooperativas habitacionais.','Quinta-feira, 20 de agosto de 2026.'],
       ['20 mar 2026','Painelista','Break the Pattern','Women Techmakers Uruguay · UCU','Auditorio San José, Montevidéu','Painel sobre estereótipos na liderança em TI.','Também participei da organização do encontro.'],
       ['2025','Painelista','Explorando diferentes funções em tecnologia','Campus Party Uruguay · WTM Uruguay','Montevidéu','O que fazemos em tecnologia e como chegamos às nossas funções.'],
-      ['Data a confirmar','Painelista','End-to-End: Ser mulher em uma função tech','Más Voces en Diseño · Uruguay Mujeres IT · WTM Uruguay','Espacio Colabora, Montevidéu','Ser mulher em uma função tecnológica.'],
-      ['Data a confirmar','Palestrante','Fórum de Mulheres Empreendedoras','Organização a confirmar','Hotel Dazzler, Montevidéu','O papel da liderança feminina nas áreas STEM.'],
-      ['Data a confirmar','Apresentadora','Lançamento das Tertulias','Club Jóvenes PMI · PMI Andes Patagonia','Local a confirmar','Participação como apresentadora no lançamento do ciclo.'],
-      ['Data a confirmar','Painelista','IMPacto, Impulsionando Mais Projetos','Club Jóvenes PMI · PMI Andes Patagonia','Local a confirmar','Impulsionando projetos com jovens da Colômbia e do Peru.'],
-      ['Data a confirmar','Palestrante','Mulheres em ciência e tecnologia','OMEU','Local a confirmar','Apresentação de Física Mente Posible.'],
-      ['março · ano a confirmar','Palestrante','Palestra de cibersegurança','Colegio y Liceo Pablo Neruda','Atlántida','Cibersegurança para estudantes do 4º, 5º e 6º ano, com Karina Urrutia.'],
-      ['Data a confirmar','Apresentadora','Gala de encerramento LPF Hackathon','PMI Andes Patagonia','Local a confirmar','Apresentação do MetaConnect com Daniela Lopes.']
+      ['','Painelista','End-to-End: Ser mulher em uma função tech','Más Voces en Diseño · Uruguay Mujeres IT · WTM Uruguay','Espacio Colabora, Montevidéu','Ser mulher em uma função tecnológica.'],
+      ['','Palestrante','Fórum de Mulheres Empreendedoras','','Hotel Dazzler, Montevidéu','O papel da liderança feminina nas áreas STEM.'],
+      ['','Apresentadora','Lançamento das Tertulias','Club Jóvenes PMI · PMI Andes Patagonia','','Participação como apresentadora no lançamento do ciclo.'],
+      ['','Painelista','IMPacto, Impulsionando Mais Projetos','Club Jóvenes PMI · PMI Andes Patagonia','','Impulsionando projetos com jovens da Colômbia e do Peru.'],
+      ['','Palestrante','Mulheres em ciência e tecnologia','OMEU','','Apresentação de Física Mente Posible.'],
+      ['março','Palestrante','Palestra de cibersegurança','Colegio y Liceo Pablo Neruda','Atlántida','Cibersegurança para estudantes do 4º, 5º e 6º ano, com Karina Urrutia.'],
+      ['','Apresentadora','Gala de encerramento LPF Hackathon','PMI Andes Patagonia','','Apresentação do MetaConnect com Daniela Lopes.']
     ]
   }
 } as const;
