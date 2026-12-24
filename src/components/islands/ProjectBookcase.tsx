@@ -9,6 +9,7 @@ import {
   type TouchEvent as ReactTouchEvent
 } from 'react';
 import type { ProjectBook, ProjectPage, ProjectSectionKey } from '../../data/projects';
+import { paginateSection } from './paginate-book';
 
 type TurnDirection = 'next' | 'prev';
 
@@ -25,11 +26,17 @@ const PAGE_TITLES = {
   pt: ['Contexto', 'Desafio', 'Papel da Romina', 'Equipe e stakeholders', 'Decisões e ações', 'Resultados', 'Aprendizados']
 } as const;
 
+const CONTINUED = { es: 'sigue', en: 'continued', pt: 'continua' } as const;
+
 function pagesFor(project: ProjectBook, lang: 'es' | 'en' | 'pt'): ProjectPage[] {
   const pages: ProjectPage[] = [{ kind: 'cover', title: project.title, subtitle: project.subtitle }];
   PAGE_KEYS.forEach((key, index) => {
     const html = project.sections[key];
-    if (html) pages.push({ kind: 'content', title: PAGE_TITLES[lang][index], html });
+    if (!html) return;
+    const title = PAGE_TITLES[lang][index];
+    paginateSection(html, `${title} · ${CONTINUED[lang]}`).forEach((sheet, order) => {
+      pages.push({ kind: 'content', title: order ? `${title} · ${CONTINUED[lang]}` : title, html: sheet });
+    });
   });
   return pages;
 }
@@ -92,7 +99,9 @@ export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es'
   const touchStartRef = useRef<number | null>(null);
 
   const project = useMemo(() => projects.find((candidate) => candidate.id === currentId) ?? null, [currentId, projects]);
-  const pages = useMemo(() => project ? pagesFor(project, lang) : [], [lang, project]);
+  const [layoutKey, setLayoutKey] = useState(0);
+  // layoutKey cambia con el tamaño de la pantalla y al cargar las tipografías: las hojas se vuelven a medir.
+  const pages = useMemo(() => project ? pagesFor(project, lang) : [], [lang, layoutKey, project]);
   const paddedPages = useMemo(() => pages.length % 2 ? [...pages, null] : pages, [pages]);
   const spread = Math.floor(pageIndex / 2);
   const spreadCount = Math.ceil(paddedPages.length / 2);
@@ -206,6 +215,24 @@ export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es'
     }
     setTurn(direction);
   }, [isMobile, pageIndex, pages.length, project, reducedMotion, replaceProjectUrl, spread, spreadCount, turn]);
+
+  useEffect(() => {
+    let frame = 0;
+    const remeasure = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => setLayoutKey((value) => value + 1));
+    };
+    window.addEventListener('resize', remeasure);
+    document.fonts?.ready.then(remeasure);
+    return () => {
+      window.removeEventListener('resize', remeasure);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (pages.length) setPageIndex((current) => normalizedPage(current, pages.length));
+  }, [normalizedPage, pages.length]);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia('(max-width: 720px)');
@@ -346,7 +373,6 @@ export default function ProjectBookcase({ lang = 'es', projects }: { lang?: 'es'
         <div className="bookshelf">
           <div className="shelf-scroll" role="region" aria-label={copy.region} tabIndex={isMobile ? 0 : -1}>
             <div className="shelf-track">
-              <div className="plank top" />
               <div className="books">
                 {projects.map((book) => {
                   const legacyBook = LEGACY_BOOK_IDS.has(book.id);
